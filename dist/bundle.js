@@ -54988,6 +54988,49 @@ var THREE = {
   createCanvasElement: createCanvasElement
 };
 
+// === Polyfills for missing THREE constructors ===
+THREE.HemisphereGeometry = class HemisphereGeometry extends THREE.SphereGeometry {
+  constructor(radius, widthSegments, heightSegments) {
+    super(radius, widthSegments, heightSegments, 0, Math.PI * 2, 0, Math.PI / 2);
+  }
+};
+THREE.DataTexture3D = THREE.Data3DTexture;
+THREE.ParametricGeometry = class ParametricGeometry extends THREE.BufferGeometry {
+  constructor(func, slices, stacks) {
+    super();
+    this.type = 'ParametricGeometry';
+    this.parameters = { func: func, slices: slices, stacks: stacks };
+    const indices = [];
+    const vertices = [];
+    const uvs = [];
+    const p = new THREE.Vector3();
+    const sliceCount = slices + 1;
+    for (let i = 0; i <= stacks; i++) {
+      const v = i / stacks;
+      for (let j = 0; j <= slices; j++) {
+        const u = j / slices;
+        func(u, v, p);
+        vertices.push(p.x, p.y, p.z);
+        uvs.push(u, v);
+      }
+    }
+    for (let i = 0; i < stacks; i++) {
+      for (let j = 0; j < slices; j++) {
+        const a = i * sliceCount + j;
+        const b = i * sliceCount + j + 1;
+        const c = (i + 1) * sliceCount + j + 1;
+        const d = (i + 1) * sliceCount + j;
+        indices.push(a, b, d);
+        indices.push(b, c, d);
+      }
+    }
+    this.setIndex(indices);
+    this.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    this.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    this.computeVertexNormals();
+  }
+};
+
 
 // === data.ts ===
 const G = 66743e-15;
