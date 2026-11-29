@@ -724769,32 +724769,6 @@ function computeEinsteinRingArcs(sourceOffset, einsteinRadius) {
   return { arcRadius, arcLength, arcBrightness, isFullRing };
 }
 const COSMIC_WEB_NODES = [];
-(function generateCosmicWeb() {
-  const nodeDirs = [];
-  for (const dso of DEEP_SKY_OBJECTS) {
-    if (dso.type === "supercluster" || dso.type === "galaxyCluster") {
-      const dir = new THREE.Vector3(
-        Math.cos(dso.dec) * Math.cos(dso.ra),
-        Math.sin(dso.dec),
-        Math.cos(dso.dec) * Math.sin(dso.ra)
-      );
-      nodeDirs.push(dir);
-    }
-  }
-  for (let i = 0; i < nodeDirs.length; i++) {
-    const connections = [];
-    for (let j = 0; j < nodeDirs.length; j++) {
-      if (i === j) continue;
-      const dot = nodeDirs[i].dot(nodeDirs[j]);
-      if (dot > 0.7) connections.push(j);
-    }
-    COSMIC_WEB_NODES.push({
-      dir: nodeDirs[i],
-      connections,
-      filamentDensity: 0.3 + Math.random() * 0.4
-    });
-  }
-})();
 function computeHubbleFlowWithPeculiar(distanceMly, direction) {
   const distanceMpc = distanceMly / MEGA_PARSEC_LY * 1e6 / 1e6;
   const hubbleVelocity = HUBBLE_CONSTANT * distanceMpc * (MEGA_PARSEC_LY / 1e6);
@@ -725379,6 +725353,32 @@ const DEEP_SKY_OBJECTS = [
   { type: "grbAfterglow", name: "GRB 130427A", ra: 3.367, dec: 0.213, distanceMly: 3600, renderSize: 0.4, brightness: 0.4, color: 16764040, memberCount: 3, jetAngle: 1.2 },
   { type: "grbAfterglow", name: "GRB 090423", ra: 2.539, dec: 0.156, distanceMly: 13100, renderSize: 0.3, brightness: 0.3, color: 16759671, memberCount: 2, jetAngle: 0.5 }
 ];
+(function generateCosmicWeb() {
+  const nodeDirs = [];
+  for (const dso of DEEP_SKY_OBJECTS) {
+    if (dso.type === "supercluster" || dso.type === "galaxyCluster") {
+      const dir = new THREE.Vector3(
+        Math.cos(dso.dec) * Math.cos(dso.ra),
+        Math.sin(dso.dec),
+        Math.cos(dso.dec) * Math.sin(dso.ra)
+      );
+      nodeDirs.push(dir);
+    }
+  }
+  for (let i = 0; i < nodeDirs.length; i++) {
+    const connections = [];
+    for (let j = 0; j < nodeDirs.length; j++) {
+      if (i === j) continue;
+      const dot = nodeDirs[i].dot(nodeDirs[j]);
+      if (dot > 0.7) connections.push(j);
+    }
+    COSMIC_WEB_NODES.push({
+      dir: nodeDirs[i],
+      connections,
+      filamentDensity: 0.3 + Math.random() * 0.4
+    });
+  }
+})();
 const DEEP_SKY_TOTAL_PARTICLES = DEEP_SKY_OBJECTS.reduce((sum, dso) => sum + dso.memberCount, 0);
 const VOID_DIRECTIONS = [];
 for (const dso of DEEP_SKY_OBJECTS) {
