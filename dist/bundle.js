@@ -358681,7 +358681,7 @@ class CosmicWebRenderer {
     constructor(name, color) {
       this.antSegments = 0;
       this.antDeploySpeed = 0;
-      this.antLockState = False;
+      this.antLockState = false;
       this.antTorqueLimit = 0;
       this.antVibration = 0;
       this.state = "init";
@@ -358804,7 +358804,7 @@ class CosmicWebRenderer {
     constructor(name, color) {
       this.dpLatches = 0;
       this.dpSealPressure = 0;
-      this.dpAligned = False;
+      this.dpAligned = false;
       this.dpCaptureForce = 0;
       this.dpInterfaceTemp = 0;
       this.state = "init";
@@ -358854,7 +358854,7 @@ class CosmicWebRenderer {
       this.esCpuLoad = 0;
       this.esMemUsage = 0;
       this.esTaskCount = 0;
-      this.esWatchdogOk = True;
+      this.esWatchdogOk = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -358977,7 +358977,7 @@ class CosmicWebRenderer {
       this.csDataRate = 0;
       this.csErrorRate = 0;
       this.csBufferUsage = 0;
-      this.csHandshakeOk = True;
+      this.csHandshakeOk = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -359018,7 +359018,7 @@ class CosmicWebRenderer {
       this.ssThreatLevel = 0;
       this.ssKeysRotated = 0;
       this.ssAuthAttempts = 0;
-      this.ssFirewallActive = True;
+      this.ssFirewallActive = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -359066,7 +359066,7 @@ class CosmicWebRenderer {
       this.caError = 0;
       this.caIntegral = 0;
       this.caDerivative = 0;
-      this.caStable = True;
+      this.caStable = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -359147,7 +359147,7 @@ class CosmicWebRenderer {
       this.commCodingRate = 0;
       this.commBerRate = 0;
       this.commModulation = "qpsk";
-      this.commReedSolomon = True;
+      this.commReedSolomon = true;
       this.commInterleave = 0;
       this.state = "init";
       this.name = name;
@@ -359230,7 +359230,7 @@ class CosmicWebRenderer {
       this.aiInferenceTime = 0;
       this.aiConfidence = 0;
       this.aiClasses = 0;
-      this.aiQuantized = True;
+      this.aiQuantized = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -359319,7 +359319,7 @@ class CosmicWebRenderer {
       this.dtPacketLoss = 0;
       this.dtLatency = 0;
       this.dtCompression = "lz4";
-      this.dtEncrypted = True;
+      this.dtEncrypted = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -359531,7 +359531,7 @@ class CosmicWebRenderer {
       this.ocDataRate = 0;
       this.ocBeamDivergence = 0;
       this.ocTrackingAcc = 0;
-      this.ocLinkActive = True;
+      this.ocLinkActive = true;
       this.state = "init";
       this.name = name;
       this.color = color;
@@ -359613,7 +359613,7 @@ class CosmicWebRenderer {
       this.msEvm = 0;
       this.msAgcLevel = 0;
       this.msCodingScheme = "ldpc";
-      this.msCarrierLock = True;
+      this.msCarrierLock = true;
       this.state = "init";
       this.name = name;
       this.color = color;
