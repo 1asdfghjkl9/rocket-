@@ -246907,7 +246907,7 @@ class CosmicWebRenderer {
       for (let layer = 0; layer < 5; layer++) {
         const r = this.coilRadius + 0.02 + layer * 0.02;
         for (let seg = 0; seg < this.coilSegments; seg++) {
-          const angle = seg2 / this.coilSegments * Math.PI * 2;
+          const angle = seg / this.coilSegments * Math.PI * 2;
           const segGeom = new THREE.TorusGeometry(r, 0.015, 8, 16, Math.PI * 2 / this.coilSegments * 1.05);
           const seg2 = new THREE.Mesh(segGeom, this.coilMat.clone());
           seg2.position.y = 0;
