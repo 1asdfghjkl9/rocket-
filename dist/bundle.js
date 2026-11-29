@@ -254271,13 +254271,13 @@ class CosmicWebRenderer {
       this.coilGeo = this.generateTorsionGeometry(coilDia / 2 - wireDia / 2, 4, wireDia / 2);
       this.coilMesh = new THREE.Mesh(this.coilGeo, this.coilMat);
       this.group.add(this.coilMesh);
-      const armGeo = new THREE.BoxGeometry(armLength, wireDia, wireDia);
+      const armGeo = new THREE.BoxGeometry(this.armLength, wireDia, wireDia);
       this.armMesh = new THREE.Mesh(armGeo, this.armMat);
-      this.armMesh.position.x = armLength / 2;
+      this.armMesh.position.x = this.armLength / 2;
       this.group.add(this.armMesh);
       const anchorGeo = new THREE.BoxGeometry(0.015, 0.02, 0.015);
       this.anchorMesh = new THREE.Mesh(anchorGeo, this.anchorMat);
-      this.anchorMesh.position.x = armLength + 5e-3;
+      this.anchorMesh.position.x = this.armLength + 5e-3;
       this.group.add(this.anchorMesh);
       const fixedGeo = new THREE.CylinderGeometry(5e-3, 5e-3, 0.02, 8);
       const fixed = new THREE.Mesh(fixedGeo, this.anchorMat);
