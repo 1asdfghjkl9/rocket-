@@ -365251,7 +365251,6 @@ var RockNormalTexGenV20 = class {
     return { type: "RockNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
   }
 };
-void new RockNormalTexGenV20();
 var MetalNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -365381,7 +365380,6 @@ var MetalNormalTexGenV20 = class {
     return { type: "MetalNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
   }
 };
-void new MetalNormalTexGenV20();
 var IceNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -365544,7 +365542,6 @@ var IceNormalTexGenV20 = class {
     return { type: "IceNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
   }
 };
-void new IceNormalTexGenV20();
 var LavaNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -365701,7 +365698,6 @@ var LavaNormalTexGenV20 = class {
     return { type: "LavaNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
   }
 };
-void new LavaNormalTexGenV20();
 var GasGiantNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -365826,7 +365822,6 @@ var GasGiantNormalTexGenV20 = class {
     return { type: "GasGiantNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
   }
 };
-void new GasGiantNormalTexGenV20();
 var NormalTexBlenderV20 = class {
   constructor() {
     this.size = 512;
@@ -365935,7 +365930,6 @@ var NormalTexBlenderV20 = class {
     return { type: "NormalTexBlenderV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
   }
 };
-void new NormalTexBlenderV20();
 var EarthLikeNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -366070,7 +366064,6 @@ var EarthLikeNormalTexGenV20 = class {
     return { type: "EarthLikeNormalTexGenV20", size: this.size, strength: this.strength };
   }
 };
-void new EarthLikeNormalTexGenV20();
 var DesertNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -366207,7 +366200,6 @@ var DesertNormalTexGenV20 = class {
     return { type: "DesertNormalTexGenV20", size: this.size, strength: this.strength };
   }
 };
-void new DesertNormalTexGenV20();
 var FrozenNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -366329,7 +366321,6 @@ var FrozenNormalTexGenV20 = class {
     return { type: "FrozenNormalTexGenV20", size: this.size, strength: this.strength };
   }
 };
-void new FrozenNormalTexGenV20();
 var VolcanicNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -366463,7 +366454,6 @@ var VolcanicNormalTexGenV20 = class {
     return { type: "VolcanicNormalTexGenV20", size: this.size, strength: this.strength };
   }
 };
-void new VolcanicNormalTexGenV20();
 var RingSystemNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -366584,7 +366574,6 @@ var RingSystemNormalTexGenV20 = class {
     return { type: "RingSystemNormalTexGenV20", size: this.size, strength: this.strength };
   }
 };
-void new RingSystemNormalTexGenV20();
 var AtmosphereNormalTexGenV20 = class {
   constructor() {
     this.size = 512;
@@ -366710,7 +366699,6 @@ var AtmosphereNormalTexGenV20 = class {
     return { type: "AtmosphereNormalTexGenV20", size: this.size, strength: this.strength };
   }
 };
-void new AtmosphereNormalTexGenV20();
 {
   var HullNormalTexGenV20 = class {
     constructor() {
@@ -366875,8 +366863,7 @@ void new AtmosphereNormalTexGenV20();
       return { type: "HullNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
     }
   };
-  void new HullNormalTexGenV20();
-}
+  }
 {
   var EngineNormalTexGenV20 = class {
     constructor() {
@@ -367040,8 +367027,7 @@ void new AtmosphereNormalTexGenV20();
       return { type: "EngineNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
     }
   };
-  void new EngineNormalTexGenV20();
-}
+  }
 {
   var SolarPanelNormalTexGenV20 = class {
     constructor() {
@@ -367187,8 +367173,7 @@ void new AtmosphereNormalTexGenV20();
       return { type: "SolarPanelNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
     }
   };
-  void new SolarPanelNormalTexGenV20();
-}
+  }
 {
   var StationNormalTexGenV20 = class {
     constructor() {
@@ -367347,8 +367332,7 @@ void new AtmosphereNormalTexGenV20();
       return { type: "StationNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
     }
   };
-  void new StationNormalTexGenV20();
-}
+  }
 {
   var DamageNormalTexGenV20 = class {
     constructor() {
@@ -367519,8 +367503,7 @@ void new AtmosphereNormalTexGenV20();
       return { type: "DamageNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
     }
   };
-  void new DamageNormalTexGenV20();
-}
+  }
 {
   var DynamicNormalAnimV20 = class {
     constructor() {
@@ -367697,8 +367680,7 @@ void new AtmosphereNormalTexGenV20();
       return { type: "DynamicNormalAnimV20", size: this.size, strength: this.strength, texCount: this.texCount, time: this.time, disposed: this.disposed };
     }
   };
-  void new DynamicNormalAnimV20();
-}
+  }
 var PlanetSurfaceDetailV20 = class {
   constructor() {
     this.disposed = false;
@@ -367859,7 +367841,6 @@ var PlanetSurfaceDetailV20 = class {
     return { type: "PlanetSurfaceDetailV20", detailCount: this.detailMeshes.length, hasCityLights: !!this.cityLights, hasVegetation: !!this.vegetation, hasRivers: !!this.riverNetwork, hasRoads: !!this.roadNetwork, disposed: this.disposed };
   }
 };
-void new PlanetSurfaceDetailV20();
 var PlanetRingRendererV20 = class {
   constructor() {
     this.disposed = false;
@@ -367987,7 +367968,6 @@ var PlanetRingRendererV20 = class {
     };
   }
 };
-void new PlanetRingRendererV20();
 var StellarRendererV20 = class {
   constructor() {
     this.disposed = false;
@@ -368151,7 +368131,6 @@ var StellarRendererV20 = class {
     };
   }
 };
-void new StellarRendererV20();
 var BlackHoleRendererV20 = class {
   constructor() {
     this.disposed = false;
@@ -368294,7 +368273,6 @@ var BlackHoleRendererV20 = class {
     };
   }
 };
-void new BlackHoleRendererV20();
 var NebulaRendererV20 = class {
   constructor() {
     this.disposed = false;
@@ -368404,7 +368382,6 @@ var NebulaRendererV20 = class {
     };
   }
 };
-void new NebulaRendererV20();
 var TidalGeoEffectV20 = class {
   constructor() {
     this.disposed = false;
@@ -368591,7 +368568,6 @@ var TidalGeoEffectV20 = class {
     };
   }
 };
-void new TidalGeoEffectV20();
 var AtmosphereShaderV20 = class {
   constructor() {
     this.disposed = false;
@@ -368739,7 +368715,6 @@ void main() { vec3 vd = normalize(uCam - vP);
     return { type: "AtmosphereShaderV20", count: this.materials.length, disposed: this.disposed };
   }
 };
-void new AtmosphereShaderV20();
 var PlanetSurfaceShaderV20 = class {
   constructor() {
     this.disposed = false;
@@ -368888,7 +368863,6 @@ void main() {
     return { type: "PlanetSurfaceShaderV20", count: this.materials.length, disposed: this.disposed };
   }
 };
-void new PlanetSurfaceShaderV20();
 var VolumetricCloudShaderV20 = class {
   constructor() {
     this.disposed = false;
@@ -369041,7 +369015,6 @@ void main() {
     return { type: "VolumetricCloudShaderV20", count: this.materials.length, disposed: this.disposed };
   }
 };
-void new VolumetricCloudShaderV20();
 var PostProcessShaderV20 = class {
   constructor() {
     this.disposed = false;
@@ -369165,7 +369138,6 @@ void main() {
     return { type: "PostProcessShaderV20", count: this.materials.length, disposed: this.disposed };
   }
 };
-void new PostProcessShaderV20();
 var EngineEffectShaderV20 = class {
   constructor() {
     this.disposed = false;
@@ -369317,7 +369289,6 @@ void main() {
     return { type: "EngineEffectShaderV20", count: this.materials.length, disposed: this.disposed };
   }
 };
-void new EngineEffectShaderV20();
 var StellarShaderV20 = class {
   constructor() {
     this.disposed = false;
@@ -369480,7 +369451,6 @@ void main() {
     return { type: "StellarShaderV20", count: this.materials.length, disposed: this.disposed };
   }
 };
-void new StellarShaderV20();
 var GPUParticleSystemV20 = class {
   constructor() {
     this.maxParticles = 1e4;
@@ -369677,7 +369647,6 @@ var GPUParticleSystemV20 = class {
     return { type: "GPUParticleSystemV20", max: this.maxParticles, cursor: this.cursor };
   }
 };
-void new GPUParticleSystemV20();
 var FluidParticleV20 = class {
   constructor() {
     this.maxParticles = 800;
@@ -369944,7 +369913,6 @@ var FluidParticleV20 = class {
     return { type: "FluidParticleV20", max: this.maxParticles, radius: this.smoothingRadius };
   }
 };
-void new FluidParticleV20();
 var DynamicLightingV20 = class {
   constructor() {
     this.lights = [];
@@ -370029,7 +369997,6 @@ var DynamicLightingV20 = class {
     return { type: "DynamicLightingV20", lightCount: this.lights.length, time: this.time };
   }
 };
-void new DynamicLightingV20();
 var ShadowEnhancerV20 = class {
   constructor() {
     this.disposed = false;
@@ -370152,7 +370119,6 @@ var ShadowEnhancerV20 = class {
     };
   }
 };
-void new ShadowEnhancerV20();
 var ReflectionEnvV20 = class {
   constructor() {
     this.disposed = false;
@@ -370287,7 +370253,6 @@ var ReflectionEnvV20 = class {
     };
   }
 };
-void new ReflectionEnvV20();
 var LensFlareV20 = class {
   constructor() {
     this.disposed = false;
@@ -370500,9 +370465,6 @@ var LensFlareV20 = class {
     return { type: "LensFlareV20", flareCount: this.flares.length, time: this.time };
   }
 };
-void new LensFlareV20();
-
-
 // === entities.ts ===
 class Rocket {
   constructor(name, startMass, fuel, thrust, isp, parts) {
@@ -409583,7 +409545,7 @@ class GameUI {
       for (const [lang, entries] of this._i18nCustom) {
         obj[lang] = entries;
       }
-      localStorage.setItem("ksp-i18n-custom", JSON.stringify(obj));
+      try { localStorage.setItem("ksp-i18n-custom", JSON.stringify(obj)); } catch(e) {}
     } catch (e) {
     }
   }
@@ -730118,7 +730080,7 @@ ${ach.description}`, 8e3);
         timelineEvents: this.timelineEvents,
         completedChallengesList: this.completedChallengesList
       };
-      localStorage.setItem("ksp_quicksave", JSON.stringify(state));
+      try { localStorage.setItem("ksp_quicksave", JSON.stringify(state)); } catch(e) {}
       this.hud.showNotification("\u2705 \u5FEB\u901F\u4FDD\u5B58\u6210\u529F", 2e3);
     } catch (e) {
       this.hud.showNotification("\u274C \u4FDD\u5B58\u5931\u8D25", 2e3);
@@ -730962,7 +730924,7 @@ ${ach.description}`, 8e3);
         desc: "\u673A\u52A8\u8282\u70B9"
       }] : []
     };
-    localStorage.setItem("ksp_flight_plan", JSON.stringify(plan));
+    try { localStorage.setItem("ksp_flight_plan", JSON.stringify(plan)); } catch(e) {}
     this.hud.showNotification("\u2705 \u98DE\u884C\u8BA1\u5212\u5DF2\u5BFC\u51FA");
     return JSON.stringify(plan);
   }
@@ -733255,7 +733217,7 @@ ${desc[strategy]}`, 3e3);
       const b64 = btoa(unescape(encodeURIComponent(this.replayExportCache)));
       const shareCode = b64.substring(0, 8);
       const shareKey = `ksp_replay_share_${shareCode}`;
-      localStorage.setItem(shareKey, this.replayExportCache);
+      try { localStorage.setItem(shareKey, this.replayExportCache); } catch(e) {}
       this.hud.showNotification(`\u{1F517} \u56DE\u653E\u5206\u4EAB\u7801: ${shareCode}
 \u5DF2\u4FDD\u5B58\u5230\u672C\u5730\u5B58\u50A8`, 5e3);
       return shareCode;
@@ -733909,7 +733871,7 @@ ${desc}`, 5e3);
         bodyExplorationProgress: Object.fromEntries(this.bodyExplorationProgress),
         timelineEvents: this.timelineEvents
       };
-      localStorage.setItem("ksp_detailed_stats", JSON.stringify(data));
+      try { localStorage.setItem("ksp_detailed_stats", JSON.stringify(data)); } catch(e) {}
     } catch (_e) {
     }
   }
@@ -735312,12 +735274,6 @@ var CSRFAuditManager4 = class {
     };
   }
 };
-var csra4PlanEditor = new CSRFAuditPlanEditor4();
-var csra4ScopeEditor = new CSRFAuditScopeEditor4();
-var csra4FindingEditor = new CSRFAuditFindingEditor4();
-var csra4ReportEditor = new CSRFAuditReportEditor4();
-var csra4ActionEditor = new CSRFAuditActionEditor4();
-var csra4Manager = new CSRFAuditManager4();
 var VAB3DPreview = class {
   constructor(canvas) {
     this.animationId = 0;
@@ -754772,7 +754728,7 @@ var SpaceCenter = class {
     saveBtn.addEventListener("click", () => {
       if (this.vabPreview) {
         const json = this.vabPreview.saveCraft();
-        localStorage.setItem("ksp_saved_craft", json);
+        try { localStorage.setItem("ksp_saved_craft", json); } catch(e) {}
         alert("\u98DE\u884C\u5668\u65B9\u6848\u5DF2\u4FDD\u5B58\uFF01");
       }
     });
@@ -931660,7 +931616,6 @@ var GovernanceAuditEditor = class {
     };
   }
 };
-var governanceAuditEditor = new GovernanceAuditEditor();
 var GovernanceReportEditor = class {
   constructor() {
     this.storageKey = "ksp_gov_report";
@@ -941834,7 +941789,6 @@ var AuditPlanEditor = class {
     };
   }
 };
-var auditPlanEditor = new AuditPlanEditor();
 var AuditScopeEditor = class {
   constructor() {
     this.storageKey = "ksp_audit_scope";
@@ -941967,7 +941921,6 @@ var AuditScopeEditor = class {
     };
   }
 };
-var auditScopeEditor = new AuditScopeEditor();
 var AuditEvidenceEditor = class {
   constructor() {
     this.storageKey = "ksp_audit_evidence";
@@ -942100,7 +942053,6 @@ var AuditEvidenceEditor = class {
     };
   }
 };
-var auditEvidenceEditor = new AuditEvidenceEditor();
 var AuditFindingEditor = class {
   constructor() {
     this.storageKey = "ksp_audit_finding";
@@ -942233,7 +942185,6 @@ var AuditFindingEditor = class {
     };
   }
 };
-var auditFindingEditor = new AuditFindingEditor();
 var AuditFollowupEditor = class {
   constructor() {
     this.storageKey = "ksp_audit_followup";
@@ -942366,7 +942317,6 @@ var AuditFollowupEditor = class {
     };
   }
 };
-var auditFollowupEditor = new AuditFollowupEditor();
 var AuditManager = class {
   constructor() {
     this.plan = auditPlanEditor;
@@ -942389,7 +942339,6 @@ var AuditManager = class {
     return this.plan._state.apeOrder.length + this.scope._state.aseOrder.length + this.evidence._state.aeeOrder.length + this.finding._state.afeOrder.length + this.followup._state.afuOrder.length;
   }
 };
-var auditManager = new AuditManager();
 var ChangeRequestEditor = class {
   constructor() {
     this.storageKey = "ksp_change_request";
@@ -960169,7 +960118,6 @@ var ComplianceAuditEditor3 = class {
     };
   }
 };
-var complianceAuditEditor3 = new ComplianceAuditEditor3();
 var ComplianceFindingEditor3 = class {
   constructor() {
     this.storageKey = "ksp_cmp3_finding";
@@ -966556,7 +966504,6 @@ var SecurityAuditEditor3 = class {
     };
   }
 };
-var securityAuditEditor3 = new SecurityAuditEditor3();
 var SecurityManager3 = class {
   constructor() {
     this.policy = securityPolicyEditor3;
@@ -966756,7 +966703,6 @@ var AuditPlanEditor3 = class {
     };
   }
 };
-var auditPlanEditor3 = new AuditPlanEditor3();
 var AuditScheduleEditor3 = class {
   constructor() {
     this.storageKey = "ksp_aud3_schedule";
@@ -966933,7 +966879,6 @@ var AuditScheduleEditor3 = class {
     };
   }
 };
-var auditScheduleEditor3 = new AuditScheduleEditor3();
 var AuditFindingEditor3 = class {
   constructor() {
     this.storageKey = "ksp_aud3_finding";
@@ -967107,7 +967052,6 @@ var AuditFindingEditor3 = class {
     };
   }
 };
-var auditFindingEditor3 = new AuditFindingEditor3();
 var AuditEvidenceEditor3 = class {
   constructor() {
     this.storageKey = "ksp_aud3_evidence";
@@ -967285,7 +967229,6 @@ var AuditEvidenceEditor3 = class {
     };
   }
 };
-var auditEvidenceEditor3 = new AuditEvidenceEditor3();
 var AuditReportEditor3 = class {
   constructor() {
     this.storageKey = "ksp_aud3_report";
@@ -967462,7 +967405,6 @@ var AuditReportEditor3 = class {
     };
   }
 };
-var auditReportEditor3 = new AuditReportEditor3();
 var AuditManager3 = class {
   constructor() {
     this.plan = auditPlanEditor3;
@@ -967485,7 +967427,6 @@ var AuditManager3 = class {
     return auditPlanEditor3._state.aud3planOrder.length + auditScheduleEditor3._state.aud3schOrder.length + auditFindingEditor3._state.aud3findOrder.length + auditEvidenceEditor3._state.aud3evidOrder.length + auditReportEditor3._state.aud3repOrder.length;
   }
 };
-var auditManager3 = new AuditManager3();
 var IncidentReportEditor3 = class {
   constructor() {
     this.storageKey = "ksp_inc3_report";
@@ -971611,7 +971552,6 @@ var QualityAuditEditor4 = class {
     };
   }
 };
-var qualityAuditEditor4 = new QualityAuditEditor4();
 var QualityDefectEditor4 = class {
   constructor() {
     this.storageKey = "ksp_qlt4_defect";
@@ -975057,7 +974997,6 @@ var ComplianceAuditEditor4 = class {
     };
   }
 };
-var complianceAuditEditor4 = new ComplianceAuditEditor4();
 var ComplianceFindingEditor4 = class {
   constructor() {
     this.storageKey = "ksp_cmp4_finding";
@@ -981116,7 +981055,6 @@ var SecurityAuditEditor4 = class {
     };
   }
 };
-var securityAuditEditor4 = new SecurityAuditEditor4();
 var SecurityTrainingEditor4 = class {
   constructor() {
     this.storageKey = "ksp_sec4_training";
@@ -981461,7 +981399,6 @@ var AuditPlanEditor4 = class {
     };
   }
 };
-var auditPlanEditor4 = new AuditPlanEditor4();
 var AuditFindingEditor4 = class {
   constructor() {
     this.storageKey = "ksp_aud4_finding";
@@ -981612,7 +981549,6 @@ var AuditFindingEditor4 = class {
     };
   }
 };
-var auditFindingEditor4 = new AuditFindingEditor4();
 var AuditEvidenceEditor4 = class {
   constructor() {
     this.storageKey = "ksp_aud4_evidence";
@@ -981763,7 +981699,6 @@ var AuditEvidenceEditor4 = class {
     };
   }
 };
-var auditEvidenceEditor4 = new AuditEvidenceEditor4();
 var AuditReportEditor4 = class {
   constructor() {
     this.storageKey = "ksp_aud4_report";
@@ -981914,7 +981849,6 @@ var AuditReportEditor4 = class {
     };
   }
 };
-var auditReportEditor4 = new AuditReportEditor4();
 var AuditActionEditor4 = class {
   constructor() {
     this.storageKey = "ksp_aud4_action";
@@ -982065,7 +981999,6 @@ var AuditActionEditor4 = class {
     };
   }
 };
-var auditActionEditor4 = new AuditActionEditor4();
 var AuditManager4 = class {
   constructor() {
     this.plan = auditPlanEditor4;
@@ -982088,7 +982021,6 @@ var AuditManager4 = class {
     return auditPlanEditor4._state.aud4plnOrder.length + auditFindingEditor4._state.aud4fndOrder.length + auditEvidenceEditor4._state.aud4evdOrder.length + auditReportEditor4._state.aud4repOrder.length + auditActionEditor4._state.aud4actOrder.length;
   }
 };
-var auditManager4 = new AuditManager4();
 var auditManager4Summary = function() {
   var m = auditManager4;
   var overviews = m.getAllOverviews();
@@ -990562,7 +990494,6 @@ var QualityAuditEditor4 = class {
     };
   }
 };
-var qualityAuditEditor4 = new QualityAuditEditor4();
 var QualityIssueEditor4 = class {
   constructor() {
     this.storageKey = "ksp_qlt4_issue";
@@ -1000179,7 +1000110,7 @@ var SecurityPolicyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "sec4_pol_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1000373,7 +1000304,7 @@ var SecurityRiskEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "sec4_rsk_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1000569,7 +1000500,7 @@ var SecurityIncidentEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "sec4_inc_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1000765,7 +1000696,7 @@ var SecurityControlEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "sec4_ctl_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1000961,7 +1000892,7 @@ var SecurityAuditEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "sec4_aud_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1001161,7 +1001092,6 @@ var securityPolicyEditor4 = new SecurityPolicyEditor4();
 var securityRiskEditor4 = new SecurityRiskEditor4();
 var securityIncidentEditor4 = new SecurityIncidentEditor4();
 var securityControlEditor4 = new SecurityControlEditor4();
-var securityAuditEditor4 = new SecurityAuditEditor4();
 var securityManager4 = new SecurityManager4();
 var securityManager4Summary = function() {
   var m = securityManager4;
@@ -1001212,7 +1001142,7 @@ var CapacityPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cap4_plan_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1001406,7 +1001336,7 @@ var CapacityDemandEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cap4_dmd_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1001600,7 +1001530,7 @@ var CapacitySupplyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cap4_spl_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1001794,7 +1001724,7 @@ var CapacityThresholdEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cap4_thr_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1001988,7 +1001918,7 @@ var CapacityReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cap4_rpt_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1002237,7 +1002167,7 @@ var AvailabilityPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "avl4_plan_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1002431,7 +1002361,7 @@ var AvailabilityMonitorEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "avl4_mon_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1002625,7 +1002555,7 @@ var AvailabilityMetricEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "avl4_met_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1002819,7 +1002749,7 @@ var AvailabilityFailoverEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "avl4_fail_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1003013,7 +1002943,7 @@ var AvailabilityReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "avl4_rpt_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1003262,7 +1003192,7 @@ var ComplianceStandardEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cmp4_std_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1003456,7 +1003386,7 @@ var ComplianceControlEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cmp4_ctrl_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1003650,7 +1003580,7 @@ var ComplianceAssessmentEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cmp4_asm_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1003844,7 +1003774,7 @@ var ComplianceFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cmp4_find_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1004038,7 +1003968,7 @@ var ComplianceRemediationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "cmp4_remed_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1004290,7 +1004220,7 @@ var ProcurementPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "pur4_plan_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1004493,7 +1004423,7 @@ var ProcurementSupplierEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "pur4_sup_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1004696,7 +1004626,7 @@ var ProcurementContractEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "pur4_ctr_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1004899,7 +1004829,7 @@ var ProcurementOrderEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "pur4_ord_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1005102,7 +1005032,7 @@ var ProcurementEvaluationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "pur4_eval_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1005335,7 +1005265,7 @@ var PerformanceGoalEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "per4_goal_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1005544,7 +1005474,7 @@ var PerformanceMetricEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "per4_met_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1005764,7 +1005694,7 @@ var PerformanceReviewEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "per4_rev_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1005990,7 +1005920,7 @@ var PerformanceFeedbackEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "per4_fb_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1006209,7 +1006139,7 @@ var PerformancePlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "per4_plan_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1006469,7 +1006399,7 @@ var ReportTemplateEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "rep4_tpl_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1006675,7 +1006605,7 @@ var ReportScheduleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "rep4_sch_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1006881,7 +1006811,7 @@ var ReportDataEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "rep4_dat_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1007087,7 +1007017,7 @@ var ReportDistributionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "rep4_dis_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1007299,7 +1007229,7 @@ var ReportArchiveEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "rep4_arc_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1007538,7 +1007468,7 @@ var DashboardLayoutEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "dash4_lay_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1007757,7 +1007687,7 @@ var DashboardWidgetEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "dash4_wid_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1007971,7 +1007901,7 @@ var DashboardFilterEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "dash4_fil_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1008184,7 +1008114,7 @@ var DashboardThemeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "dash4_thm_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1008403,7 +1008333,7 @@ var DashboardPermissionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "dash4_per_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1008646,7 +1008576,7 @@ var ContractTemplateEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ctr4_tpl_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1008865,7 +1008795,7 @@ var ContractPartyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ctr4_pty_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1009073,7 +1009003,7 @@ var ContractClauseEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ctr4_cls_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1009290,7 +1009220,7 @@ var ContractAmendmentEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ctr4_amd_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1009503,7 +1009433,7 @@ var ContractComplianceEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ctr4_cpl_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1009747,7 +1009677,7 @@ var AssetInventoryEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ast4_inv_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1009966,7 +1009896,7 @@ var AssetLifecycleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ast4_life_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1010184,7 +1010114,7 @@ var AssetDepreciationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ast4_dep_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1010405,7 +1010335,7 @@ var AssetMaintenanceEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ast4_mtn_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1010617,7 +1010547,7 @@ var AssetAllocationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ast4_alloc_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1010860,7 +1010790,7 @@ var AcceptanceCriteriaEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "acc4_crit_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1011067,7 +1010997,7 @@ var AcceptanceTestEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "acc4_test_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1011278,7 +1011208,7 @@ var AcceptanceRecordEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "acc4_rec_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1011489,7 +1011419,7 @@ var AcceptanceSignoffEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "acc4_sign_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1011700,7 +1011630,7 @@ var AcceptanceDefectEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "acc4_def_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1011943,7 +1011873,7 @@ var OperationsMonitorEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ops4_mon_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1012143,7 +1012073,7 @@ var OperationsAlertEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ops4_alert_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1012343,7 +1012273,7 @@ var OperationsTaskEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ops4_task_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1012543,7 +1012473,7 @@ var OperationsRunbookEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ops4_run_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1012743,7 +1012673,7 @@ var OperationsMetricEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "ops4_met_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1015184,7 +1015114,6 @@ var BaselineManager4 = class {
 var baselineDefinitionEditor4 = new BaselineDefinitionEditor4();
 var baselineVersionEditor4 = new BaselineVersionEditor4();
 var baselineChangeEditor4 = new BaselineChangeEditor4();
-var baselineAuditEditor4 = new BaselineAuditEditor4();
 var baselineApprovalEditor4 = new BaselineApprovalEditor4();
 var baselineManager4 = new BaselineManager4();
 var CabRequestEditor4 = class {
@@ -1015934,7 +1015863,7 @@ var DrPlanEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016068,7 +1015997,7 @@ var DrSiteEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016206,7 +1016135,7 @@ var DrBackupEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016345,7 +1016274,7 @@ var DrTestEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016485,7 +1016414,7 @@ var DrRecoveryEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016654,7 +1016583,7 @@ var CapacityDemandEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016788,7 +1016717,7 @@ var CapacitySupplyEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1016926,7 +1016855,7 @@ var CapacityForecastEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1017063,7 +1016992,7 @@ var CapacityThresholdEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1017199,7 +1017128,7 @@ var CapacityActionEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var empty = { items: [], nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(empty));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(empty)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1017378,7 +1017307,7 @@ var DataPolicyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1017501,7 +1017430,7 @@ var DataQualityEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1017624,7 +1017553,7 @@ var DataCatalogEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1017747,7 +1017676,7 @@ var DataLineageEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1017870,7 +1017799,7 @@ var DataStewardEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018024,7 +1017953,7 @@ var IdentityAccountEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018147,7 +1018076,7 @@ var IdentityRoleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018270,7 +1018199,7 @@ var IdentitySessionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018393,7 +1018322,7 @@ var IdentityCredentialEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018516,7 +1018445,7 @@ var IdentityAuditEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018644,7 +1018573,6 @@ var identityAccountEditor4 = new IdentityAccountEditor4();
 var identityRoleEditor4 = new IdentityRoleEditor4();
 var identitySessionEditor4 = new IdentitySessionEditor4();
 var identityCredentialEditor4 = new IdentityCredentialEditor4();
-var identityAuditEditor4 = new IdentityAuditEditor4();
 var identityManager4 = new IdentityManager4();
 var AccessPolicyEditor4 = class {
   constructor() {
@@ -1018670,7 +1018598,7 @@ var AccessPolicyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018793,7 +1018721,7 @@ var AccessRequestEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1018916,7 +1018844,7 @@ var AccessGrantEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019039,7 +1018967,7 @@ var AccessReviewEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019162,7 +1019090,7 @@ var AccessViolationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019316,7 +1019244,7 @@ var EncryptionKeyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019439,7 +1019367,7 @@ var EncryptionAlgorithmEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019562,7 +1019490,7 @@ var EncryptionCertEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019685,7 +1019613,7 @@ var EncryptionRotationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019808,7 +1019736,7 @@ var EncryptionAuditEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1019936,7 +1019864,6 @@ var encryptionKeyEditor4 = new EncryptionKeyEditor4();
 var encryptionAlgorithmEditor4 = new EncryptionAlgorithmEditor4();
 var encryptionCertEditor4 = new EncryptionCertEditor4();
 var encryptionRotationEditor4 = new EncryptionRotationEditor4();
-var encryptionAuditEditor4 = new EncryptionAuditEditor4();
 var encryptionManager4 = new EncryptionManager4();
 var VulnerabilityScanEditor4 = class {
   constructor() {
@@ -1019962,7 +1019889,7 @@ var VulnerabilityScanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020085,7 +1020012,7 @@ var VulnerabilityFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020208,7 +1020135,7 @@ var VulnerabilityPatchEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020331,7 +1020258,7 @@ var VulnerabilityExploitEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020454,7 +1020381,7 @@ var VulnerabilityMitigationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020608,7 +1020535,7 @@ var PatchCatalogEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020731,7 +1020658,7 @@ var PatchDeploymentEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020854,7 +1020781,7 @@ var PatchScheduleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1020977,7 +1020904,7 @@ var PatchTestEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021100,7 +1021027,7 @@ var PatchComplianceEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021254,7 +1021181,7 @@ var SecurityEventEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021377,7 +1021304,7 @@ var SecurityResponseEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021500,7 +1021427,7 @@ var SecurityForensicEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021623,7 +1021550,7 @@ var SecurityImpactEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021746,7 +1021673,7 @@ var SecurityReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1021900,7 +1021827,7 @@ var PentestPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022023,7 +1021950,7 @@ var PentestScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022146,7 +1022073,7 @@ var PentestFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022269,7 +1022196,7 @@ var PentestExploitEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022392,7 +1022319,7 @@ var PentestReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022546,7 +1022473,7 @@ var AuditLogEntryEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022669,7 +1022596,7 @@ var AuditLogSearchEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022792,7 +1022719,7 @@ var AuditLogFilterEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1022915,7 +1022842,7 @@ var AuditLogExportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023038,7 +1022965,7 @@ var AuditLogRetentionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023162,12 +1023089,6 @@ var AuditLogManager4 = class {
     return ov.entry.count + ov.search.count + ov.filter.count + ov.export.count + ov.retention.count;
   }
 };
-var auditLogEntryEditor4 = new AuditLogEntryEditor4();
-var auditLogSearchEditor4 = new AuditLogSearchEditor4();
-var auditLogFilterEditor4 = new AuditLogFilterEditor4();
-var auditLogExportEditor4 = new AuditLogExportEditor4();
-var auditLogRetentionEditor4 = new AuditLogRetentionEditor4();
-var auditLogManager4 = new AuditLogManager4();
 var AlertRuleEditor4 = class {
   constructor() {
     var t = this;
@@ -1023192,7 +1023113,7 @@ var AlertRuleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023315,7 +1023236,7 @@ var AlertChannelEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023438,7 +1023359,7 @@ var AlertSuppressionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023561,7 +1023482,7 @@ var AlertEscalationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023684,7 +1023605,7 @@ var AlertNotificationEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023838,7 +1023759,7 @@ var BackupPolicyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1023961,7 +1023882,7 @@ var BackupScheduleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024084,7 +1024005,7 @@ var BackupStorageEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024207,7 +1024128,7 @@ var BackupRestoreEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024330,7 +1024251,7 @@ var BackupVerifyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024484,7 +1024405,7 @@ var RecoveryPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024607,7 +1024528,7 @@ var RecoveryTestEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024730,7 +1024651,7 @@ var RecoverySiteEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024853,7 +1024774,7 @@ var RecoveryResourceEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1024976,7 +1024897,7 @@ var RecoveryAuditEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025104,7 +1025025,6 @@ var recoveryPlanEditor4 = new RecoveryPlanEditor4();
 var recoveryTestEditor4 = new RecoveryTestEditor4();
 var recoverySiteEditor4 = new RecoverySiteEditor4();
 var recoveryResourceEditor4 = new RecoveryResourceEditor4();
-var recoveryAuditEditor4 = new RecoveryAuditEditor4();
 var recoveryManager4 = new RecoveryManager4();
 var ArchivePolicyEditor4 = class {
   constructor() {
@@ -1025130,7 +1025050,7 @@ var ArchivePolicyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025253,7 +1025173,7 @@ var ArchiveScheduleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025376,7 +1025296,7 @@ var ArchiveStorageEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025499,7 +1025419,7 @@ var ArchiveIndexEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025622,7 +1025542,7 @@ var ArchiveRetrieveEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025776,7 +1025696,7 @@ var MetadataSchemaEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1025899,7 +1025819,7 @@ var MetadataMappingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026022,7 +1025942,7 @@ var MetadataQualityEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026145,7 +1026065,7 @@ var MetadataLineageEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026268,7 +1026188,7 @@ var MetadataGlossaryEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026422,7 +1026342,7 @@ var DataQualityRuleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026545,7 +1026465,7 @@ var DataQualityProfileEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026668,7 +1026588,7 @@ var DataQualityIssueEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026792,7 +1026712,7 @@ var DataQualityScoreEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1026915,7 +1026835,7 @@ var DataQualityReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027069,7 +1026989,7 @@ var MasterDataEntityEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027192,7 +1027112,7 @@ var MasterDataHierarchyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027315,7 +1027235,7 @@ var MasterDataAttributeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027438,7 +1027358,7 @@ var MasterDataRelationshipEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027561,7 +1027481,7 @@ var MasterDataWorkflowEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027715,7 +1027635,7 @@ var DataLifecycleStageEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027839,7 +1027759,7 @@ var DataLifecyclePolicyEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1027962,7 +1027882,7 @@ var DataLifecycleEventEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028086,7 +1028006,7 @@ var DataLifecycleRuleEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028209,7 +1028129,7 @@ var DataLifecycleMonitorEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028363,7 +1028283,7 @@ var ConfigBaselineAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028486,7 +1028406,7 @@ var ConfigBaselineAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028609,7 +1028529,7 @@ var ConfigBaselineAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028732,7 +1028652,7 @@ var ConfigBaselineAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028855,7 +1028775,7 @@ var ConfigBaselineAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1028979,12 +1028899,6 @@ var ConfigBaselineAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var configBaselineAuditPlanEditor4 = new ConfigBaselineAuditPlanEditor4();
-var configBaselineAuditScopeEditor4 = new ConfigBaselineAuditScopeEditor4();
-var configBaselineAuditFindingEditor4 = new ConfigBaselineAuditFindingEditor4();
-var configBaselineAuditReportEditor4 = new ConfigBaselineAuditReportEditor4();
-var configBaselineAuditActionEditor4 = new ConfigBaselineAuditActionEditor4();
-var configBaselineAuditManager4 = new ConfigBaselineAuditManager4();
 var DataGovAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1029009,7 +1028923,7 @@ var DataGovAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029132,7 +1029046,7 @@ var DataGovAuditDomainEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029255,7 +1029169,7 @@ var DataGovAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029378,7 +1029292,7 @@ var DataGovAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029501,7 +1029415,7 @@ var DataGovAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029625,12 +1029539,6 @@ var DataGovAuditManager4 = class {
     return ov.plan.count + ov.domain.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var dataGovAuditPlanEditor4 = new DataGovAuditPlanEditor4();
-var dataGovAuditDomainEditor4 = new DataGovAuditDomainEditor4();
-var dataGovAuditFindingEditor4 = new DataGovAuditFindingEditor4();
-var dataGovAuditReportEditor4 = new DataGovAuditReportEditor4();
-var dataGovAuditActionEditor4 = new DataGovAuditActionEditor4();
-var dataGovAuditManager4 = new DataGovAuditManager4();
 var ServiceQualityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1029655,7 +1029563,7 @@ var ServiceQualityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029778,7 +1029686,7 @@ var ServiceQualityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1029901,7 +1029809,7 @@ var ServiceQualityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030024,7 +1029932,7 @@ var ServiceQualityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030147,7 +1030055,7 @@ var ServiceQualityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030271,12 +1030179,6 @@ var ServiceQualityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var serviceQualityAuditPlanEditor4 = new ServiceQualityAuditPlanEditor4();
-var serviceQualityAuditScopeEditor4 = new ServiceQualityAuditScopeEditor4();
-var serviceQualityAuditFindingEditor4 = new ServiceQualityAuditFindingEditor4();
-var serviceQualityAuditReportEditor4 = new ServiceQualityAuditReportEditor4();
-var serviceQualityAuditActionEditor4 = new ServiceQualityAuditActionEditor4();
-var serviceQualityAuditManager4 = new ServiceQualityAuditManager4();
 var CapacityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1030301,7 +1030203,7 @@ var CapacityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030424,7 +1030326,7 @@ var CapacityAuditResourceEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030547,7 +1030449,7 @@ var CapacityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030670,7 +1030572,7 @@ var CapacityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030793,7 +1030695,7 @@ var CapacityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1030917,12 +1030819,6 @@ var CapacityAuditManager4 = class {
     return ov.plan.count + ov.resource.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var capacityAuditPlanEditor4 = new CapacityAuditPlanEditor4();
-var capacityAuditResourceEditor4 = new CapacityAuditResourceEditor4();
-var capacityAuditFindingEditor4 = new CapacityAuditFindingEditor4();
-var capacityAuditReportEditor4 = new CapacityAuditReportEditor4();
-var capacityAuditActionEditor4 = new CapacityAuditActionEditor4();
-var capacityAuditManager4 = new CapacityAuditManager4();
 var SecurityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1030947,7 +1030843,7 @@ var SecurityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031070,7 +1030966,7 @@ var SecurityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031193,7 +1031089,7 @@ var SecurityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031316,7 +1031212,7 @@ var SecurityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031439,7 +1031335,7 @@ var SecurityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031563,12 +1031459,6 @@ var SecurityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var securityAuditPlanEditor4 = new SecurityAuditPlanEditor4();
-var securityAuditScopeEditor4 = new SecurityAuditScopeEditor4();
-var securityAuditFindingEditor4 = new SecurityAuditFindingEditor4();
-var securityAuditReportEditor4 = new SecurityAuditReportEditor4();
-var securityAuditActionEditor4 = new SecurityAuditActionEditor4();
-var securityAuditManager4 = new SecurityAuditManager4();
 var ComplianceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1031593,7 +1031483,7 @@ var ComplianceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031716,7 +1031606,7 @@ var ComplianceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031839,7 +1031729,7 @@ var ComplianceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1031962,7 +1031852,7 @@ var ComplianceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032085,7 +1031975,7 @@ var ComplianceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032209,12 +1032099,6 @@ var ComplianceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var complianceAuditPlanEditor4 = new ComplianceAuditPlanEditor4();
-var complianceAuditScopeEditor4 = new ComplianceAuditScopeEditor4();
-var complianceAuditFindingEditor4 = new ComplianceAuditFindingEditor4();
-var complianceAuditReportEditor4 = new ComplianceAuditReportEditor4();
-var complianceAuditActionEditor4 = new ComplianceAuditActionEditor4();
-var complianceAuditManager4 = new ComplianceAuditManager4();
 var OpsAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1032239,7 +1032123,7 @@ var OpsAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032362,7 +1032246,7 @@ var OpsAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032485,7 +1032369,7 @@ var OpsAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032608,7 +1032492,7 @@ var OpsAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032731,7 +1032615,7 @@ var OpsAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1032855,12 +1032739,6 @@ var OpsAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var opsAuditPlanEditor4 = new OpsAuditPlanEditor4();
-var opsAuditScopeEditor4 = new OpsAuditScopeEditor4();
-var opsAuditFindingEditor4 = new OpsAuditFindingEditor4();
-var opsAuditReportEditor4 = new OpsAuditReportEditor4();
-var opsAuditActionEditor4 = new OpsAuditActionEditor4();
-var opsAuditManager4 = new OpsAuditManager4();
 var PerformanceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1032885,7 +1032763,7 @@ var PerformanceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033008,7 +1032886,7 @@ var PerformanceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033131,7 +1033009,7 @@ var PerformanceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033254,7 +1033132,7 @@ var PerformanceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033377,7 +1033255,7 @@ var PerformanceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033501,12 +1033379,6 @@ var PerformanceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var performanceAuditPlanEditor4 = new PerformanceAuditPlanEditor4();
-var performanceAuditScopeEditor4 = new PerformanceAuditScopeEditor4();
-var performanceAuditFindingEditor4 = new PerformanceAuditFindingEditor4();
-var performanceAuditReportEditor4 = new PerformanceAuditReportEditor4();
-var performanceAuditActionEditor4 = new PerformanceAuditActionEditor4();
-var performanceAuditManager4 = new PerformanceAuditManager4();
 var AssetAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1033531,7 +1033403,7 @@ var AssetAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033654,7 +1033526,7 @@ var AssetAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033777,7 +1033649,7 @@ var AssetAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1033900,7 +1033772,7 @@ var AssetAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034023,7 +1033895,7 @@ var AssetAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034147,12 +1034019,6 @@ var AssetAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var assetAuditPlanEditor4 = new AssetAuditPlanEditor4();
-var assetAuditScopeEditor4 = new AssetAuditScopeEditor4();
-var assetAuditFindingEditor4 = new AssetAuditFindingEditor4();
-var assetAuditReportEditor4 = new AssetAuditReportEditor4();
-var assetAuditActionEditor4 = new AssetAuditActionEditor4();
-var assetAuditManager4 = new AssetAuditManager4();
 var RiskAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1034177,7 +1034043,7 @@ var RiskAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034300,7 +1034166,7 @@ var RiskAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034423,7 +1034289,7 @@ var RiskAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034546,7 +1034412,7 @@ var RiskAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034669,7 +1034535,7 @@ var RiskAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034793,12 +1034659,6 @@ var RiskAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var riskAuditPlanEditor4 = new RiskAuditPlanEditor4();
-var riskAuditScopeEditor4 = new RiskAuditScopeEditor4();
-var riskAuditFindingEditor4 = new RiskAuditFindingEditor4();
-var riskAuditReportEditor4 = new RiskAuditReportEditor4();
-var riskAuditActionEditor4 = new RiskAuditActionEditor4();
-var riskAuditManager4 = new RiskAuditManager4();
 var ChangeAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1034823,7 +1034683,7 @@ var ChangeAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1034946,7 +1034806,7 @@ var ChangeAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035069,7 +1034929,7 @@ var ChangeAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035192,7 +1035052,7 @@ var ChangeAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035315,7 +1035175,7 @@ var ChangeAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035439,12 +1035299,6 @@ var ChangeAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var changeAuditPlanEditor4 = new ChangeAuditPlanEditor4();
-var changeAuditScopeEditor4 = new ChangeAuditScopeEditor4();
-var changeAuditFindingEditor4 = new ChangeAuditFindingEditor4();
-var changeAuditReportEditor4 = new ChangeAuditReportEditor4();
-var changeAuditActionEditor4 = new ChangeAuditActionEditor4();
-var changeAuditManager4 = new ChangeAuditManager4();
 var ReleaseAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1035469,7 +1035323,7 @@ var ReleaseAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035592,7 +1035446,7 @@ var ReleaseAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035715,7 +1035569,7 @@ var ReleaseAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035838,7 +1035692,7 @@ var ReleaseAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1035961,7 +1035815,7 @@ var ReleaseAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036085,12 +1035939,6 @@ var ReleaseAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var releaseAuditPlanEditor4 = new ReleaseAuditPlanEditor4();
-var releaseAuditScopeEditor4 = new ReleaseAuditScopeEditor4();
-var releaseAuditFindingEditor4 = new ReleaseAuditFindingEditor4();
-var releaseAuditReportEditor4 = new ReleaseAuditReportEditor4();
-var releaseAuditActionEditor4 = new ReleaseAuditActionEditor4();
-var releaseAuditManager4 = new ReleaseAuditManager4();
 var IncidentAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1036115,7 +1035963,7 @@ var IncidentAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036238,7 +1036086,7 @@ var IncidentAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036361,7 +1036209,7 @@ var IncidentAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036484,7 +1036332,7 @@ var IncidentAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036607,7 +1036455,7 @@ var IncidentAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036731,12 +1036579,6 @@ var IncidentAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var incidentAuditPlanEditor4 = new IncidentAuditPlanEditor4();
-var incidentAuditScopeEditor4 = new IncidentAuditScopeEditor4();
-var incidentAuditFindingEditor4 = new IncidentAuditFindingEditor4();
-var incidentAuditReportEditor4 = new IncidentAuditReportEditor4();
-var incidentAuditActionEditor4 = new IncidentAuditActionEditor4();
-var incidentAuditManager4 = new IncidentAuditManager4();
 var ProblemAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1036761,7 +1036603,7 @@ var ProblemAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1036884,7 +1036726,7 @@ var ProblemAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037007,7 +1036849,7 @@ var ProblemAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037130,7 +1036972,7 @@ var ProblemAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037253,7 +1037095,7 @@ var ProblemAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037377,12 +1037219,6 @@ var ProblemAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var problemAuditPlanEditor4 = new ProblemAuditPlanEditor4();
-var problemAuditScopeEditor4 = new ProblemAuditScopeEditor4();
-var problemAuditFindingEditor4 = new ProblemAuditFindingEditor4();
-var problemAuditReportEditor4 = new ProblemAuditReportEditor4();
-var problemAuditActionEditor4 = new ProblemAuditActionEditor4();
-var problemAuditManager4 = new ProblemAuditManager4();
 var ServiceContinuityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1037407,7 +1037243,7 @@ var ServiceContinuityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037530,7 +1037366,7 @@ var ServiceContinuityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037653,7 +1037489,7 @@ var ServiceContinuityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037776,7 +1037612,7 @@ var ServiceContinuityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1037899,7 +1037735,7 @@ var ServiceContinuityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038023,12 +1037859,6 @@ var ServiceContinuityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var serviceContinuityAuditPlanEditor4 = new ServiceContinuityAuditPlanEditor4();
-var serviceContinuityAuditScopeEditor4 = new ServiceContinuityAuditScopeEditor4();
-var serviceContinuityAuditFindingEditor4 = new ServiceContinuityAuditFindingEditor4();
-var serviceContinuityAuditReportEditor4 = new ServiceContinuityAuditReportEditor4();
-var serviceContinuityAuditActionEditor4 = new ServiceContinuityAuditActionEditor4();
-var serviceContinuityAuditManager4 = new ServiceContinuityAuditManager4();
 var TrainingAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1038053,7 +1037883,7 @@ var TrainingAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038176,7 +1038006,7 @@ var TrainingAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038299,7 +1038129,7 @@ var TrainingAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038422,7 +1038252,7 @@ var TrainingAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038545,7 +1038375,7 @@ var TrainingAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038669,12 +1038499,6 @@ var TrainingAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var trainingAuditPlanEditor4 = new TrainingAuditPlanEditor4();
-var trainingAuditScopeEditor4 = new TrainingAuditScopeEditor4();
-var trainingAuditFindingEditor4 = new TrainingAuditFindingEditor4();
-var trainingAuditReportEditor4 = new TrainingAuditReportEditor4();
-var trainingAuditActionEditor4 = new TrainingAuditActionEditor4();
-var trainingAuditManager4 = new TrainingAuditManager4();
 var DocumentAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1038699,7 +1038523,7 @@ var DocumentAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038831,7 +1038655,7 @@ var DocumentAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1038963,7 +1038787,7 @@ var DocumentAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039095,7 +1038919,7 @@ var DocumentAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039227,7 +1039051,7 @@ var DocumentAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039360,12 +1039184,6 @@ var DocumentAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var documentAuditPlanEditor4 = new DocumentAuditPlanEditor4();
-var documentAuditScopeEditor4 = new DocumentAuditScopeEditor4();
-var documentAuditFindingEditor4 = new DocumentAuditFindingEditor4();
-var documentAuditReportEditor4 = new DocumentAuditReportEditor4();
-var documentAuditActionEditor4 = new DocumentAuditActionEditor4();
-var documentAuditManager4 = new DocumentAuditManager4();
 var KnowledgeAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1039390,7 +1039208,7 @@ var KnowledgeAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039522,7 +1039340,7 @@ var KnowledgeAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039654,7 +1039472,7 @@ var KnowledgeAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039786,7 +1039604,7 @@ var KnowledgeAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1039918,7 +1039736,7 @@ var KnowledgeAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040051,12 +1039869,6 @@ var KnowledgeAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var knowledgeAuditPlanEditor4 = new KnowledgeAuditPlanEditor4();
-var knowledgeAuditScopeEditor4 = new KnowledgeAuditScopeEditor4();
-var knowledgeAuditFindingEditor4 = new KnowledgeAuditFindingEditor4();
-var knowledgeAuditReportEditor4 = new KnowledgeAuditReportEditor4();
-var knowledgeAuditActionEditor4 = new KnowledgeAuditActionEditor4();
-var knowledgeAuditManager4 = new KnowledgeAuditManager4();
 var ServiceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1040081,7 +1039893,7 @@ var ServiceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040213,7 +1040025,7 @@ var ServiceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040345,7 +1040157,7 @@ var ServiceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040477,7 +1040289,7 @@ var ServiceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040609,7 +1040421,7 @@ var ServiceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040742,12 +1040554,6 @@ var ServiceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var serviceAuditPlanEditor4 = new ServiceAuditPlanEditor4();
-var serviceAuditScopeEditor4 = new ServiceAuditScopeEditor4();
-var serviceAuditFindingEditor4 = new ServiceAuditFindingEditor4();
-var serviceAuditReportEditor4 = new ServiceAuditReportEditor4();
-var serviceAuditActionEditor4 = new ServiceAuditActionEditor4();
-var serviceAuditManager4 = new ServiceAuditManager4();
 var SLAAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1040772,7 +1040578,7 @@ var SLAAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1040904,7 +1040710,7 @@ var SLAAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041036,7 +1040842,7 @@ var SLAAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041168,7 +1040974,7 @@ var SLAAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041300,7 +1041106,7 @@ var SLAAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041433,12 +1041239,6 @@ var SLAAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var slaAuditPlanEditor4 = new SLAAuditPlanEditor4();
-var slaAuditScopeEditor4 = new SLAAuditScopeEditor4();
-var slaAuditFindingEditor4 = new SLAAuditFindingEditor4();
-var slaAuditReportEditor4 = new SLAAuditReportEditor4();
-var slaAuditActionEditor4 = new SLAAuditActionEditor4();
-var slaAuditManager4 = new SLAAuditManager4();
 var ProjectAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1041463,7 +1041263,7 @@ var ProjectAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041595,7 +1041395,7 @@ var ProjectAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041727,7 +1041527,7 @@ var ProjectAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041859,7 +1041659,7 @@ var ProjectAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1041991,7 +1041791,7 @@ var ProjectAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042124,12 +1041924,6 @@ var ProjectAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var projectAuditPlanEditor4 = new ProjectAuditPlanEditor4();
-var projectAuditScopeEditor4 = new ProjectAuditScopeEditor4();
-var projectAuditFindingEditor4 = new ProjectAuditFindingEditor4();
-var projectAuditReportEditor4 = new ProjectAuditReportEditor4();
-var projectAuditActionEditor4 = new ProjectAuditActionEditor4();
-var projectAuditManager4 = new ProjectAuditManager4();
 var RequirementAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1042154,7 +1041948,7 @@ var RequirementAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042286,7 +1042080,7 @@ var RequirementAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042418,7 +1042212,7 @@ var RequirementAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042550,7 +1042344,7 @@ var RequirementAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042682,7 +1042476,7 @@ var RequirementAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042815,12 +1042609,6 @@ var RequirementAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var requirementAuditPlanEditor4 = new RequirementAuditPlanEditor4();
-var requirementAuditScopeEditor4 = new RequirementAuditScopeEditor4();
-var requirementAuditFindingEditor4 = new RequirementAuditFindingEditor4();
-var requirementAuditReportEditor4 = new RequirementAuditReportEditor4();
-var requirementAuditActionEditor4 = new RequirementAuditActionEditor4();
-var requirementAuditManager4 = new RequirementAuditManager4();
 var SupplierAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1042845,7 +1042633,7 @@ var SupplierAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1042977,7 +1042765,7 @@ var SupplierAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043109,7 +1042897,7 @@ var SupplierAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043241,7 +1043029,7 @@ var SupplierAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043373,7 +1043161,7 @@ var SupplierAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043506,12 +1043294,6 @@ var SupplierAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var supplierAuditPlanEditor4 = new SupplierAuditPlanEditor4();
-var supplierAuditScopeEditor4 = new SupplierAuditScopeEditor4();
-var supplierAuditFindingEditor4 = new SupplierAuditFindingEditor4();
-var supplierAuditReportEditor4 = new SupplierAuditReportEditor4();
-var supplierAuditActionEditor4 = new SupplierAuditActionEditor4();
-var supplierAuditManager4 = new SupplierAuditManager4();
 var ContractAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1043536,7 +1043318,7 @@ var ContractAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043668,7 +1043450,7 @@ var ContractAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043800,7 +1043582,7 @@ var ContractAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1043932,7 +1043714,7 @@ var ContractAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044064,7 +1043846,7 @@ var ContractAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044197,12 +1043979,6 @@ var ContractAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var contractAuditPlanEditor4 = new ContractAuditPlanEditor4();
-var contractAuditScopeEditor4 = new ContractAuditScopeEditor4();
-var contractAuditFindingEditor4 = new ContractAuditFindingEditor4();
-var contractAuditReportEditor4 = new ContractAuditReportEditor4();
-var contractAuditActionEditor4 = new ContractAuditActionEditor4();
-var contractAuditManager4 = new ContractAuditManager4();
 var AcceptanceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1044227,7 +1044003,7 @@ var AcceptanceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044359,7 +1044135,7 @@ var AcceptanceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044491,7 +1044267,7 @@ var AcceptanceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044623,7 +1044399,7 @@ var AcceptanceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044755,7 +1044531,7 @@ var AcceptanceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1044888,12 +1044664,6 @@ var AcceptanceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var acceptanceAuditPlanEditor4 = new AcceptanceAuditPlanEditor4();
-var acceptanceAuditScopeEditor4 = new AcceptanceAuditScopeEditor4();
-var acceptanceAuditFindingEditor4 = new AcceptanceAuditFindingEditor4();
-var acceptanceAuditReportEditor4 = new AcceptanceAuditReportEditor4();
-var acceptanceAuditActionEditor4 = new AcceptanceAuditActionEditor4();
-var acceptanceAuditManager4 = new AcceptanceAuditManager4();
 var ContinuousImprovementAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1044918,7 +1044688,7 @@ var ContinuousImprovementAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045050,7 +1044820,7 @@ var ContinuousImprovementAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045182,7 +1044952,7 @@ var ContinuousImprovementAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045314,7 +1045084,7 @@ var ContinuousImprovementAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045446,7 +1045216,7 @@ var ContinuousImprovementAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045579,12 +1045349,6 @@ var ContinuousImprovementAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var continuousImprovementAuditPlanEditor4 = new ContinuousImprovementAuditPlanEditor4();
-var continuousImprovementAuditScopeEditor4 = new ContinuousImprovementAuditScopeEditor4();
-var continuousImprovementAuditFindingEditor4 = new ContinuousImprovementAuditFindingEditor4();
-var continuousImprovementAuditReportEditor4 = new ContinuousImprovementAuditReportEditor4();
-var continuousImprovementAuditActionEditor4 = new ContinuousImprovementAuditActionEditor4();
-var continuousImprovementAuditManager4 = new ContinuousImprovementAuditManager4();
 var ServiceRequestAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1045609,7 +1045373,7 @@ var ServiceRequestAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045741,7 +1045505,7 @@ var ServiceRequestAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1045873,7 +1045637,7 @@ var ServiceRequestAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046005,7 +1045769,7 @@ var ServiceRequestAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046137,7 +1045901,7 @@ var ServiceRequestAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046270,12 +1046034,6 @@ var ServiceRequestAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var serviceRequestAuditPlanEditor4 = new ServiceRequestAuditPlanEditor4();
-var serviceRequestAuditScopeEditor4 = new ServiceRequestAuditScopeEditor4();
-var serviceRequestAuditFindingEditor4 = new ServiceRequestAuditFindingEditor4();
-var serviceRequestAuditReportEditor4 = new ServiceRequestAuditReportEditor4();
-var serviceRequestAuditActionEditor4 = new ServiceRequestAuditActionEditor4();
-var serviceRequestAuditManager4 = new ServiceRequestAuditManager4();
 var ITBudgetAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1046300,7 +1046058,7 @@ var ITBudgetAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046432,7 +1046190,7 @@ var ITBudgetAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046564,7 +1046322,7 @@ var ITBudgetAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046696,7 +1046454,7 @@ var ITBudgetAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046828,7 +1046586,7 @@ var ITBudgetAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1046961,12 +1046719,6 @@ var ITBudgetAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var itBudgetAuditPlanEditor4 = new ITBudgetAuditPlanEditor4();
-var itBudgetAuditScopeEditor4 = new ITBudgetAuditScopeEditor4();
-var itBudgetAuditFindingEditor4 = new ITBudgetAuditFindingEditor4();
-var itBudgetAuditReportEditor4 = new ITBudgetAuditReportEditor4();
-var itBudgetAuditActionEditor4 = new ITBudgetAuditActionEditor4();
-var itBudgetAuditManager4 = new ITBudgetAuditManager4();
 var InformationSecurityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1046991,7 +1046743,7 @@ var InformationSecurityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047123,7 +1046875,7 @@ var InformationSecurityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047255,7 +1047007,7 @@ var InformationSecurityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047387,7 +1047139,7 @@ var InformationSecurityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047519,7 +1047271,7 @@ var InformationSecurityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047652,12 +1047404,6 @@ var InformationSecurityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var informationSecurityAuditPlanEditor4 = new InformationSecurityAuditPlanEditor4();
-var informationSecurityAuditScopeEditor4 = new InformationSecurityAuditScopeEditor4();
-var informationSecurityAuditFindingEditor4 = new InformationSecurityAuditFindingEditor4();
-var informationSecurityAuditReportEditor4 = new InformationSecurityAuditReportEditor4();
-var informationSecurityAuditActionEditor4 = new InformationSecurityAuditActionEditor4();
-var informationSecurityAuditManager4 = new InformationSecurityAuditManager4();
 var ProcurementAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1047682,7 +1047428,7 @@ var ProcurementAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047814,7 +1047560,7 @@ var ProcurementAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1047946,7 +1047692,7 @@ var ProcurementAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048078,7 +1047824,7 @@ var ProcurementAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048210,7 +1047956,7 @@ var ProcurementAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048343,12 +1048089,6 @@ var ProcurementAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var procurementAuditPlanEditor4 = new ProcurementAuditPlanEditor4();
-var procurementAuditScopeEditor4 = new ProcurementAuditScopeEditor4();
-var procurementAuditFindingEditor4 = new ProcurementAuditFindingEditor4();
-var procurementAuditReportEditor4 = new ProcurementAuditReportEditor4();
-var procurementAuditActionEditor4 = new ProcurementAuditActionEditor4();
-var procurementAuditManager4 = new ProcurementAuditManager4();
 var ReportAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1048373,7 +1048113,7 @@ var ReportAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048505,7 +1048245,7 @@ var ReportAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048637,7 +1048377,7 @@ var ReportAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048769,7 +1048509,7 @@ var ReportAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1048901,7 +1048641,7 @@ var ReportAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049034,12 +1048774,6 @@ var ReportAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var reportAuditPlanEditor4 = new ReportAuditPlanEditor4();
-var reportAuditScopeEditor4 = new ReportAuditScopeEditor4();
-var reportAuditFindingEditor4 = new ReportAuditFindingEditor4();
-var reportAuditReportEditor4 = new ReportAuditReportEditor4();
-var reportAuditActionEditor4 = new ReportAuditActionEditor4();
-var reportAuditManager4 = new ReportAuditManager4();
 var DashboardAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1049064,7 +1048798,7 @@ var DashboardAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049196,7 +1048930,7 @@ var DashboardAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049328,7 +1049062,7 @@ var DashboardAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049460,7 +1049194,7 @@ var DashboardAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049592,7 +1049326,7 @@ var DashboardAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049725,12 +1049459,6 @@ var DashboardAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var dashboardAuditPlanEditor4 = new DashboardAuditPlanEditor4();
-var dashboardAuditScopeEditor4 = new DashboardAuditScopeEditor4();
-var dashboardAuditFindingEditor4 = new DashboardAuditFindingEditor4();
-var dashboardAuditReportEditor4 = new DashboardAuditReportEditor4();
-var dashboardAuditActionEditor4 = new DashboardAuditActionEditor4();
-var dashboardAuditManager4 = new DashboardAuditManager4();
 var ReleaseAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1049755,7 +1049483,7 @@ var ReleaseAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1049887,7 +1049615,7 @@ var ReleaseAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050019,7 +1049747,7 @@ var ReleaseAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050151,7 +1049879,7 @@ var ReleaseAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050283,7 +1050011,7 @@ var ReleaseAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050416,12 +1050144,6 @@ var ReleaseAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var releaseAuditPlanEditor4 = new ReleaseAuditPlanEditor4();
-var releaseAuditScopeEditor4 = new ReleaseAuditScopeEditor4();
-var releaseAuditFindingEditor4 = new ReleaseAuditFindingEditor4();
-var releaseAuditReportEditor4 = new ReleaseAuditReportEditor4();
-var releaseAuditActionEditor4 = new ReleaseAuditActionEditor4();
-var releaseAuditManager4 = new ReleaseAuditManager4();
 var ChangeAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1050446,7 +1050168,7 @@ var ChangeAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050578,7 +1050300,7 @@ var ChangeAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050710,7 +1050432,7 @@ var ChangeAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050842,7 +1050564,7 @@ var ChangeAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1050974,7 +1050696,7 @@ var ChangeAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051107,12 +1050829,6 @@ var ChangeAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var changeAuditPlanEditor4 = new ChangeAuditPlanEditor4();
-var changeAuditScopeEditor4 = new ChangeAuditScopeEditor4();
-var changeAuditFindingEditor4 = new ChangeAuditFindingEditor4();
-var changeAuditReportEditor4 = new ChangeAuditReportEditor4();
-var changeAuditActionEditor4 = new ChangeAuditActionEditor4();
-var changeAuditManager4 = new ChangeAuditManager4();
 var LessonLearnedAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1051137,7 +1050853,7 @@ var LessonLearnedAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051269,7 +1050985,7 @@ var LessonLearnedAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051401,7 +1051117,7 @@ var LessonLearnedAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051533,7 +1051249,7 @@ var LessonLearnedAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051665,7 +1051381,7 @@ var LessonLearnedAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051798,12 +1051514,6 @@ var LessonLearnedAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var lessonLearnedAuditPlanEditor4 = new LessonLearnedAuditPlanEditor4();
-var lessonLearnedAuditScopeEditor4 = new LessonLearnedAuditScopeEditor4();
-var lessonLearnedAuditFindingEditor4 = new LessonLearnedAuditFindingEditor4();
-var lessonLearnedAuditReportEditor4 = new LessonLearnedAuditReportEditor4();
-var lessonLearnedAuditActionEditor4 = new LessonLearnedAuditActionEditor4();
-var lessonLearnedAuditManager4 = new LessonLearnedAuditManager4();
 var RequirementAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1051828,7 +1051538,7 @@ var RequirementAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1051960,7 +1051670,7 @@ var RequirementAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052092,7 +1051802,7 @@ var RequirementAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052224,7 +1051934,7 @@ var RequirementAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052356,7 +1052066,7 @@ var RequirementAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052489,12 +1052199,6 @@ var RequirementAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var requirementAuditPlanEditor4 = new RequirementAuditPlanEditor4();
-var requirementAuditScopeEditor4 = new RequirementAuditScopeEditor4();
-var requirementAuditFindingEditor4 = new RequirementAuditFindingEditor4();
-var requirementAuditReportEditor4 = new RequirementAuditReportEditor4();
-var requirementAuditActionEditor4 = new RequirementAuditActionEditor4();
-var requirementAuditManager4 = new RequirementAuditManager4();
 var ServiceCatalogAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1052519,7 +1052223,7 @@ var ServiceCatalogAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052651,7 +1052355,7 @@ var ServiceCatalogAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052783,7 +1052487,7 @@ var ServiceCatalogAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1052915,7 +1052619,7 @@ var ServiceCatalogAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053047,7 +1052751,7 @@ var ServiceCatalogAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053180,12 +1052884,6 @@ var ServiceCatalogAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var serviceCatalogAuditPlanEditor4 = new ServiceCatalogAuditPlanEditor4();
-var serviceCatalogAuditScopeEditor4 = new ServiceCatalogAuditScopeEditor4();
-var serviceCatalogAuditFindingEditor4 = new ServiceCatalogAuditFindingEditor4();
-var serviceCatalogAuditReportEditor4 = new ServiceCatalogAuditReportEditor4();
-var serviceCatalogAuditActionEditor4 = new ServiceCatalogAuditActionEditor4();
-var serviceCatalogAuditManager4 = new ServiceCatalogAuditManager4();
 var AvailabilityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1053210,7 +1052908,7 @@ var AvailabilityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053342,7 +1053040,7 @@ var AvailabilityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053474,7 +1053172,7 @@ var AvailabilityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053606,7 +1053304,7 @@ var AvailabilityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053738,7 +1053436,7 @@ var AvailabilityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1053871,12 +1053569,6 @@ var AvailabilityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var availabilityAuditPlanEditor4 = new AvailabilityAuditPlanEditor4();
-var availabilityAuditScopeEditor4 = new AvailabilityAuditScopeEditor4();
-var availabilityAuditFindingEditor4 = new AvailabilityAuditFindingEditor4();
-var availabilityAuditReportEditor4 = new AvailabilityAuditReportEditor4();
-var availabilityAuditActionEditor4 = new AvailabilityAuditActionEditor4();
-var availabilityAuditManager4 = new AvailabilityAuditManager4();
 var CapacityPlanningAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1053901,7 +1053593,7 @@ var CapacityPlanningAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054033,7 +1053725,7 @@ var CapacityPlanningAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054165,7 +1053857,7 @@ var CapacityPlanningAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054297,7 +1053989,7 @@ var CapacityPlanningAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054429,7 +1054121,7 @@ var CapacityPlanningAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054562,12 +1054254,6 @@ var CapacityPlanningAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var capacityPlanningAuditPlanEditor4 = new CapacityPlanningAuditPlanEditor4();
-var capacityPlanningAuditScopeEditor4 = new CapacityPlanningAuditScopeEditor4();
-var capacityPlanningAuditFindingEditor4 = new CapacityPlanningAuditFindingEditor4();
-var capacityPlanningAuditReportEditor4 = new CapacityPlanningAuditReportEditor4();
-var capacityPlanningAuditActionEditor4 = new CapacityPlanningAuditActionEditor4();
-var capacityPlanningAuditManager4 = new CapacityPlanningAuditManager4();
 var DisasterRecoveryAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1054592,7 +1054278,7 @@ var DisasterRecoveryAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054724,7 +1054410,7 @@ var DisasterRecoveryAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054856,7 +1054542,7 @@ var DisasterRecoveryAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1054988,7 +1054674,7 @@ var DisasterRecoveryAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055120,7 +1054806,7 @@ var DisasterRecoveryAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055253,12 +1054939,6 @@ var DisasterRecoveryAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var disasterRecoveryAuditPlanEditor4 = new DisasterRecoveryAuditPlanEditor4();
-var disasterRecoveryAuditScopeEditor4 = new DisasterRecoveryAuditScopeEditor4();
-var disasterRecoveryAuditFindingEditor4 = new DisasterRecoveryAuditFindingEditor4();
-var disasterRecoveryAuditReportEditor4 = new DisasterRecoveryAuditReportEditor4();
-var disasterRecoveryAuditActionEditor4 = new DisasterRecoveryAuditActionEditor4();
-var disasterRecoveryAuditManager4 = new DisasterRecoveryAuditManager4();
 var CABAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1055283,7 +1054963,7 @@ var CABAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055415,7 +1055095,7 @@ var CABAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055547,7 +1055227,7 @@ var CABAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055679,7 +1055359,7 @@ var CABAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055811,7 +1055491,7 @@ var CABAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1055944,12 +1055624,6 @@ var CABAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var cabAuditPlanEditor4 = new CABAuditPlanEditor4();
-var cabAuditScopeEditor4 = new CABAuditScopeEditor4();
-var cabAuditFindingEditor4 = new CABAuditFindingEditor4();
-var cabAuditReportEditor4 = new CABAuditReportEditor4();
-var cabAuditActionEditor4 = new CABAuditActionEditor4();
-var cabAuditManager4 = new CABAuditManager4();
 var IdentityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1055974,7 +1055648,7 @@ var IdentityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056106,7 +1055780,7 @@ var IdentityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056238,7 +1055912,7 @@ var IdentityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056370,7 +1056044,7 @@ var IdentityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056502,7 +1056176,7 @@ var IdentityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056635,12 +1056309,6 @@ var IdentityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var identityAuditPlanEditor4 = new IdentityAuditPlanEditor4();
-var identityAuditScopeEditor4 = new IdentityAuditScopeEditor4();
-var identityAuditFindingEditor4 = new IdentityAuditFindingEditor4();
-var identityAuditReportEditor4 = new IdentityAuditReportEditor4();
-var identityAuditActionEditor4 = new IdentityAuditActionEditor4();
-var identityAuditManager4 = new IdentityAuditManager4();
 var AccessAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1056665,7 +1056333,7 @@ var AccessAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056797,7 +1056465,7 @@ var AccessAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1056929,7 +1056597,7 @@ var AccessAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057061,7 +1056729,7 @@ var AccessAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057193,7 +1056861,7 @@ var AccessAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057326,12 +1056994,6 @@ var AccessAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var accessAuditPlanEditor4 = new AccessAuditPlanEditor4();
-var accessAuditScopeEditor4 = new AccessAuditScopeEditor4();
-var accessAuditFindingEditor4 = new AccessAuditFindingEditor4();
-var accessAuditReportEditor4 = new AccessAuditReportEditor4();
-var accessAuditActionEditor4 = new AccessAuditActionEditor4();
-var accessAuditManager4 = new AccessAuditManager4();
 var EncryptionAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1057356,7 +1057018,7 @@ var EncryptionAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057488,7 +1057150,7 @@ var EncryptionAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057620,7 +1057282,7 @@ var EncryptionAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057752,7 +1057414,7 @@ var EncryptionAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1057884,7 +1057546,7 @@ var EncryptionAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058017,12 +1057679,6 @@ var EncryptionAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var encryptionAuditPlanEditor4 = new EncryptionAuditPlanEditor4();
-var encryptionAuditScopeEditor4 = new EncryptionAuditScopeEditor4();
-var encryptionAuditFindingEditor4 = new EncryptionAuditFindingEditor4();
-var encryptionAuditReportEditor4 = new EncryptionAuditReportEditor4();
-var encryptionAuditActionEditor4 = new EncryptionAuditActionEditor4();
-var encryptionAuditManager4 = new EncryptionAuditManager4();
 var VulnerabilityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1058047,7 +1057703,7 @@ var VulnerabilityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058179,7 +1057835,7 @@ var VulnerabilityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058311,7 +1057967,7 @@ var VulnerabilityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058443,7 +1058099,7 @@ var VulnerabilityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058575,7 +1058231,7 @@ var VulnerabilityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058708,12 +1058364,6 @@ var VulnerabilityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var vulnerabilityAuditPlanEditor4 = new VulnerabilityAuditPlanEditor4();
-var vulnerabilityAuditScopeEditor4 = new VulnerabilityAuditScopeEditor4();
-var vulnerabilityAuditFindingEditor4 = new VulnerabilityAuditFindingEditor4();
-var vulnerabilityAuditReportEditor4 = new VulnerabilityAuditReportEditor4();
-var vulnerabilityAuditActionEditor4 = new VulnerabilityAuditActionEditor4();
-var vulnerabilityAuditManager4 = new VulnerabilityAuditManager4();
 var PatchAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1058738,7 +1058388,7 @@ var PatchAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1058870,7 +1058520,7 @@ var PatchAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059002,7 +1058652,7 @@ var PatchAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059134,7 +1058784,7 @@ var PatchAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059266,7 +1058916,7 @@ var PatchAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059399,12 +1059049,6 @@ var PatchAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var patchAuditPlanEditor4 = new PatchAuditPlanEditor4();
-var patchAuditScopeEditor4 = new PatchAuditScopeEditor4();
-var patchAuditFindingEditor4 = new PatchAuditFindingEditor4();
-var patchAuditReportEditor4 = new PatchAuditReportEditor4();
-var patchAuditActionEditor4 = new PatchAuditActionEditor4();
-var patchAuditManager4 = new PatchAuditManager4();
 var SecurityIncidentAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1059429,7 +1059073,7 @@ var SecurityIncidentAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059561,7 +1059205,7 @@ var SecurityIncidentAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059693,7 +1059337,7 @@ var SecurityIncidentAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059825,7 +1059469,7 @@ var SecurityIncidentAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1059957,7 +1059601,7 @@ var SecurityIncidentAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060090,12 +1059734,6 @@ var SecurityIncidentAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var securityIncidentAuditPlanEditor4 = new SecurityIncidentAuditPlanEditor4();
-var securityIncidentAuditScopeEditor4 = new SecurityIncidentAuditScopeEditor4();
-var securityIncidentAuditFindingEditor4 = new SecurityIncidentAuditFindingEditor4();
-var securityIncidentAuditReportEditor4 = new SecurityIncidentAuditReportEditor4();
-var securityIncidentAuditActionEditor4 = new SecurityIncidentAuditActionEditor4();
-var securityIncidentAuditManager4 = new SecurityIncidentAuditManager4();
 var PenetrationTestAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1060120,7 +1059758,7 @@ var PenetrationTestAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060252,7 +1059890,7 @@ var PenetrationTestAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060384,7 +1060022,7 @@ var PenetrationTestAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060516,7 +1060154,7 @@ var PenetrationTestAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060648,7 +1060286,7 @@ var PenetrationTestAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060781,12 +1060419,6 @@ var PenetrationTestAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var penetrationTestAuditPlanEditor4 = new PenetrationTestAuditPlanEditor4();
-var penetrationTestAuditScopeEditor4 = new PenetrationTestAuditScopeEditor4();
-var penetrationTestAuditFindingEditor4 = new PenetrationTestAuditFindingEditor4();
-var penetrationTestAuditReportEditor4 = new PenetrationTestAuditReportEditor4();
-var penetrationTestAuditActionEditor4 = new PenetrationTestAuditActionEditor4();
-var penetrationTestAuditManager4 = new PenetrationTestAuditManager4();
 var AuditLogAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1060811,7 +1060443,7 @@ var AuditLogAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1060943,7 +1060575,7 @@ var AuditLogAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061075,7 +1060707,7 @@ var AuditLogAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061207,7 +1060839,7 @@ var AuditLogAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061339,7 +1060971,7 @@ var AuditLogAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061472,12 +1061104,6 @@ var AuditLogAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var auditLogAuditPlanEditor4 = new AuditLogAuditPlanEditor4();
-var auditLogAuditScopeEditor4 = new AuditLogAuditScopeEditor4();
-var auditLogAuditFindingEditor4 = new AuditLogAuditFindingEditor4();
-var auditLogAuditReportEditor4 = new AuditLogAuditReportEditor4();
-var auditLogAuditActionEditor4 = new AuditLogAuditActionEditor4();
-var auditLogAuditManager4 = new AuditLogAuditManager4();
 var AlertAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1061502,7 +1061128,7 @@ var AlertAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061634,7 +1061260,7 @@ var AlertAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061766,7 +1061392,7 @@ var AlertAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1061898,7 +1061524,7 @@ var AlertAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062030,7 +1061656,7 @@ var AlertAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062163,12 +1061789,6 @@ var AlertAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var alertAuditPlanEditor4 = new AlertAuditPlanEditor4();
-var alertAuditScopeEditor4 = new AlertAuditScopeEditor4();
-var alertAuditFindingEditor4 = new AlertAuditFindingEditor4();
-var alertAuditReportEditor4 = new AlertAuditReportEditor4();
-var alertAuditActionEditor4 = new AlertAuditActionEditor4();
-var alertAuditManager4 = new AlertAuditManager4();
 var BackupAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1062193,7 +1061813,7 @@ var BackupAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062325,7 +1061945,7 @@ var BackupAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062457,7 +1062077,7 @@ var BackupAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062589,7 +1062209,7 @@ var BackupAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062721,7 +1062341,7 @@ var BackupAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1062854,12 +1062474,6 @@ var BackupAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var backupAuditPlanEditor4 = new BackupAuditPlanEditor4();
-var backupAuditScopeEditor4 = new BackupAuditScopeEditor4();
-var backupAuditFindingEditor4 = new BackupAuditFindingEditor4();
-var backupAuditReportEditor4 = new BackupAuditReportEditor4();
-var backupAuditActionEditor4 = new BackupAuditActionEditor4();
-var backupAuditManager4 = new BackupAuditManager4();
 var RecoveryAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1062884,7 +1062498,7 @@ var RecoveryAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063016,7 +1062630,7 @@ var RecoveryAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063148,7 +1062762,7 @@ var RecoveryAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063280,7 +1062894,7 @@ var RecoveryAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063412,7 +1063026,7 @@ var RecoveryAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063545,12 +1063159,6 @@ var RecoveryAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var recoveryAuditPlanEditor4 = new RecoveryAuditPlanEditor4();
-var recoveryAuditScopeEditor4 = new RecoveryAuditScopeEditor4();
-var recoveryAuditFindingEditor4 = new RecoveryAuditFindingEditor4();
-var recoveryAuditReportEditor4 = new RecoveryAuditReportEditor4();
-var recoveryAuditActionEditor4 = new RecoveryAuditActionEditor4();
-var recoveryAuditManager4 = new RecoveryAuditManager4();
 var ArchiveAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1063575,7 +1063183,7 @@ var ArchiveAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063707,7 +1063315,7 @@ var ArchiveAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063839,7 +1063447,7 @@ var ArchiveAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1063971,7 +1063579,7 @@ var ArchiveAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064103,7 +1063711,7 @@ var ArchiveAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064236,12 +1063844,6 @@ var ArchiveAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var archiveAuditPlanEditor4 = new ArchiveAuditPlanEditor4();
-var archiveAuditScopeEditor4 = new ArchiveAuditScopeEditor4();
-var archiveAuditFindingEditor4 = new ArchiveAuditFindingEditor4();
-var archiveAuditReportEditor4 = new ArchiveAuditReportEditor4();
-var archiveAuditActionEditor4 = new ArchiveAuditActionEditor4();
-var archiveAuditManager4 = new ArchiveAuditManager4();
 var MetadataAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1064266,7 +1063868,7 @@ var MetadataAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064398,7 +1064000,7 @@ var MetadataAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064530,7 +1064132,7 @@ var MetadataAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064662,7 +1064264,7 @@ var MetadataAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064794,7 +1064396,7 @@ var MetadataAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1064927,12 +1064529,6 @@ var MetadataAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var metadataAuditPlanEditor4 = new MetadataAuditPlanEditor4();
-var metadataAuditScopeEditor4 = new MetadataAuditScopeEditor4();
-var metadataAuditFindingEditor4 = new MetadataAuditFindingEditor4();
-var metadataAuditReportEditor4 = new MetadataAuditReportEditor4();
-var metadataAuditActionEditor4 = new MetadataAuditActionEditor4();
-var metadataAuditManager4 = new MetadataAuditManager4();
 var MasterDataAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1064957,7 +1064553,7 @@ var MasterDataAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065089,7 +1064685,7 @@ var MasterDataAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065221,7 +1064817,7 @@ var MasterDataAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065353,7 +1064949,7 @@ var MasterDataAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065485,7 +1065081,7 @@ var MasterDataAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065618,12 +1065214,6 @@ var MasterDataAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var masterDataAuditPlanEditor4 = new MasterDataAuditPlanEditor4();
-var masterDataAuditScopeEditor4 = new MasterDataAuditScopeEditor4();
-var masterDataAuditFindingEditor4 = new MasterDataAuditFindingEditor4();
-var masterDataAuditReportEditor4 = new MasterDataAuditReportEditor4();
-var masterDataAuditActionEditor4 = new MasterDataAuditActionEditor4();
-var masterDataAuditManager4 = new MasterDataAuditManager4();
 var DataQualityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1065648,7 +1065238,7 @@ var DataQualityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065780,7 +1065370,7 @@ var DataQualityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1065912,7 +1065502,7 @@ var DataQualityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066044,7 +1065634,7 @@ var DataQualityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066176,7 +1065766,7 @@ var DataQualityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066309,12 +1065899,6 @@ var DataQualityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var dataQualityAuditPlanEditor4 = new DataQualityAuditPlanEditor4();
-var dataQualityAuditScopeEditor4 = new DataQualityAuditScopeEditor4();
-var dataQualityAuditFindingEditor4 = new DataQualityAuditFindingEditor4();
-var dataQualityAuditReportEditor4 = new DataQualityAuditReportEditor4();
-var dataQualityAuditActionEditor4 = new DataQualityAuditActionEditor4();
-var dataQualityAuditManager4 = new DataQualityAuditManager4();
 var DataLifecycleAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1066339,7 +1065923,7 @@ var DataLifecycleAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066471,7 +1066055,7 @@ var DataLifecycleAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066603,7 +1066187,7 @@ var DataLifecycleAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066735,7 +1066319,7 @@ var DataLifecycleAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1066867,7 +1066451,7 @@ var DataLifecycleAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067000,12 +1066584,6 @@ var DataLifecycleAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var dataLifecycleAuditPlanEditor4 = new DataLifecycleAuditPlanEditor4();
-var dataLifecycleAuditScopeEditor4 = new DataLifecycleAuditScopeEditor4();
-var dataLifecycleAuditFindingEditor4 = new DataLifecycleAuditFindingEditor4();
-var dataLifecycleAuditReportEditor4 = new DataLifecycleAuditReportEditor4();
-var dataLifecycleAuditActionEditor4 = new DataLifecycleAuditActionEditor4();
-var dataLifecycleAuditManager4 = new DataLifecycleAuditManager4();
 var FacilityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1067030,7 +1066608,7 @@ var FacilityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067162,7 +1066740,7 @@ var FacilityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067294,7 +1066872,7 @@ var FacilityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067426,7 +1067004,7 @@ var FacilityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067558,7 +1067136,7 @@ var FacilityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067691,12 +1067269,6 @@ var FacilityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var facilityAuditPlanEditor4 = new FacilityAuditPlanEditor4();
-var facilityAuditScopeEditor4 = new FacilityAuditScopeEditor4();
-var facilityAuditFindingEditor4 = new FacilityAuditFindingEditor4();
-var facilityAuditReportEditor4 = new FacilityAuditReportEditor4();
-var facilityAuditActionEditor4 = new FacilityAuditActionEditor4();
-var facilityAuditManager4 = new FacilityAuditManager4();
 var SupplyChainAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1067721,7 +1067293,7 @@ var SupplyChainAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067853,7 +1067425,7 @@ var SupplyChainAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1067985,7 +1067557,7 @@ var SupplyChainAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068117,7 +1067689,7 @@ var SupplyChainAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068249,7 +1067821,7 @@ var SupplyChainAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068382,12 +1067954,6 @@ var SupplyChainAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var supplyChainAuditPlanEditor4 = new SupplyChainAuditPlanEditor4();
-var supplyChainAuditScopeEditor4 = new SupplyChainAuditScopeEditor4();
-var supplyChainAuditFindingEditor4 = new SupplyChainAuditFindingEditor4();
-var supplyChainAuditReportEditor4 = new SupplyChainAuditReportEditor4();
-var supplyChainAuditActionEditor4 = new SupplyChainAuditActionEditor4();
-var supplyChainAuditManager4 = new SupplyChainAuditManager4();
 var ConfigurationAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1068412,7 +1067978,7 @@ var ConfigurationAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068544,7 +1068110,7 @@ var ConfigurationAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068676,7 +1068242,7 @@ var ConfigurationAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068808,7 +1068374,7 @@ var ConfigurationAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1068940,7 +1068506,7 @@ var ConfigurationAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069073,12 +1068639,6 @@ var ConfigurationAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var configurationAuditPlanEditor4 = new ConfigurationAuditPlanEditor4();
-var configurationAuditScopeEditor4 = new ConfigurationAuditScopeEditor4();
-var configurationAuditFindingEditor4 = new ConfigurationAuditFindingEditor4();
-var configurationAuditReportEditor4 = new ConfigurationAuditReportEditor4();
-var configurationAuditActionEditor4 = new ConfigurationAuditActionEditor4();
-var configurationAuditManager4 = new ConfigurationAuditManager4();
 var LicenseAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1069103,7 +1068663,7 @@ var LicenseAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069235,7 +1068795,7 @@ var LicenseAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069367,7 +1068927,7 @@ var LicenseAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069499,7 +1069059,7 @@ var LicenseAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069631,7 +1069191,7 @@ var LicenseAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069764,12 +1069324,6 @@ var LicenseAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var licenseAuditPlanEditor4 = new LicenseAuditPlanEditor4();
-var licenseAuditScopeEditor4 = new LicenseAuditScopeEditor4();
-var licenseAuditFindingEditor4 = new LicenseAuditFindingEditor4();
-var licenseAuditReportEditor4 = new LicenseAuditReportEditor4();
-var licenseAuditActionEditor4 = new LicenseAuditActionEditor4();
-var licenseAuditManager4 = new LicenseAuditManager4();
 var PerformanceMetricAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1069794,7 +1069348,7 @@ var PerformanceMetricAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1069926,7 +1069480,7 @@ var PerformanceMetricAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070058,7 +1069612,7 @@ var PerformanceMetricAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070190,7 +1069744,7 @@ var PerformanceMetricAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070322,7 +1069876,7 @@ var PerformanceMetricAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070455,12 +1070009,6 @@ var PerformanceMetricAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var performanceMetricAuditPlanEditor4 = new PerformanceMetricAuditPlanEditor4();
-var performanceMetricAuditScopeEditor4 = new PerformanceMetricAuditScopeEditor4();
-var performanceMetricAuditFindingEditor4 = new PerformanceMetricAuditFindingEditor4();
-var performanceMetricAuditReportEditor4 = new PerformanceMetricAuditReportEditor4();
-var performanceMetricAuditActionEditor4 = new PerformanceMetricAuditActionEditor4();
-var performanceMetricAuditManager4 = new PerformanceMetricAuditManager4();
 var CostAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1070485,7 +1070033,7 @@ var CostAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070617,7 +1070165,7 @@ var CostAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070749,7 +1070297,7 @@ var CostAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1070881,7 +1070429,7 @@ var CostAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071013,7 +1070561,7 @@ var CostAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071146,12 +1070694,6 @@ var CostAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var costAuditPlanEditor4 = new CostAuditPlanEditor4();
-var costAuditScopeEditor4 = new CostAuditScopeEditor4();
-var costAuditFindingEditor4 = new CostAuditFindingEditor4();
-var costAuditReportEditor4 = new CostAuditReportEditor4();
-var costAuditActionEditor4 = new CostAuditActionEditor4();
-var costAuditManager4 = new CostAuditManager4();
 var AssetTrackingAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1071176,7 +1070718,7 @@ var AssetTrackingAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071308,7 +1070850,7 @@ var AssetTrackingAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071440,7 +1070982,7 @@ var AssetTrackingAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071572,7 +1071114,7 @@ var AssetTrackingAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071704,7 +1071246,7 @@ var AssetTrackingAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071837,12 +1071379,6 @@ var AssetTrackingAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var assetTrackingAuditPlanEditor4 = new AssetTrackingAuditPlanEditor4();
-var assetTrackingAuditScopeEditor4 = new AssetTrackingAuditScopeEditor4();
-var assetTrackingAuditFindingEditor4 = new AssetTrackingAuditFindingEditor4();
-var assetTrackingAuditReportEditor4 = new AssetTrackingAuditReportEditor4();
-var assetTrackingAuditActionEditor4 = new AssetTrackingAuditActionEditor4();
-var assetTrackingAuditManager4 = new AssetTrackingAuditManager4();
 var EnergyAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1071867,7 +1071403,7 @@ var EnergyAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1071999,7 +1071535,7 @@ var EnergyAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072131,7 +1071667,7 @@ var EnergyAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072263,7 +1071799,7 @@ var EnergyAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072395,7 +1071931,7 @@ var EnergyAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072528,12 +1072064,6 @@ var EnergyAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var energyAuditPlanEditor4 = new EnergyAuditPlanEditor4();
-var energyAuditScopeEditor4 = new EnergyAuditScopeEditor4();
-var energyAuditFindingEditor4 = new EnergyAuditFindingEditor4();
-var energyAuditReportEditor4 = new EnergyAuditReportEditor4();
-var energyAuditActionEditor4 = new EnergyAuditActionEditor4();
-var energyAuditManager4 = new EnergyAuditManager4();
 var HealthSafetyAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1072558,7 +1072088,7 @@ var HealthSafetyAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072690,7 +1072220,7 @@ var HealthSafetyAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072822,7 +1072352,7 @@ var HealthSafetyAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1072954,7 +1072484,7 @@ var HealthSafetyAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073086,7 +1072616,7 @@ var HealthSafetyAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073219,12 +1072749,6 @@ var HealthSafetyAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var healthSafetyAuditPlanEditor4 = new HealthSafetyAuditPlanEditor4();
-var healthSafetyAuditScopeEditor4 = new HealthSafetyAuditScopeEditor4();
-var healthSafetyAuditFindingEditor4 = new HealthSafetyAuditFindingEditor4();
-var healthSafetyAuditReportEditor4 = new HealthSafetyAuditReportEditor4();
-var healthSafetyAuditActionEditor4 = new HealthSafetyAuditActionEditor4();
-var healthSafetyAuditManager4 = new HealthSafetyAuditManager4();
 var FinancialAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1073249,7 +1072773,7 @@ var FinancialAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073381,7 +1072905,7 @@ var FinancialAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073513,7 +1073037,7 @@ var FinancialAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073645,7 +1073169,7 @@ var FinancialAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073777,7 +1073301,7 @@ var FinancialAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1073910,12 +1073434,6 @@ var FinancialAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var financialAuditPlanEditor4 = new FinancialAuditPlanEditor4();
-var financialAuditScopeEditor4 = new FinancialAuditScopeEditor4();
-var financialAuditFindingEditor4 = new FinancialAuditFindingEditor4();
-var financialAuditReportEditor4 = new FinancialAuditReportEditor4();
-var financialAuditActionEditor4 = new FinancialAuditActionEditor4();
-var financialAuditManager4 = new FinancialAuditManager4();
 var CommunicationAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1074670,12 +1074188,6 @@ var CommunicationAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var communicationAuditPlanEditor4 = new CommunicationAuditPlanEditor4();
-var communicationAuditScopeEditor4 = new CommunicationAuditScopeEditor4();
-var communicationAuditFindingEditor4 = new CommunicationAuditFindingEditor4();
-var communicationAuditReportEditor4 = new CommunicationAuditReportEditor4();
-var communicationAuditActionEditor4 = new CommunicationAuditActionEditor4();
-var communicationAuditManager4 = new CommunicationAuditManager4();
 var EnvironmentalAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1074700,7 +1074212,7 @@ var EnvironmentalAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1074832,7 +1074344,7 @@ var EnvironmentalAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1074964,7 +1074476,7 @@ var EnvironmentalAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075096,7 +1074608,7 @@ var EnvironmentalAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075228,7 +1074740,7 @@ var EnvironmentalAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075361,12 +1074873,6 @@ var EnvironmentalAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var environmentalAuditPlanEditor4 = new EnvironmentalAuditPlanEditor4();
-var environmentalAuditScopeEditor4 = new EnvironmentalAuditScopeEditor4();
-var environmentalAuditFindingEditor4 = new EnvironmentalAuditFindingEditor4();
-var environmentalAuditReportEditor4 = new EnvironmentalAuditReportEditor4();
-var environmentalAuditActionEditor4 = new EnvironmentalAuditActionEditor4();
-var environmentalAuditManager4 = new EnvironmentalAuditManager4();
 var TrainingComplianceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1075391,7 +1074897,7 @@ var TrainingComplianceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075523,7 +1075029,7 @@ var TrainingComplianceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075655,7 +1075161,7 @@ var TrainingComplianceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075787,7 +1075293,7 @@ var TrainingComplianceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1075919,7 +1075425,7 @@ var TrainingComplianceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076052,12 +1075558,6 @@ var TrainingComplianceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var trainingComplianceAuditPlanEditor4 = new TrainingComplianceAuditPlanEditor4();
-var trainingComplianceAuditScopeEditor4 = new TrainingComplianceAuditScopeEditor4();
-var trainingComplianceAuditFindingEditor4 = new TrainingComplianceAuditFindingEditor4();
-var trainingComplianceAuditReportEditor4 = new TrainingComplianceAuditReportEditor4();
-var trainingComplianceAuditActionEditor4 = new TrainingComplianceAuditActionEditor4();
-var trainingComplianceAuditManager4 = new TrainingComplianceAuditManager4();
 var InterfaceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1076082,7 +1075582,7 @@ var InterfaceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076214,7 +1075714,7 @@ var InterfaceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076346,7 +1075846,7 @@ var InterfaceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076478,7 +1075978,7 @@ var InterfaceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076610,7 +1076110,7 @@ var InterfaceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076743,12 +1076243,6 @@ var InterfaceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var interfaceAuditPlanEditor4 = new InterfaceAuditPlanEditor4();
-var interfaceAuditScopeEditor4 = new InterfaceAuditScopeEditor4();
-var interfaceAuditFindingEditor4 = new InterfaceAuditFindingEditor4();
-var interfaceAuditReportEditor4 = new InterfaceAuditReportEditor4();
-var interfaceAuditActionEditor4 = new InterfaceAuditActionEditor4();
-var interfaceAuditManager4 = new InterfaceAuditManager4();
 var DocumentControlAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1076773,7 +1076267,7 @@ var DocumentControlAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1076905,7 +1076399,7 @@ var DocumentControlAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077037,7 +1076531,7 @@ var DocumentControlAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077169,7 +1076663,7 @@ var DocumentControlAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077301,7 +1076795,7 @@ var DocumentControlAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077434,12 +1076928,6 @@ var DocumentControlAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var documentControlAuditPlanEditor4 = new DocumentControlAuditPlanEditor4();
-var documentControlAuditScopeEditor4 = new DocumentControlAuditScopeEditor4();
-var documentControlAuditFindingEditor4 = new DocumentControlAuditFindingEditor4();
-var documentControlAuditReportEditor4 = new DocumentControlAuditReportEditor4();
-var documentControlAuditActionEditor4 = new DocumentControlAuditActionEditor4();
-var documentControlAuditManager4 = new DocumentControlAuditManager4();
 var DataPrivacyAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1077464,7 +1076952,7 @@ var DataPrivacyAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077596,7 +1077084,7 @@ var DataPrivacyAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077728,7 +1077216,7 @@ var DataPrivacyAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077860,7 +1077348,7 @@ var DataPrivacyAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1077992,7 +1077480,7 @@ var DataPrivacyAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078125,12 +1077613,6 @@ var DataPrivacyAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var dataPrivacyAuditPlanEditor4 = new DataPrivacyAuditPlanEditor4();
-var dataPrivacyAuditScopeEditor4 = new DataPrivacyAuditScopeEditor4();
-var dataPrivacyAuditFindingEditor4 = new DataPrivacyAuditFindingEditor4();
-var dataPrivacyAuditReportEditor4 = new DataPrivacyAuditReportEditor4();
-var dataPrivacyAuditActionEditor4 = new DataPrivacyAuditActionEditor4();
-var dataPrivacyAuditManager4 = new DataPrivacyAuditManager4();
 var QualityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1078155,7 +1077637,7 @@ var QualityAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078287,7 +1077769,7 @@ var QualityAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078419,7 +1077901,7 @@ var QualityAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078551,7 +1078033,7 @@ var QualityAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078683,7 +1078165,7 @@ var QualityAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078816,12 +1078298,6 @@ var QualityAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var qualityAuditPlanEditor4 = new QualityAuditPlanEditor4();
-var qualityAuditScopeEditor4 = new QualityAuditScopeEditor4();
-var qualityAuditFindingEditor4 = new QualityAuditFindingEditor4();
-var qualityAuditReportEditor4 = new QualityAuditReportEditor4();
-var qualityAuditActionEditor4 = new QualityAuditActionEditor4();
-var qualityAuditManager4 = new QualityAuditManager4();
 var ProcessAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1078846,7 +1078322,7 @@ var ProcessAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1078978,7 +1078454,7 @@ var ProcessAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079110,7 +1078586,7 @@ var ProcessAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079242,7 +1078718,7 @@ var ProcessAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079374,7 +1078850,7 @@ var ProcessAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079507,12 +1078983,6 @@ var ProcessAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var processAuditPlanEditor4 = new ProcessAuditPlanEditor4();
-var processAuditScopeEditor4 = new ProcessAuditScopeEditor4();
-var processAuditFindingEditor4 = new ProcessAuditFindingEditor4();
-var processAuditReportEditor4 = new ProcessAuditReportEditor4();
-var processAuditActionEditor4 = new ProcessAuditActionEditor4();
-var processAuditManager4 = new ProcessAuditManager4();
 var DependencyAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1079537,7 +1079007,7 @@ var DependencyAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079669,7 +1079139,7 @@ var DependencyAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079801,7 +1079271,7 @@ var DependencyAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1079933,7 +1079403,7 @@ var DependencyAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080065,7 +1079535,7 @@ var DependencyAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080198,12 +1079668,6 @@ var DependencyAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var dependencyAuditPlanEditor4 = new DependencyAuditPlanEditor4();
-var dependencyAuditScopeEditor4 = new DependencyAuditScopeEditor4();
-var dependencyAuditFindingEditor4 = new DependencyAuditFindingEditor4();
-var dependencyAuditReportEditor4 = new DependencyAuditReportEditor4();
-var dependencyAuditActionEditor4 = new DependencyAuditActionEditor4();
-var dependencyAuditManager4 = new DependencyAuditManager4();
 var VersionAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1080228,7 +1079692,7 @@ var VersionAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080360,7 +1079824,7 @@ var VersionAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080492,7 +1079956,7 @@ var VersionAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080624,7 +1080088,7 @@ var VersionAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080756,7 +1080220,7 @@ var VersionAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1080889,12 +1080353,6 @@ var VersionAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var versionAuditPlanEditor4 = new VersionAuditPlanEditor4();
-var versionAuditScopeEditor4 = new VersionAuditScopeEditor4();
-var versionAuditFindingEditor4 = new VersionAuditFindingEditor4();
-var versionAuditReportEditor4 = new VersionAuditReportEditor4();
-var versionAuditActionEditor4 = new VersionAuditActionEditor4();
-var versionAuditManager4 = new VersionAuditManager4();
 var ResourceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1080919,7 +1080377,7 @@ var ResourceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081051,7 +1080509,7 @@ var ResourceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081183,7 +1080641,7 @@ var ResourceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081315,7 +1080773,7 @@ var ResourceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081447,7 +1080905,7 @@ var ResourceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081580,12 +1081038,6 @@ var ResourceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var resourceAuditPlanEditor4 = new ResourceAuditPlanEditor4();
-var resourceAuditScopeEditor4 = new ResourceAuditScopeEditor4();
-var resourceAuditFindingEditor4 = new ResourceAuditFindingEditor4();
-var resourceAuditReportEditor4 = new ResourceAuditReportEditor4();
-var resourceAuditActionEditor4 = new ResourceAuditActionEditor4();
-var resourceAuditManager4 = new ResourceAuditManager4();
 var LogAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1081610,7 +1081062,7 @@ var LogAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081742,7 +1081194,7 @@ var LogAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1081874,7 +1081326,7 @@ var LogAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082006,7 +1081458,7 @@ var LogAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082138,7 +1081590,7 @@ var LogAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082271,12 +1081723,6 @@ var LogAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var logAuditPlanEditor4 = new LogAuditPlanEditor4();
-var logAuditScopeEditor4 = new LogAuditScopeEditor4();
-var logAuditFindingEditor4 = new LogAuditFindingEditor4();
-var logAuditReportEditor4 = new LogAuditReportEditor4();
-var logAuditActionEditor4 = new LogAuditActionEditor4();
-var logAuditManager4 = new LogAuditManager4();
 var StandardAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1082301,7 +1081747,7 @@ var StandardAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082433,7 +1081879,7 @@ var StandardAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082565,7 +1082011,7 @@ var StandardAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082697,7 +1082143,7 @@ var StandardAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082829,7 +1082275,7 @@ var StandardAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1082962,12 +1082408,6 @@ var StandardAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var standardAuditPlanEditor4 = new StandardAuditPlanEditor4();
-var standardAuditScopeEditor4 = new StandardAuditScopeEditor4();
-var standardAuditFindingEditor4 = new StandardAuditFindingEditor4();
-var standardAuditReportEditor4 = new StandardAuditReportEditor4();
-var standardAuditActionEditor4 = new StandardAuditActionEditor4();
-var standardAuditManager4 = new StandardAuditManager4();
 var PolicyAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1082992,7 +1082432,7 @@ var PolicyAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1083124,7 +1082564,7 @@ var PolicyAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1083256,7 +1082696,7 @@ var PolicyAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1083388,7 +1082828,7 @@ var PolicyAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1083520,7 +1082960,7 @@ var PolicyAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1083653,12 +1083093,6 @@ var PolicyAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var policyAuditPlanEditor4 = new PolicyAuditPlanEditor4();
-var policyAuditScopeEditor4 = new PolicyAuditScopeEditor4();
-var policyAuditFindingEditor4 = new PolicyAuditFindingEditor4();
-var policyAuditReportEditor4 = new PolicyAuditReportEditor4();
-var policyAuditActionEditor4 = new PolicyAuditActionEditor4();
-var policyAuditManager4 = new PolicyAuditManager4();
 var MigrationAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_mga4_plan";
@@ -1084779,12 +1084213,6 @@ var MigrationAuditManager4 = class {
     return total;
   }
 };
-var migrationAuditPlanEditor4 = new MigrationAuditPlanEditor4();
-var migrationAuditScopeEditor4 = new MigrationAuditScopeEditor4();
-var migrationAuditFindingEditor4 = new MigrationAuditFindingEditor4();
-var migrationAuditReportEditor4 = new MigrationAuditReportEditor4();
-var migrationAuditActionEditor4 = new MigrationAuditActionEditor4();
-var migrationAuditManager4 = new MigrationAuditManager4();
 var ThreatAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1084809,7 +1084237,7 @@ var ThreatAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1084941,7 +1084369,7 @@ var ThreatAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1085073,7 +1084501,7 @@ var ThreatAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1085205,7 +1084633,7 @@ var ThreatAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1085337,7 +1084765,7 @@ var ThreatAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1085470,12 +1084898,6 @@ var ThreatAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var threatAuditPlanEditor4 = new ThreatAuditPlanEditor4();
-var threatAuditScopeEditor4 = new ThreatAuditScopeEditor4();
-var threatAuditFindingEditor4 = new ThreatAuditFindingEditor4();
-var threatAuditReportEditor4 = new ThreatAuditReportEditor4();
-var threatAuditActionEditor4 = new ThreatAuditActionEditor4();
-var threatAuditManager4 = new ThreatAuditManager4();
 var CapacityPlanningAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1086575,12 +1085997,6 @@ var CapacityPlanningAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var kspCapacityPlanningAuditPlanEditor4 = new CapacityPlanningAuditPlanEditor4();
-var kspCapacityPlanningAuditScopeEditor4 = new CapacityPlanningAuditScopeEditor4();
-var kspCapacityPlanningAuditFindingEditor4 = new CapacityPlanningAuditFindingEditor4();
-var kspCapacityPlanningAuditReportEditor4 = new CapacityPlanningAuditReportEditor4();
-var kspCapacityPlanningAuditActionEditor4 = new CapacityPlanningAuditActionEditor4();
-var kspCapacityPlanningAuditManager4 = new CapacityPlanningAuditManager4();
 var RiskAssessmentAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1087294,12 +1086710,6 @@ var RiskAssessmentAuditManager4 = class {
     };
   }
 };
-var kspRiskAssessmentAuditPlanEditor4 = new RiskAssessmentAuditPlanEditor4();
-var kspRiskAssessmentAuditScopeEditor4 = new RiskAssessmentAuditScopeEditor4();
-var kspRiskAssessmentAuditFindingEditor4 = new RiskAssessmentAuditFindingEditor4();
-var kspRiskAssessmentAuditReportEditor4 = new RiskAssessmentAuditReportEditor4();
-var kspRiskAssessmentAuditActionEditor4 = new RiskAssessmentAuditActionEditor4();
-var kspRiskAssessmentAuditManager4 = new RiskAssessmentAuditManager4();
 var RiskAssessmentAuditPlanEditor4Ext = class {
   constructor() {
     var t = this;
@@ -1087662,11 +1087072,6 @@ var RiskAssessmentAuditActionEditor4Ext = class {
     return counts;
   }
 };
-var kspRiskAssessmentAuditPlanEditor4Ext = new RiskAssessmentAuditPlanEditor4Ext();
-var kspRiskAssessmentAuditScopeEditor4Ext = new RiskAssessmentAuditScopeEditor4Ext();
-var kspRiskAssessmentAuditFindingEditor4Ext = new RiskAssessmentAuditFindingEditor4Ext();
-var kspRiskAssessmentAuditReportEditor4Ext = new RiskAssessmentAuditReportEditor4Ext();
-var kspRiskAssessmentAuditActionEditor4Ext = new RiskAssessmentAuditActionEditor4Ext();
 var DisasterRecoveryAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_draa4_plan";
@@ -1088754,12 +1088159,6 @@ var DisasterRecoveryAuditManager4 = class {
     return count;
   }
 };
-var disasterRecoveryAuditPlanEditor4 = new DisasterRecoveryAuditPlanEditor4();
-var disasterRecoveryAuditScopeEditor4 = new DisasterRecoveryAuditScopeEditor4();
-var disasterRecoveryAuditFindingEditor4 = new DisasterRecoveryAuditFindingEditor4();
-var disasterRecoveryAuditReportEditor4 = new DisasterRecoveryAuditReportEditor4();
-var disasterRecoveryAuditActionEditor4 = new DisasterRecoveryAuditActionEditor4();
-var disasterRecoveryAuditManager4 = new DisasterRecoveryAuditManager4();
 var IncidentResponseAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1088773,13 +1088172,13 @@ var IncidentResponseAuditPlanEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.entries)) {
         var d2 = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d2)); } catch(e) {}
         return d2;
       }
       return parsed;
@@ -1088930,13 +1088329,13 @@ var IncidentResponseAuditScopeEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.entries)) {
         var d2 = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d2)); } catch(e) {}
         return d2;
       }
       return parsed;
@@ -1089087,13 +1088486,13 @@ var IncidentResponseAuditFindingEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.entries)) {
         var d2 = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d2)); } catch(e) {}
         return d2;
       }
       return parsed;
@@ -1089244,13 +1088643,13 @@ var IncidentResponseAuditReportEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.entries)) {
         var d2 = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d2)); } catch(e) {}
         return d2;
       }
       return parsed;
@@ -1089401,13 +1088800,13 @@ var IncidentResponseAuditActionEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.entries)) {
         var d2 = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d2)); } catch(e) {}
         return d2;
       }
       return parsed;
@@ -1089595,12 +1088994,6 @@ var IncidentResponseAuditManager4 = class {
     return total;
   }
 };
-var incidentResponseAuditPlanEditor4 = new IncidentResponseAuditPlanEditor4();
-var incidentResponseAuditScopeEditor4 = new IncidentResponseAuditScopeEditor4();
-var incidentResponseAuditFindingEditor4 = new IncidentResponseAuditFindingEditor4();
-var incidentResponseAuditReportEditor4 = new IncidentResponseAuditReportEditor4();
-var incidentResponseAuditActionEditor4 = new IncidentResponseAuditActionEditor4();
-var incidentResponseAuditManager4 = new IncidentResponseAuditManager4();
 var BusinessContinuityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1089619,7 +1089012,7 @@ var BusinessContinuityAuditPlanEditor4 = class {
   }
   _saveSystem(d) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(d));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
   }
   _genId() {
     return "bca4p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1089746,7 +1089139,7 @@ var BusinessContinuityAuditScopeEditor4 = class {
   }
   _saveSystem(d) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(d));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
   }
   _genId() {
     return "bca4s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1089872,7 +1089265,7 @@ var BusinessContinuityAuditFindingEditor4 = class {
   }
   _saveSystem(d) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(d));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
   }
   _genId() {
     return "bca4f_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1090000,7 +1089393,7 @@ var BusinessContinuityAuditReportEditor4 = class {
   }
   _saveSystem(d) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(d));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
   }
   _genId() {
     return "bca4r_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1090127,7 +1089520,7 @@ var BusinessContinuityAuditActionEditor4 = class {
   }
   _saveSystem(d) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(d));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
   }
   _genId() {
     return "bca4a_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1090262,12 +1089655,6 @@ var BusinessContinuityAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var bca4PlanEditor = new BusinessContinuityAuditPlanEditor4();
-var bca4ScopeEditor = new BusinessContinuityAuditScopeEditor4();
-var bca4FindingEditor = new BusinessContinuityAuditFindingEditor4();
-var bca4ReportEditor = new BusinessContinuityAuditReportEditor4();
-var bca4ActionEditor = new BusinessContinuityAuditActionEditor4();
-var bca4Manager = new BusinessContinuityAuditManager4();
 function bca4GetSummaryCard() {
   var m = bca4Manager;
   var ovs = m.getAllOverviews();
@@ -1091139,12 +1090526,6 @@ var AccessControlAuditManager4 = class {
     };
   }
 };
-var kspAccessControlAuditPlanEditor4 = new AccessControlAuditPlanEditor4();
-var kspAccessControlAuditScopeEditor4 = new AccessControlAuditScopeEditor4();
-var kspAccessControlAuditFindingEditor4 = new AccessControlAuditFindingEditor4();
-var kspAccessControlAuditReportEditor4 = new AccessControlAuditReportEditor4();
-var kspAccessControlAuditActionEditor4 = new AccessControlAuditActionEditor4();
-var kspAccessControlAuditManager4 = new AccessControlAuditManager4();
 var ComplianceAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1091169,7 +1090550,7 @@ var ComplianceAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1091301,7 +1090682,7 @@ var ComplianceAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1091433,7 +1090814,7 @@ var ComplianceAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1091565,7 +1090946,7 @@ var ComplianceAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1091697,7 +1091078,7 @@ var ComplianceAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId(data) {
     return data.nextId++;
@@ -1091830,12 +1091211,6 @@ var ComplianceAuditManager4 = class {
     return ov.plan.count + ov.scope.count + ov.finding.count + ov.report.count + ov.action.count;
   }
 };
-var complianceAuditPlanEditor4 = new ComplianceAuditPlanEditor4();
-var complianceAuditScopeEditor4 = new ComplianceAuditScopeEditor4();
-var complianceAuditFindingEditor4 = new ComplianceAuditFindingEditor4();
-var complianceAuditReportEditor4 = new ComplianceAuditReportEditor4();
-var complianceAuditActionEditor4 = new ComplianceAuditActionEditor4();
-var complianceAuditManager4 = new ComplianceAuditManager4();
 var EncryptionAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1092620,12 +1091995,6 @@ var EncryptionAuditManager4 = class {
     return total;
   }
 };
-var encryptionAuditPlanEditor4 = new EncryptionAuditPlanEditor4();
-var encryptionAuditScopeEditor4 = new EncryptionAuditScopeEditor4();
-var encryptionAuditFindingEditor4 = new EncryptionAuditFindingEditor4();
-var encryptionAuditReportEditor4 = new EncryptionAuditReportEditor4();
-var encryptionAuditActionEditor4 = new EncryptionAuditActionEditor4();
-var encryptionAuditManager4 = new EncryptionAuditManager4();
 var NetworkAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1092640,10 +1092009,10 @@ var NetworkAuditPlanEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var init = { items: [], version: 1, createdAt: t._now() };
-        localStorage.setItem(t.storageKey, JSON.stringify(init));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(init)); } catch(e) {}
       }
     } catch (e) {
-      localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
+      try { localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() })); } catch(e) {}
     }
   }
   _saveSystem(data) {
@@ -1092801,7 +1092170,7 @@ var NetworkAuditScopeEditor4 = class {
         localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
       }
     } catch (e) {
-      localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
+      try { localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() })); } catch(e) {}
     }
   }
   _saveSystem(data) {
@@ -1092951,7 +1092320,7 @@ var NetworkAuditFindingEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
     } catch (e) {
-      localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
+      try { localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() })); } catch(e) {}
     }
   }
   _saveSystem(data) {
@@ -1093103,7 +1092472,7 @@ var NetworkAuditReportEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
     } catch (e) {
-      localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
+      try { localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() })); } catch(e) {}
     }
   }
   _saveSystem(data) {
@@ -1093254,7 +1092623,7 @@ var NetworkAuditActionEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
     } catch (e) {
-      localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() }));
+      try { localStorage.setItem(t.storageKey, JSON.stringify({ items: [], version: 1, createdAt: t._now() })); } catch(e) {}
     }
   }
   _saveSystem(data) {
@@ -1093417,12 +1092786,6 @@ var NetworkAuditManager4 = class {
     return o2.plan.total + o2.scope.total + o2.finding.total + o2.report.total + o2.action.total;
   }
 };
-var kspNetworkAuditPlanEditor4 = new NetworkAuditPlanEditor4();
-var kspNetworkAuditScopeEditor4 = new NetworkAuditScopeEditor4();
-var kspNetworkAuditFindingEditor4 = new NetworkAuditFindingEditor4();
-var kspNetworkAuditReportEditor4 = new NetworkAuditReportEditor4();
-var kspNetworkAuditActionEditor4 = new NetworkAuditActionEditor4();
-var kspNetworkAuditManager4 = new NetworkAuditManager4();
 var VulnerabilityMgmtAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_vma4_plan";
@@ -1094266,12 +1093629,6 @@ var VulnerabilityMgmtAuditManager4 = class {
     return total;
   }
 };
-var vulnerabilityMgmtAuditPlanEditor4 = new VulnerabilityMgmtAuditPlanEditor4();
-var vulnerabilityMgmtAuditScopeEditor4 = new VulnerabilityMgmtAuditScopeEditor4();
-var vulnerabilityMgmtAuditFindingEditor4 = new VulnerabilityMgmtAuditFindingEditor4();
-var vulnerabilityMgmtAuditReportEditor4 = new VulnerabilityMgmtAuditReportEditor4();
-var vulnerabilityMgmtAuditActionEditor4 = new VulnerabilityMgmtAuditActionEditor4();
-var vulnerabilityMgmtAuditManager4 = new VulnerabilityMgmtAuditManager4();
 var IdentityMgmtAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1095044,12 +1094401,6 @@ var IdentityMgmtAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var kspIdentityMgmtAuditPlanEditor4 = new IdentityMgmtAuditPlanEditor4();
-var kspIdentityMgmtAuditScopeEditor4 = new IdentityMgmtAuditScopeEditor4();
-var kspIdentityMgmtAuditFindingEditor4 = new IdentityMgmtAuditFindingEditor4();
-var kspIdentityMgmtAuditReportEditor4 = new IdentityMgmtAuditReportEditor4();
-var kspIdentityMgmtAuditActionEditor4 = new IdentityMgmtAuditActionEditor4();
-var kspIdentityMgmtAuditManager4 = new IdentityMgmtAuditManager4();
 var DataIntegrityAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_dia4_plan";
@@ -1095836,12 +1095187,6 @@ var DataIntegrityAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var dataIntegrityAuditPlanEditor4 = new DataIntegrityAuditPlanEditor4();
-var dataIntegrityAuditScopeEditor4 = new DataIntegrityAuditScopeEditor4();
-var dataIntegrityAuditFindingEditor4 = new DataIntegrityAuditFindingEditor4();
-var dataIntegrityAuditReportEditor4 = new DataIntegrityAuditReportEditor4();
-var dataIntegrityAuditActionEditor4 = new DataIntegrityAuditActionEditor4();
-var dataIntegrityAuditManager4 = new DataIntegrityAuditManager4();
 var AuditTrailAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1096852,12 +1096197,6 @@ var AuditTrailAuditManager4 = class {
     return total;
   }
 };
-var ata4PlanEditor = new AuditTrailAuditPlanEditor4();
-var ata4ScopeEditor = new AuditTrailAuditScopeEditor4();
-var ata4FindingEditor = new AuditTrailAuditFindingEditor4();
-var ata4ReportEditor = new AuditTrailAuditReportEditor4();
-var ata4ActionEditor = new AuditTrailAuditActionEditor4();
-var ata4Manager = new AuditTrailAuditManager4();
 var MobileAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_moba4_plan";
@@ -1097884,12 +1097223,6 @@ var MobileAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var mobileAuditPlanEditor4 = new MobileAuditPlanEditor4();
-var mobileAuditScopeEditor4 = new MobileAuditScopeEditor4();
-var mobileAuditFindingEditor4 = new MobileAuditFindingEditor4();
-var mobileAuditReportEditor4 = new MobileAuditReportEditor4();
-var mobileAuditActionEditor4 = new MobileAuditActionEditor4();
-var mobileAuditManager4 = new MobileAuditManager4();
 var APIAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_apia4_plan";
@@ -1098584,12 +1097917,6 @@ var APIAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var kspAPIAuditPlanEditor4 = new APIAuditPlanEditor4();
-var kspAPIAuditScopeEditor4 = new APIAuditScopeEditor4();
-var kspAPIAuditFindingEditor4 = new APIAuditFindingEditor4();
-var kspAPIAuditReportEditor4 = new APIAuditReportEditor4();
-var kspAPIAuditActionEditor4 = new APIAuditActionEditor4();
-var kspAPIAuditManager4 = new APIAuditManager4();
 var CloudAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1098612,7 +1097939,7 @@ var CloudAuditPlanEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "cla4_plan_" + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
@@ -1098791,7 +1098118,7 @@ var CloudAuditScopeEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "cla4_scope_" + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
@@ -1098969,7 +1098296,7 @@ var CloudAuditFindingEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "cla4_finding_" + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
@@ -1099152,7 +1098479,7 @@ var CloudAuditReportEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "cla4_report_" + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
@@ -1099335,7 +1098662,7 @@ var CloudAuditActionEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "cla4_action_" + Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
@@ -1099521,12 +1098848,6 @@ var CloudAuditManager4 = class {
     return o2.plan.count + o2.scope.count + o2.finding.count + o2.report.count + o2.action.count;
   }
 };
-var cloudAuditPlanEditor4 = new CloudAuditPlanEditor4();
-var cloudAuditScopeEditor4 = new CloudAuditScopeEditor4();
-var cloudAuditFindingEditor4 = new CloudAuditFindingEditor4();
-var cloudAuditReportEditor4 = new CloudAuditReportEditor4();
-var cloudAuditActionEditor4 = new CloudAuditActionEditor4();
-var cloudAuditManager4 = new CloudAuditManager4();
 var ComputeAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_cmpa4_plan";
@@ -1100194,12 +1099515,6 @@ var ComputeAuditManager4 = class {
     return total;
   }
 };
-var gComputeAuditPlanEditor4 = new ComputeAuditPlanEditor4();
-var gComputeAuditScopeEditor4 = new ComputeAuditScopeEditor4();
-var gComputeAuditFindingEditor4 = new ComputeAuditFindingEditor4();
-var gComputeAuditReportEditor4 = new ComputeAuditReportEditor4();
-var gComputeAuditActionEditor4 = new ComputeAuditActionEditor4();
-var gComputeAuditManager4 = new ComputeAuditManager4();
 var AvailabilityAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1100222,7 +1099537,7 @@ var AvailabilityAuditPlanEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "ava4_plan_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1100359,7 +1099674,7 @@ var AvailabilityAuditScopeEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "ava4_scope_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1100496,7 +1099811,7 @@ var AvailabilityAuditFindingEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "ava4_finding_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1100633,7 +1099948,7 @@ var AvailabilityAuditReportEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "ava4_report_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1100770,7 +1100085,7 @@ var AvailabilityAuditActionEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "ava4_action_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -1100934,12 +1100249,6 @@ var AvailabilityAuditManager4 = class {
     return { totalCount, activeCount, highPriorityCount, overviews };
   }
 };
-var availabilityAuditPlanEditor4 = new AvailabilityAuditPlanEditor4();
-var availabilityAuditScopeEditor4 = new AvailabilityAuditScopeEditor4();
-var availabilityAuditFindingEditor4 = new AvailabilityAuditFindingEditor4();
-var availabilityAuditReportEditor4 = new AvailabilityAuditReportEditor4();
-var availabilityAuditActionEditor4 = new AvailabilityAuditActionEditor4();
-var availabilityAuditManager4 = new AvailabilityAuditManager4();
 var DatabaseAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_dba4_plan";
@@ -1101608,12 +1100917,6 @@ var DatabaseAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var databaseAuditPlanEditor4 = new DatabaseAuditPlanEditor4();
-var databaseAuditScopeEditor4 = new DatabaseAuditScopeEditor4();
-var databaseAuditFindingEditor4 = new DatabaseAuditFindingEditor4();
-var databaseAuditReportEditor4 = new DatabaseAuditReportEditor4();
-var databaseAuditActionEditor4 = new DatabaseAuditActionEditor4();
-var databaseAuditManager4 = new DatabaseAuditManager4();
 var PatchAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1102246,12 +1101549,6 @@ var PatchAuditManager4 = class {
     return total;
   }
 };
-var g_patchAuditPlanEditor4 = new PatchAuditPlanEditor4();
-var g_patchAuditScopeEditor4 = new PatchAuditScopeEditor4();
-var g_patchAuditFindingEditor4 = new PatchAuditFindingEditor4();
-var g_patchAuditReportEditor4 = new PatchAuditReportEditor4();
-var g_patchAuditActionEditor4 = new PatchAuditActionEditor4();
-var g_patchAuditManager4 = new PatchAuditManager4();
 var ReleaseAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_rla4_plan";
@@ -1102967,12 +1102264,6 @@ var ReleaseAuditManager4 = class {
     return total;
   }
 };
-var releaseAuditPlanEditor4 = new ReleaseAuditPlanEditor4();
-var releaseAuditScopeEditor4 = new ReleaseAuditScopeEditor4();
-var releaseAuditFindingEditor4 = new ReleaseAuditFindingEditor4();
-var releaseAuditReportEditor4 = new ReleaseAuditReportEditor4();
-var releaseAuditActionEditor4 = new ReleaseAuditActionEditor4();
-var releaseAuditManager4 = new ReleaseAuditManager4();
 var BackupAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_bka4_plan";
@@ -1103906,12 +1103197,6 @@ var BackupAuditManager4 = class {
     return { plan: p, scope: s2, finding: f, report: r2, action: a, total: p + s2 + f + r2 + a };
   }
 };
-var backupAuditPlanEditor4Instance = new BackupAuditPlanEditor4();
-var backupAuditScopeEditor4Instance = new BackupAuditScopeEditor4();
-var backupAuditFindingEditor4Instance = new BackupAuditFindingEditor4();
-var backupAuditReportEditor4Instance = new BackupAuditReportEditor4();
-var backupAuditActionEditor4Instance = new BackupAuditActionEditor4();
-var backupAuditManager4Instance = new BackupAuditManager4();
 var PatchAuditManager4Utils = class {
   constructor() {
     var t = this;
@@ -1103955,7 +1103240,6 @@ var PatchAuditManager4Utils = class {
     return summary;
   }
 };
-var g_patchAuditManager4Utils = new PatchAuditManager4Utils();
 var ChangeAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_cha4_plan";
@@ -1103981,7 +1103265,7 @@ var ChangeAuditPlanEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t.items));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t.items)); } catch(e) {}
   }
   _genId() {
     return "cha4_plan_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 8);
@@ -1104111,7 +1103395,7 @@ var ChangeAuditScopeEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t.items));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t.items)); } catch(e) {}
   }
   _genId() {
     return "cha4_scope_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 8);
@@ -1104239,7 +1103523,7 @@ var ChangeAuditFindingEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t.items));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t.items)); } catch(e) {}
   }
   _genId() {
     return "cha4_finding_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 8);
@@ -1104367,7 +1103651,7 @@ var ChangeAuditReportEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t.items));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t.items)); } catch(e) {}
   }
   _genId() {
     return "cha4_report_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 8);
@@ -1104495,7 +1103779,7 @@ var ChangeAuditActionEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t.items));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t.items)); } catch(e) {}
   }
   _genId() {
     return "cha4_action_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 8);
@@ -1104625,12 +1103909,6 @@ var ChangeAuditManager4 = class {
     return total;
   }
 };
-var changeAuditPlanEditor4 = new ChangeAuditPlanEditor4();
-var changeAuditScopeEditor4 = new ChangeAuditScopeEditor4();
-var changeAuditFindingEditor4 = new ChangeAuditFindingEditor4();
-var changeAuditReportEditor4 = new ChangeAuditReportEditor4();
-var changeAuditActionEditor4 = new ChangeAuditActionEditor4();
-var changeAuditManager4 = new ChangeAuditManager4();
 var CapacityAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_capa4_plan";
@@ -1105364,12 +1104642,6 @@ var CapacityAuditManager4 = class {
     return total;
   }
 };
-var capacityAuditPlanEditor4 = new CapacityAuditPlanEditor4();
-var capacityAuditScopeEditor4 = new CapacityAuditScopeEditor4();
-var capacityAuditFindingEditor4 = new CapacityAuditFindingEditor4();
-var capacityAuditReportEditor4 = new CapacityAuditReportEditor4();
-var capacityAuditActionEditor4 = new CapacityAuditActionEditor4();
-var capacityAuditManager4 = new CapacityAuditManager4();
 var PerformanceAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_pfa4_plan";
@@ -1106110,12 +1105382,6 @@ var PerformanceAuditManager4 = class {
     return t.planEditor.getOverview().total + t.scopeEditor.getOverview().total + t.findingEditor.getOverview().total + t.reportEditor.getOverview().total + t.actionEditor.getOverview().total;
   }
 };
-var performanceAuditPlanEditor4 = new PerformanceAuditPlanEditor4();
-var performanceAuditScopeEditor4 = new PerformanceAuditScopeEditor4();
-var performanceAuditFindingEditor4 = new PerformanceAuditFindingEditor4();
-var performanceAuditReportEditor4 = new PerformanceAuditReportEditor4();
-var performanceAuditActionEditor4 = new PerformanceAuditActionEditor4();
-var performanceAuditManager4 = new PerformanceAuditManager4();
 var PerformanceAuditPlanEditor4Helper = {
   validatePlan: function(plan) {
     if (!plan || !plan.name || plan.name.trim() === "") return false;
@@ -1107026,12 +1106292,6 @@ var ConfigMgmtAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var cma4PlanEditor = new ConfigMgmtAuditPlanEditor4();
-var cma4ScopeEditor = new ConfigMgmtAuditScopeEditor4();
-var cma4FindingEditor = new ConfigMgmtAuditFindingEditor4();
-var cma4ReportEditor = new ConfigMgmtAuditReportEditor4();
-var cma4ActionEditor = new ConfigMgmtAuditActionEditor4();
-var cma4Manager = new ConfigMgmtAuditManager4();
 var ServiceLevelAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_sla4_plan";
@@ -1107667,12 +1106927,6 @@ var ServiceLevelAuditManager4 = class {
     return count;
   }
 };
-var kspSLA4PlanEditor = new ServiceLevelAuditPlanEditor4();
-var kspSLA4ScopeEditor = new ServiceLevelAuditScopeEditor4();
-var kspSLA4FindingEditor = new ServiceLevelAuditFindingEditor4();
-var kspSLA4ReportEditor = new ServiceLevelAuditReportEditor4();
-var kspSLA4ActionEditor = new ServiceLevelAuditActionEditor4();
-var kspSLA4Manager = new ServiceLevelAuditManager4();
 var kspSLA4Helper = {
   getOverviewsByEditor: function(editorName) {
     var editorMap = {
@@ -1108425,12 +1107679,6 @@ var OperationsAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var kspOperationsAuditPlanEditor4 = new OperationsAuditPlanEditor4();
-var kspOperationsAuditScopeEditor4 = new OperationsAuditScopeEditor4();
-var kspOperationsAuditFindingEditor4 = new OperationsAuditFindingEditor4();
-var kspOperationsAuditReportEditor4 = new OperationsAuditReportEditor4();
-var kspOperationsAuditActionEditor4 = new OperationsAuditActionEditor4();
-var kspOperationsAuditManager4 = new OperationsAuditManager4();
 var ComplianceFrameworkAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1109065,12 +1108313,6 @@ var ComplianceFrameworkAuditManager4 = class {
     return total;
   }
 };
-var cfa4PlanEditor = new ComplianceFrameworkAuditPlanEditor4();
-var cfa4ScopeEditor = new ComplianceFrameworkAuditScopeEditor4();
-var cfa4FindingEditor = new ComplianceFrameworkAuditFindingEditor4();
-var cfa4ReportEditor = new ComplianceFrameworkAuditReportEditor4();
-var cfa4ActionEditor = new ComplianceFrameworkAuditActionEditor4();
-var cfa4Manager = new ComplianceFrameworkAuditManager4();
 var AutomationAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_aua4_plan";
@@ -1109962,12 +1109204,6 @@ var AutomationAuditManager4 = class {
     }, 0);
   }
 };
-var automationAuditPlanEditor4 = new AutomationAuditPlanEditor4();
-var automationAuditScopeEditor4 = new AutomationAuditScopeEditor4();
-var automationAuditFindingEditor4 = new AutomationAuditFindingEditor4();
-var automationAuditReportEditor4 = new AutomationAuditReportEditor4();
-var automationAuditActionEditor4 = new AutomationAuditActionEditor4();
-var automationAuditManager4 = new AutomationAuditManager4();
 var cfa4Utils = {
   searchAll: function(query) {
     var results = [];
@@ -1111151,24 +1110387,6 @@ var OpenRedirAuditScheduler4 = class {
     return { total: t.schedules.length };
   }
 };
-var openRedirAuditPlanEditor4 = new OpenRedirAuditPlanEditor4();
-var openRedirAuditScopeEditor4 = new OpenRedirAuditScopeEditor4();
-var openRedirAuditFindingEditor4 = new OpenRedirAuditFindingEditor4();
-var openRedirAuditReportEditor4 = new OpenRedirAuditReportEditor4();
-var openRedirAuditActionEditor4 = new OpenRedirAuditActionEditor4();
-var openRedirAuditManager4 = new OpenRedirAuditManager4();
-var openRedirAuditValidator4 = new OpenRedirAuditValidator4();
-var openRedirAuditMetrics4 = new OpenRedirAuditMetrics4();
-var openRedirAuditScanner4 = new OpenRedirAuditScanner4();
-var openRedirAuditPolicy4 = new OpenRedirAuditPolicy4();
-var openRedirAuditConfig4 = new OpenRedirAuditConfig4();
-var openRedirAuditLogger4 = new OpenRedirAuditLogger4();
-var openRedirAuditNotifier4 = new OpenRedirAuditNotifier4();
-var openRedirAuditHistory4 = new OpenRedirAuditHistory4();
-var openRedirAuditCompliance4 = new OpenRedirAuditCompliance4();
-var openRedirAuditDashboard4 = new OpenRedirAuditDashboard4();
-var openRedirAuditReportBuilder4 = new OpenRedirAuditReportBuilder4();
-var openRedirAuditScheduler4 = new OpenRedirAuditScheduler4();
 var BizLogicAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_blogica4_plan";
@@ -1112188,12 +1111406,6 @@ var BizLogicAuditManager4 = class {
     };
   }
 };
-var kspBizLogicAuditPlanEditor4 = new BizLogicAuditPlanEditor4();
-var kspBizLogicAuditScopeEditor4 = new BizLogicAuditScopeEditor4();
-var kspBizLogicAuditFindingEditor4 = new BizLogicAuditFindingEditor4();
-var kspBizLogicAuditReportEditor4 = new BizLogicAuditReportEditor4();
-var kspBizLogicAuditActionEditor4 = new BizLogicAuditActionEditor4();
-var kspBizLogicAuditManager4 = new BizLogicAuditManager4();
 var MassAssignAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1112831,12 +1112043,6 @@ var MassAssignAuditManager4 = class {
     return { module: "MassAssignAuditManager4", editorCount: t.editors.length, totalCount, totalFindings, avgCoverage, overviews };
   }
 };
-var massAssignAuditPlanEditor4 = new MassAssignAuditPlanEditor4();
-var massAssignAuditScopeEditor4 = new MassAssignAuditScopeEditor4();
-var massAssignAuditFindingEditor4 = new MassAssignAuditFindingEditor4();
-var massAssignAuditReportEditor4 = new MassAssignAuditReportEditor4();
-var massAssignAuditActionEditor4 = new MassAssignAuditActionEditor4();
-var massAssignAuditManager4 = new MassAssignAuditManager4();
 var OpenRedirAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_openredira4_plan";
@@ -1113815,24 +1113021,6 @@ var OpenRedirAuditScheduler4 = class {
     return { total: t.schedules.length };
   }
 };
-var openRedirAuditplanEditor4 = new OpenRedirAuditPlanEditor4();
-var openRedirAuditscopeEditor4 = new OpenRedirAuditScopeEditor4();
-var openRedirAuditfindingEditor4 = new OpenRedirAuditFindingEditor4();
-var openRedirAuditreportEditor4 = new OpenRedirAuditReportEditor4();
-var openRedirAuditactionEditor4 = new OpenRedirAuditActionEditor4();
-var openRedirAuditmanager4 = new OpenRedirAuditManager4();
-var openRedirAuditvalidator4 = new OpenRedirAuditValidator4();
-var openRedirAuditmetrics4 = new OpenRedirAuditMetrics4();
-var openRedirAuditscanner4 = new OpenRedirAuditScanner4();
-var openRedirAuditpolicy4 = new OpenRedirAuditPolicy4();
-var openRedirAuditconfig4 = new OpenRedirAuditConfig4();
-var openRedirAuditlogger4 = new OpenRedirAuditLogger4();
-var openRedirAuditnotifier4 = new OpenRedirAuditNotifier4();
-var openRedirAudithistory4 = new OpenRedirAuditHistory4();
-var openRedirAuditcompliance4 = new OpenRedirAuditCompliance4();
-var openRedirAuditdashboard4 = new OpenRedirAuditDashboard4();
-var openRedirAuditreportBuilder4 = new OpenRedirAuditReportBuilder4();
-var openRedirAuditscheduler4 = new OpenRedirAuditScheduler4();
 var RaceCondAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1114540,12 +1113728,6 @@ var RaceCondAuditManager4 = class {
     return total;
   }
 };
-var raceCondAuditPlanEditor4 = new RaceCondAuditPlanEditor4();
-var raceCondAuditScopeEditor4 = new RaceCondAuditScopeEditor4();
-var raceCondAuditFindingEditor4 = new RaceCondAuditFindingEditor4();
-var raceCondAuditReportEditor4 = new RaceCondAuditReportEditor4();
-var raceCondAuditActionEditor4 = new RaceCondAuditActionEditor4();
-var raceCondAuditManager4 = new RaceCondAuditManager4();
 var BGPAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1115338,12 +1114520,6 @@ var BGPAuditManager4 = class {
     return results;
   }
 };
-var bgpa4PlanEditor = new BGPAuditPlanEditor4();
-var bgpa4ScopeEditor = new BGPAuditScopeEditor4();
-var bgpa4FindingEditor = new BGPAuditFindingEditor4();
-var bgpa4ReportEditor = new BGPAuditReportEditor4();
-var bgpa4ActionEditor = new BGPAuditActionEditor4();
-var bgpa4Manager = new BGPAuditManager4();
 var SMTPAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1115361,7 +1114537,7 @@ var SMTPAuditPlanEditor4 = class {
   }
   _saveSystem(sys2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
   }
   _genId(sys2) {
     return sys2.nextId++;
@@ -1115482,7 +1114658,7 @@ var SMTPAuditScopeEditor4 = class {
   }
   _saveSystem(sys2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
   }
   _genId(sys2) {
     return sys2.nextId++;
@@ -1115603,7 +1114779,7 @@ var SMTPAuditFindingEditor4 = class {
   }
   _saveSystem(sys2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
   }
   _genId(sys2) {
     return sys2.nextId++;
@@ -1115726,7 +1114902,7 @@ var SMTPAuditReportEditor4 = class {
   }
   _saveSystem(sys2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
   }
   _genId(sys2) {
     return sys2.nextId++;
@@ -1115847,7 +1115023,7 @@ var SMTPAuditActionEditor4 = class {
   }
   _saveSystem(sys2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
   }
   _genId(sys2) {
     return sys2.nextId++;
@@ -1115979,12 +1115155,6 @@ var SMTPAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var smtpAuditPlanEditor4 = new SMTPAuditPlanEditor4();
-var smtpAuditScopeEditor4 = new SMTPAuditScopeEditor4();
-var smtpAuditFindingEditor4 = new SMTPAuditFindingEditor4();
-var smtpAuditReportEditor4 = new SMTPAuditReportEditor4();
-var smtpAuditActionEditor4 = new SMTPAuditActionEditor4();
-var smtpAuditManager4 = new SMTPAuditManager4();
 var InfoDiscAuditPlanEditor4 = class {
   constructor(storageKey, types) {
     this.storageKey = storageKey || "ksp_infodisca4_plan";
@@ -1116742,12 +1115912,6 @@ var InfoDiscAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var infoDiscAuditPlanEditor4 = new InfoDiscAuditPlanEditor4();
-var infoDiscAuditScopeEditor4 = new InfoDiscAuditScopeEditor4();
-var infoDiscAuditFindingEditor4 = new InfoDiscAuditFindingEditor4();
-var infoDiscAuditReportEditor4 = new InfoDiscAuditReportEditor4();
-var infoDiscAuditActionEditor4 = new InfoDiscAuditActionEditor4();
-var infoDiscAuditManager4 = new InfoDiscAuditManager4();
 var OpenRedirAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_openredira4_plan";
@@ -1117510,12 +1116674,6 @@ var OpenRedirAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var openRedirAuditPlanEditor4 = new OpenRedirAuditPlanEditor4();
-var openRedirAuditScopeEditor4 = new OpenRedirAuditScopeEditor4();
-var openRedirAuditFindingEditor4 = new OpenRedirAuditFindingEditor4();
-var openRedirAuditReportEditor4 = new OpenRedirAuditReportEditor4();
-var openRedirAuditActionEditor4 = new OpenRedirAuditActionEditor4();
-var openRedirAuditManager4 = new OpenRedirAuditManager4();
 var JWTAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_jwta4_plan";
@@ -1118166,12 +1117324,6 @@ var JWTAuditManager4 = class {
     return planOv.total + scopeOv.total + findingOv.total + reportOv.total + actionOv.total;
   }
 };
-var jwtAuditPlanEditor4 = new JWTAuditPlanEditor4();
-var jwtAuditScopeEditor4 = new JWTAuditScopeEditor4();
-var jwtAuditFindingEditor4 = new JWTAuditFindingEditor4();
-var jwtAuditReportEditor4 = new JWTAuditReportEditor4();
-var jwtAuditActionEditor4 = new JWTAuditActionEditor4();
-var jwtAuditManager4 = new JWTAuditManager4();
 JWTAuditPlanEditor4.prototype.exportSummary = function() {
   var t = this;
   var ov = t.getOverview();
@@ -1119194,12 +1118346,6 @@ var CORSAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var corsAuditPlanEditor4 = new CORSAuditPlanEditor4();
-var corsAuditScopeEditor4 = new CORSAuditScopeEditor4();
-var corsAuditFindingEditor4 = new CORSAuditFindingEditor4();
-var corsAuditReportEditor4 = new CORSAuditReportEditor4();
-var corsAuditActionEditor4 = new CORSAuditActionEditor4();
-var corsAuditManager4 = new CORSAuditManager4();
 var CORSAuditConfig4 = class {
   constructor() {
     this.version = "4.0.0";
@@ -1119249,7 +1118395,6 @@ var CORSAuditConfig4 = class {
     return Object.keys(this.auditTypes);
   }
 };
-var corsAuditConfig4 = new CORSAuditConfig4();
 var InsecDeserAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_insecdesera4_plan";
@@ -1119934,12 +1119079,6 @@ var InsecDeserAuditManager4 = class {
     return o2.plan.total + o2.scope.total + o2.finding.total + o2.report.total + o2.action.total;
   }
 };
-var insecdesera4_plan = new InsecDeserAuditPlanEditor4();
-var insecdesera4_scope = new InsecDeserAuditScopeEditor4();
-var insecdesera4_finding = new InsecDeserAuditFindingEditor4();
-var insecdesera4_report = new InsecDeserAuditReportEditor4();
-var insecdesera4_action = new InsecDeserAuditActionEditor4();
-var insecdesera4_manager = new InsecDeserAuditManager4();
 InsecDeserAuditManager4.prototype.getByType = function(type) {
   var t = this;
   var results = [];
@@ -1120687,12 +1119826,6 @@ var CryptoFailAuditManager4 = class {
     return total;
   }
 };
-var cryptoFailAuditPlanEditor4 = new CryptoFailAuditPlanEditor4();
-var cryptoFailAuditScopeEditor4 = new CryptoFailAuditScopeEditor4();
-var cryptoFailAuditFindingEditor4 = new CryptoFailAuditFindingEditor4();
-var cryptoFailAuditReportEditor4 = new CryptoFailAuditReportEditor4();
-var cryptoFailAuditActionEditor4 = new CryptoFailAuditActionEditor4();
-var cryptoFailAuditManager4 = new CryptoFailAuditManager4();
 var VulnCompAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1121617,12 +1120750,6 @@ var VulnCompAuditManager4 = class {
     return total;
   }
 };
-var vulncompa4_plan = new VulnCompAuditPlanEditor4();
-var vulncompa4_scope = new VulnCompAuditScopeEditor4();
-var vulncompa4_finding = new VulnCompAuditFindingEditor4();
-var vulncompa4_report = new VulnCompAuditReportEditor4();
-var vulncompa4_action = new VulnCompAuditActionEditor4();
-var vulncompa4_manager = new VulnCompAuditManager4();
 var SecMisconfigAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1122388,12 +1121515,6 @@ var SecMisconfigAuditManager4 = class {
     return overviews.plan.total + overviews.scope.total + overviews.finding.total + overviews.report.total + overviews.action.total;
   }
 };
-var secMisconfigAuditPlanEditor4 = new SecMisconfigAuditPlanEditor4();
-var secMisconfigAuditScopeEditor4 = new SecMisconfigAuditScopeEditor4();
-var secMisconfigAuditFindingEditor4 = new SecMisconfigAuditFindingEditor4();
-var secMisconfigAuditReportEditor4 = new SecMisconfigAuditReportEditor4();
-var secMisconfigAuditActionEditor4 = new SecMisconfigAuditActionEditor4();
-var secMisconfigAuditManager4 = new SecMisconfigAuditManager4();
 var InsecDeserAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_insecdesera4_plan";
@@ -1123140,12 +1122261,6 @@ InsecDeserAuditManager4.prototype.validateAll = function() {
   }
   return { valid: issues.length === 0, issues, checkedAt: (/* @__PURE__ */ new Date()).toISOString() };
 };
-var insecdesera4_plan = new InsecDeserAuditPlanEditor4();
-var insecdesera4_scope = new InsecDeserAuditScopeEditor4();
-var insecdesera4_finding = new InsecDeserAuditFindingEditor4();
-var insecdesera4_report = new InsecDeserAuditReportEditor4();
-var insecdesera4_action = new InsecDeserAuditActionEditor4();
-var insecdesera4_manager = new InsecDeserAuditManager4();
 var InjFlawAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1123865,12 +1122980,6 @@ var InjFlawAuditManager4 = class {
     return t.planEditor.getOverview().total + t.scopeEditor.getOverview().total + t.findingEditor.getOverview().total + t.reportEditor.getOverview().total + t.actionEditor.getOverview().total;
   }
 };
-var injFlawAuditPlanEditor4 = new InjFlawAuditPlanEditor4();
-var injFlawAuditScopeEditor4 = new InjFlawAuditScopeEditor4();
-var injFlawAuditFindingEditor4 = new InjFlawAuditFindingEditor4();
-var injFlawAuditReportEditor4 = new InjFlawAuditReportEditor4();
-var injFlawAuditActionEditor4 = new InjFlawAuditActionEditor4();
-var injFlawAuditManager4 = new InjFlawAuditManager4();
 var BACAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_baca4_plan";
@@ -1123887,7 +1122996,7 @@ var BACAuditPlanEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "baca4p-" + Date.now().toString(36) + "-" + Math.random().toString(36).substr(2, 6);
@@ -1124056,7 +1123165,7 @@ var BACAuditScopeEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "baca4s-" + Date.now().toString(36) + "-" + Math.random().toString(36).substr(2, 6);
@@ -1124225,7 +1123334,7 @@ var BACAuditFindingEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "baca4f-" + Date.now().toString(36) + "-" + Math.random().toString(36).substr(2, 6);
@@ -1124394,7 +1123503,7 @@ var BACAuditReportEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "baca4r-" + Date.now().toString(36) + "-" + Math.random().toString(36).substr(2, 6);
@@ -1124563,7 +1123672,7 @@ var BACAuditActionEditor4 = class {
   }
   _saveSystem(data) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(data)); } catch(e) {}
   }
   _genId() {
     return "baca4a-" + Date.now().toString(36) + "-" + Math.random().toString(36).substr(2, 6);
@@ -1124746,12 +1123855,6 @@ var BACAuditManager4 = class {
     return total;
   }
 };
-var baca4PlanEditor = new BACAuditPlanEditor4();
-var baca4ScopeEditor = new BACAuditScopeEditor4();
-var baca4FindingEditor = new BACAuditFindingEditor4();
-var baca4ReportEditor = new BACAuditReportEditor4();
-var baca4ActionEditor = new BACAuditActionEditor4();
-var baca4Manager = new BACAuditManager4();
 var BufferOverAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_bufferovera4_plan";
@@ -1125449,12 +1124552,6 @@ function bufferOverAuditHasCritical4(manager) {
   }
   return false;
 }
-var bufferOverAuditPlanEditor4 = new BufferOverAuditPlanEditor4();
-var bufferOverAuditScopeEditor4 = new BufferOverAuditScopeEditor4();
-var bufferOverAuditFindingEditor4 = new BufferOverAuditFindingEditor4();
-var bufferOverAuditReportEditor4 = new BufferOverAuditReportEditor4();
-var bufferOverAuditActionEditor4 = new BufferOverAuditActionEditor4();
-var bufferOverAuditManager4 = new BufferOverAuditManager4();
 function bufferOverAuditPendingCount4(manager) {
   if (!manager) return 0;
   var actions = manager.actionEditor.list();
@@ -1126312,12 +1125409,6 @@ var BrokenAuthAuditManager4 = class {
     return t.planEditor.getOverview().total + t.scopeEditor.getOverview().total + t.findingEditor.getOverview().total + t.reportEditor.getOverview().total + t.actionEditor.getOverview().total;
   }
 };
-var brokenAuthAuditPlanEditor4 = new BrokenAuthAuditPlanEditor4();
-var brokenAuthAuditScopeEditor4 = new BrokenAuthAuditScopeEditor4();
-var brokenAuthAuditFindingEditor4 = new BrokenAuthAuditFindingEditor4();
-var brokenAuthAuditReportEditor4 = new BrokenAuthAuditReportEditor4();
-var brokenAuthAuditActionEditor4 = new BrokenAuthAuditActionEditor4();
-var brokenAuthAuditManager4 = new BrokenAuthAuditManager4();
 var SDEAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_sdea4_plan";
@@ -1127086,12 +1126177,6 @@ var SDEAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var sdeAuditPlanEditor4 = new SDEAuditPlanEditor4();
-var sdeAuditScopeEditor4 = new SDEAuditScopeEditor4();
-var sdeAuditFindingEditor4 = new SDEAuditFindingEditor4();
-var sdeAuditReportEditor4 = new SDEAuditReportEditor4();
-var sdeAuditActionEditor4 = new SDEAuditActionEditor4();
-var sdeAuditManager4 = new SDEAuditManager4();
 var SessionMgrAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1128084,12 +1127169,6 @@ var SessionMgrAuditManager4 = class {
     return total;
   }
 };
-var sessionMgrAuditPlanEditor4 = new SessionMgrAuditPlanEditor4();
-var sessionMgrAuditScopeEditor4 = new SessionMgrAuditScopeEditor4();
-var sessionMgrAuditFindingEditor4 = new SessionMgrAuditFindingEditor4();
-var sessionMgrAuditReportEditor4 = new SessionMgrAuditReportEditor4();
-var sessionMgrAuditActionEditor4 = new SessionMgrAuditActionEditor4();
-var sessionMgrAuditManager4 = new SessionMgrAuditManager4();
 var InsecStorAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1128112,7 +1127191,7 @@ var InsecStorAuditPlanEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "isa4_p_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1128291,7 +1127370,7 @@ var InsecStorAuditScopeEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "isa4_s_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1128470,7 +1127549,7 @@ var InsecStorAuditFindingEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "isa4_f_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1128649,7 +1127728,7 @@ var InsecStorAuditReportEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "isa4_r_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1128825,7 +1127904,7 @@ var InsecStorAuditActionEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._data));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._data)); } catch(e) {}
   }
   _genId() {
     return "isa4_a_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1129018,12 +1128097,6 @@ var InsecStorAuditManager4 = class {
     };
   }
 };
-var insecStorAuditPlanEditor4 = new InsecStorAuditPlanEditor4();
-var insecStorAuditScopeEditor4 = new InsecStorAuditScopeEditor4();
-var insecStorAuditFindingEditor4 = new InsecStorAuditFindingEditor4();
-var insecStorAuditReportEditor4 = new InsecStorAuditReportEditor4();
-var insecStorAuditActionEditor4 = new InsecStorAuditActionEditor4();
-var insecStorAuditManager4 = new InsecStorAuditManager4();
 var InputValAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1129814,12 +1128887,6 @@ var InputValAuditManager4 = class {
     return p.total + s2.total + f.total + r2.total + a.total;
   }
 };
-var inputValAuditPlanEditor4 = new InputValAuditPlanEditor4();
-var inputValAuditScopeEditor4 = new InputValAuditScopeEditor4();
-var inputValAuditFindingEditor4 = new InputValAuditFindingEditor4();
-var inputValAuditReportEditor4 = new InputValAuditReportEditor4();
-var inputValAuditActionEditor4 = new InputValAuditActionEditor4();
-var inputValAuditManager4 = new InputValAuditManager4();
 var OutputEncAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_outputenca4_plan";
@@ -1130899,12 +1129966,6 @@ var OutputEncAuditManager4 = class {
     return { plan: p, scope: s2, finding: f, report: r2, action: a, total: p + s2 + f + r2 + a };
   }
 };
-var outputEncAuditPlanEditor4 = new OutputEncAuditPlanEditor4();
-var outputEncAuditScopeEditor4 = new OutputEncAuditScopeEditor4();
-var outputEncAuditFindingEditor4 = new OutputEncAuditFindingEditor4();
-var outputEncAuditReportEditor4 = new OutputEncAuditReportEditor4();
-var outputEncAuditActionEditor4 = new OutputEncAuditActionEditor4();
-var outputEncAuditManager4 = new OutputEncAuditManager4();
 var XMLExtAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1131725,12 +1130786,6 @@ var XMLExtAuditManager4 = class {
     return t.editors.slice();
   }
 };
-var xmlextAuditPlanEditor4 = new XMLExtAuditPlanEditor4();
-var xmlextAuditScopeEditor4 = new XMLExtAuditScopeEditor4();
-var xmlextAuditFindingEditor4 = new XMLExtAuditFindingEditor4();
-var xmlextAuditReportEditor4 = new XMLExtAuditReportEditor4();
-var xmlextAuditActionEditor4 = new XMLExtAuditActionEditor4();
-var xmlextAuditManager4 = new XMLExtAuditManager4();
 var InsecCommAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1132465,12 +1131520,6 @@ var InsecCommAuditManager4 = class {
     return t.planEditor.getOverview().total + t.scopeEditor.getOverview().total + t.findingEditor.getOverview().total + t.reportEditor.getOverview().total + t.actionEditor.getOverview().total;
   }
 };
-var insecCommAuditPlanEditor4 = new InsecCommAuditPlanEditor4();
-var insecCommAuditScopeEditor4 = new InsecCommAuditScopeEditor4();
-var insecCommAuditFindingEditor4 = new InsecCommAuditFindingEditor4();
-var insecCommAuditReportEditor4 = new InsecCommAuditReportEditor4();
-var insecCommAuditActionEditor4 = new InsecCommAuditActionEditor4();
-var insecCommAuditManager4 = new InsecCommAuditManager4();
 var ThreatModelAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1133505,12 +1132554,6 @@ var ThreatModelAuditManager4 = class {
     };
   }
 };
-var threatModelAuditPlanEditor4 = new ThreatModelAuditPlanEditor4();
-var threatModelAuditScopeEditor4 = new ThreatModelAuditScopeEditor4();
-var threatModelAuditFindingEditor4 = new ThreatModelAuditFindingEditor4();
-var threatModelAuditReportEditor4 = new ThreatModelAuditReportEditor4();
-var threatModelAuditActionEditor4 = new ThreatModelAuditActionEditor4();
-var threatModelAuditManager4 = new ThreatModelAuditManager4();
 var LogFailAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1134346,12 +1133389,6 @@ var LogFailAuditManager4 = class {
     return ov.plan.total + ov.scope.total + ov.finding.total + ov.report.total + ov.action.total;
   }
 };
-var logFailAuditPlanEditor4 = new LogFailAuditPlanEditor4();
-var logFailAuditScopeEditor4 = new LogFailAuditScopeEditor4();
-var logFailAuditFindingEditor4 = new LogFailAuditFindingEditor4();
-var logFailAuditReportEditor4 = new LogFailAuditReportEditor4();
-var logFailAuditActionEditor4 = new LogFailAuditActionEditor4();
-var logFailAuditManager4 = new LogFailAuditManager4();
 var SecTrainAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_sectraina4_plan";
@@ -1135534,12 +1134571,6 @@ var SecTrainAuditManager4 = class {
     return total;
   }
 };
-var secTrainAuditPlanEditor4 = new SecTrainAuditPlanEditor4();
-var secTrainAuditScopeEditor4 = new SecTrainAuditScopeEditor4();
-var secTrainAuditFindingEditor4 = new SecTrainAuditFindingEditor4();
-var secTrainAuditReportEditor4 = new SecTrainAuditReportEditor4();
-var secTrainAuditActionEditor4 = new SecTrainAuditActionEditor4();
-var secTrainAuditManager4 = new SecTrainAuditManager4();
 var IncRespAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1136323,12 +1135354,6 @@ var IncRespAuditManager4 = class {
     return total;
   }
 };
-var kspIncRespAuditPlanEditor4 = new IncRespAuditPlanEditor4();
-var kspIncRespAuditScopeEditor4 = new IncRespAuditScopeEditor4();
-var kspIncRespAuditFindingEditor4 = new IncRespAuditFindingEditor4();
-var kspIncRespAuditReportEditor4 = new IncRespAuditReportEditor4();
-var kspIncRespAuditActionEditor4 = new IncRespAuditActionEditor4();
-var kspIncRespAuditManager4 = new IncRespAuditManager4();
 var PenTestAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_pentesta4_plan";
@@ -1137244,12 +1136269,6 @@ var PenTestAuditManager4 = class {
     };
   }
 };
-var penTestAuditPlanEditor4 = new PenTestAuditPlanEditor4();
-var penTestAuditScopeEditor4 = new PenTestAuditScopeEditor4();
-var penTestAuditFindingEditor4 = new PenTestAuditFindingEditor4();
-var penTestAuditReportEditor4 = new PenTestAuditReportEditor4();
-var penTestAuditActionEditor4 = new PenTestAuditActionEditor4();
-var penTestAuditManager4 = new PenTestAuditManager4();
 var CodeReviewAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_codereviewa4_plan";
@@ -1138190,12 +1137209,6 @@ var CodeReviewAuditManager4 = class {
     };
   }
 };
-var codeReviewAuditPlanEditor4 = new CodeReviewAuditPlanEditor4();
-var codeReviewAuditScopeEditor4 = new CodeReviewAuditScopeEditor4();
-var codeReviewAuditFindingEditor4 = new CodeReviewAuditFindingEditor4();
-var codeReviewAuditReportEditor4 = new CodeReviewAuditReportEditor4();
-var codeReviewAuditActionEditor4 = new CodeReviewAuditActionEditor4();
-var codeReviewAuditManager4 = new CodeReviewAuditManager4();
 var ConfigMgrAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1138979,12 +1137992,6 @@ var ConfigMgrAuditManager4 = class {
     return planCount + scopeCount + findingCount + reportCount + actionCount;
   }
 };
-var configMgrAuditPlanEditor4 = new ConfigMgrAuditPlanEditor4();
-var configMgrAuditScopeEditor4 = new ConfigMgrAuditScopeEditor4();
-var configMgrAuditFindingEditor4 = new ConfigMgrAuditFindingEditor4();
-var configMgrAuditReportEditor4 = new ConfigMgrAuditReportEditor4();
-var configMgrAuditActionEditor4 = new ConfigMgrAuditActionEditor4();
-var configMgrAuditManager4 = new ConfigMgrAuditManager4();
 var PatchMgrAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1139795,12 +1138802,6 @@ var PatchMgrAuditManager4 = class {
     return { total: p.total + s2.total + f.total + r2.total + a.total, breakdown: { plan: p.total, scope: s2.total, finding: f.total, report: r2.total, action: a.total } };
   }
 };
-var patchMgrAuditPlanEditor4 = new PatchMgrAuditPlanEditor4();
-var patchMgrAuditScopeEditor4 = new PatchMgrAuditScopeEditor4();
-var patchMgrAuditFindingEditor4 = new PatchMgrAuditFindingEditor4();
-var patchMgrAuditReportEditor4 = new PatchMgrAuditReportEditor4();
-var patchMgrAuditActionEditor4 = new PatchMgrAuditActionEditor4();
-var patchMgrAuditManager4 = new PatchMgrAuditManager4();
 var AccessCtrlAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_accessctrla4_plan";
@@ -1140808,12 +1139809,6 @@ var AccessCtrlAuditManager4 = class {
     };
   }
 };
-var accessCtrlAuditPlanEditor4 = new AccessCtrlAuditPlanEditor4();
-var accessCtrlAuditScopeEditor4 = new AccessCtrlAuditScopeEditor4();
-var accessCtrlAuditFindingEditor4 = new AccessCtrlAuditFindingEditor4();
-var accessCtrlAuditReportEditor4 = new AccessCtrlAuditReportEditor4();
-var accessCtrlAuditActionEditor4 = new AccessCtrlAuditActionEditor4();
-var accessCtrlAuditManager4 = new AccessCtrlAuditManager4();
 var DataClassAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_dataclassa4_plan";
@@ -1140826,7 +1139821,7 @@ var DataClassAuditPlanEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       return JSON.parse(raw);
@@ -1140970,7 +1139965,7 @@ var DataClassAuditScopeEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       return JSON.parse(raw);
@@ -1141114,7 +1140109,7 @@ var DataClassAuditFindingEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       return JSON.parse(raw);
@@ -1141258,7 +1140253,7 @@ var DataClassAuditReportEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       return JSON.parse(raw);
@@ -1141402,7 +1140397,7 @@ var DataClassAuditActionEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var d = t._initDefaults();
-        localStorage.setItem(t.storageKey, JSON.stringify(d));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(d)); } catch(e) {}
         return d;
       }
       return JSON.parse(raw);
@@ -1141558,12 +1140553,6 @@ var DataClassAuditManager4 = class {
     return ov.plan.total + ov.scope.total + ov.finding.total + ov.report.total + ov.action.total;
   }
 };
-var dataClassAuditPlanEditor4 = new DataClassAuditPlanEditor4();
-var dataClassAuditScopeEditor4 = new DataClassAuditScopeEditor4();
-var dataClassAuditFindingEditor4 = new DataClassAuditFindingEditor4();
-var dataClassAuditReportEditor4 = new DataClassAuditReportEditor4();
-var dataClassAuditActionEditor4 = new DataClassAuditActionEditor4();
-var dataClassAuditManager4 = new DataClassAuditManager4();
 var BGPSecAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_bgpa4_plan";
@@ -1142513,12 +1141502,6 @@ var BGPSecAuditManager4 = class {
     return total;
   }
 };
-var bgpSecAuditPlanEditor4 = new BGPSecAuditPlanEditor4();
-var bgpSecAuditScopeEditor4 = new BGPSecAuditScopeEditor4();
-var bgpSecAuditFindingEditor4 = new BGPSecAuditFindingEditor4();
-var bgpSecAuditReportEditor4 = new BGPSecAuditReportEditor4();
-var bgpSecAuditActionEditor4 = new BGPSecAuditActionEditor4();
-var bgpSecAuditManager4 = new BGPSecAuditManager4();
 var SecHeadersAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1143312,12 +1142295,6 @@ var SecHeadersAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var secheadersAuditPlanEditor4 = new SecHeadersAuditPlanEditor4();
-var secheadersAuditScopeEditor4 = new SecHeadersAuditScopeEditor4();
-var secheadersAuditFindingEditor4 = new SecHeadersAuditFindingEditor4();
-var secheadersAuditReportEditor4 = new SecHeadersAuditReportEditor4();
-var secheadersAuditActionEditor4 = new SecHeadersAuditActionEditor4();
-var secheadersAuditManager4 = new SecHeadersAuditManager4();
 var APISecAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_apiseca4_plan";
@@ -1144310,12 +1143287,6 @@ var APISecAuditManager4 = class {
     };
   }
 };
-var apiSecAuditPlanEditor4 = new APISecAuditPlanEditor4();
-var apiSecAuditScopeEditor4 = new APISecAuditScopeEditor4();
-var apiSecAuditFindingEditor4 = new APISecAuditFindingEditor4();
-var apiSecAuditReportEditor4 = new APISecAuditReportEditor4();
-var apiSecAuditActionEditor4 = new APISecAuditActionEditor4();
-var apiSecAuditManager4 = new APISecAuditManager4();
 var ChangeMgrAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1145405,12 +1144376,6 @@ var ChangeMgrAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var changeMgrAuditPlanEditor4 = new ChangeMgrAuditPlanEditor4();
-var changeMgrAuditScopeEditor4 = new ChangeMgrAuditScopeEditor4();
-var changeMgrAuditFindingEditor4 = new ChangeMgrAuditFindingEditor4();
-var changeMgrAuditReportEditor4 = new ChangeMgrAuditReportEditor4();
-var changeMgrAuditActionEditor4 = new ChangeMgrAuditActionEditor4();
-var changeMgrAuditManager4 = new ChangeMgrAuditManager4();
 var CloudConfigAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1146176,12 +1145141,6 @@ var CloudConfigAuditManager4 = class {
     return overviews.plan.total + overviews.scope.total + overviews.finding.total + overviews.report.total + overviews.action.total;
   }
 };
-var cloudConfigAuditPlanEditor4 = new CloudConfigAuditPlanEditor4();
-var cloudConfigAuditScopeEditor4 = new CloudConfigAuditScopeEditor4();
-var cloudConfigAuditFindingEditor4 = new CloudConfigAuditFindingEditor4();
-var cloudConfigAuditReportEditor4 = new CloudConfigAuditReportEditor4();
-var cloudConfigAuditActionEditor4 = new CloudConfigAuditActionEditor4();
-var cloudConfigAuditManager4 = new CloudConfigAuditManager4();
 var DependencyAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_dependencya4_plan";
@@ -1146195,7 +1145154,7 @@ var DependencyAuditPlanEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var sys2 = { items: {}, nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1146396,7 +1145355,7 @@ var DependencyAuditScopeEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var sys2 = { items: {}, nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1146594,7 +1145553,7 @@ var DependencyAuditFindingEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var sys2 = { items: {}, nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1146794,7 +1145753,7 @@ var DependencyAuditReportEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var sys2 = { items: {}, nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1146994,7 +1145953,7 @@ var DependencyAuditActionEditor4 = class {
       var raw = localStorage.getItem(t.storageKey);
       if (!raw) {
         var sys2 = { items: {}, nextId: 1 };
-        localStorage.setItem(t.storageKey, JSON.stringify(sys2));
+        try { localStorage.setItem(t.storageKey, JSON.stringify(sys2)); } catch(e) {}
       }
     } catch (e) {
     }
@@ -1147206,12 +1146165,6 @@ var DependencyAuditManager4 = class {
     return overviews.plan.total + overviews.scope.total + overviews.finding.total + overviews.report.total + overviews.action.total;
   }
 };
-var dependencyAuditPlanEditor4 = new DependencyAuditPlanEditor4();
-var dependencyAuditScopeEditor4 = new DependencyAuditScopeEditor4();
-var dependencyAuditFindingEditor4 = new DependencyAuditFindingEditor4();
-var dependencyAuditReportEditor4 = new DependencyAuditReportEditor4();
-var dependencyAuditActionEditor4 = new DependencyAuditActionEditor4();
-var dependencyAuditManager4 = new DependencyAuditManager4();
 var ContainerAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1147937,12 +1146890,6 @@ var ContainerAuditManager4 = class {
     return t.planEditor.list().length + t.scopeEditor.list().length + t.findingEditor.list().length + t.reportEditor.list().length + t.actionEditor.list().length;
   }
 };
-var containerAuditPlanEditor4 = new ContainerAuditPlanEditor4();
-var containerAuditScopeEditor4 = new ContainerAuditScopeEditor4();
-var containerAuditFindingEditor4 = new ContainerAuditFindingEditor4();
-var containerAuditReportEditor4 = new ContainerAuditReportEditor4();
-var containerAuditActionEditor4 = new ContainerAuditActionEditor4();
-var containerAuditManager4 = new ContainerAuditManager4();
 var SecretsMgrAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_secretsmgra4_plan";
@@ -1148867,12 +1147814,6 @@ var SecretsMgrAuditManager4 = class {
     return overviews.plan.total + overviews.scope.total + overviews.finding.total + overviews.report.total + overviews.action.total;
   }
 };
-var secretsMgrAuditPlanEditor4 = new SecretsMgrAuditPlanEditor4();
-var secretsMgrAuditScopeEditor4 = new SecretsMgrAuditScopeEditor4();
-var secretsMgrAuditFindingEditor4 = new SecretsMgrAuditFindingEditor4();
-var secretsMgrAuditReportEditor4 = new SecretsMgrAuditReportEditor4();
-var secretsMgrAuditActionEditor4 = new SecretsMgrAuditActionEditor4();
-var secretsMgrAuditManager4 = new SecretsMgrAuditManager4();
 var MobileSecAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_mobileseca4_plan";
@@ -1149852,12 +1148793,6 @@ var MobileSecAuditManager4 = class {
     return total;
   }
 };
-var MobileSecAuditPlanEditor4Instance = new MobileSecAuditPlanEditor4();
-var MobileSecAuditScopeEditor4Instance = new MobileSecAuditScopeEditor4();
-var MobileSecAuditFindingEditor4Instance = new MobileSecAuditFindingEditor4();
-var MobileSecAuditReportEditor4Instance = new MobileSecAuditReportEditor4();
-var MobileSecAuditActionEditor4Instance = new MobileSecAuditActionEditor4();
-var MobileSecAuditManager4Instance = new MobileSecAuditManager4();
 var NetworkSecAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_networkseca4_plan";
@@ -1151166,12 +1150101,6 @@ var NetworkSecAuditManager4 = class {
     return overviews.plan.total + overviews.scope.total + overviews.finding.total + overviews.report.total + overviews.action.total;
   }
 };
-var networkSecAuditPlanEditor4 = new NetworkSecAuditPlanEditor4();
-var networkSecAuditScopeEditor4 = new NetworkSecAuditScopeEditor4();
-var networkSecAuditFindingEditor4 = new NetworkSecAuditFindingEditor4();
-var networkSecAuditReportEditor4 = new NetworkSecAuditReportEditor4();
-var networkSecAuditActionEditor4 = new NetworkSecAuditActionEditor4();
-var networkSecAuditManager4 = new NetworkSecAuditManager4();
 var SupplyChainAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1151913,12 +1150842,6 @@ var SupplyChainAuditManager4 = class {
     };
   }
 };
-var supplyChainAuditPlanEditor4 = new SupplyChainAuditPlanEditor4();
-var supplyChainAuditScopeEditor4 = new SupplyChainAuditScopeEditor4();
-var supplyChainAuditFindingEditor4 = new SupplyChainAuditFindingEditor4();
-var supplyChainAuditReportEditor4 = new SupplyChainAuditReportEditor4();
-var supplyChainAuditActionEditor4 = new SupplyChainAuditActionEditor4();
-var supplyChainAuditManager4 = new SupplyChainAuditManager4();
 var DatabaseSecAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1152674,12 +1151597,6 @@ var DatabaseSecAuditManager4 = class {
     return t.planEditor.getOverview().total + t.scopeEditor.getOverview().total + t.findingEditor.getOverview().total + t.reportEditor.getOverview().total + t.actionEditor.getOverview().total;
   }
 };
-var databaseSecAuditPlanEditor4 = new DatabaseSecAuditPlanEditor4();
-var databaseSecAuditScopeEditor4 = new DatabaseSecAuditScopeEditor4();
-var databaseSecAuditFindingEditor4 = new DatabaseSecAuditFindingEditor4();
-var databaseSecAuditReportEditor4 = new DatabaseSecAuditReportEditor4();
-var databaseSecAuditActionEditor4 = new DatabaseSecAuditActionEditor4();
-var databaseSecAuditManager4 = new DatabaseSecAuditManager4();
 var DevSecOpsAuditPlanEditor4 = class {
   constructor() {
     var t = this;
@@ -1153695,12 +1152612,6 @@ var DevSecOpsAuditManager4 = class {
     return total;
   }
 };
-var devSecOpsAuditPlanEditor4 = new DevSecOpsAuditPlanEditor4();
-var devSecOpsAuditScopeEditor4 = new DevSecOpsAuditScopeEditor4();
-var devSecOpsAuditFindingEditor4 = new DevSecOpsAuditFindingEditor4();
-var devSecOpsAuditReportEditor4 = new DevSecOpsAuditReportEditor4();
-var devSecOpsAuditActionEditor4 = new DevSecOpsAuditActionEditor4();
-var devSecOpsAuditManager4 = new DevSecOpsAuditManager4();
 var SecureDeployAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_securedeploya4_plan";
@@ -1154674,12 +1153585,6 @@ var SecureDeployAuditManager4 = class {
     return p.total + s2.total + f.total + r2.total + a.total;
   }
 };
-var secureDeployAuditPlanEditor4 = new SecureDeployAuditPlanEditor4();
-var secureDeployAuditScopeEditor4 = new SecureDeployAuditScopeEditor4();
-var secureDeployAuditFindingEditor4 = new SecureDeployAuditFindingEditor4();
-var secureDeployAuditReportEditor4 = new SecureDeployAuditReportEditor4();
-var secureDeployAuditActionEditor4 = new SecureDeployAuditActionEditor4();
-var secureDeployAuditManager4 = new SecureDeployAuditManager4();
 var ComplianceAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_compliancea4_plan";
@@ -1154701,7 +1153606,7 @@ var ComplianceAuditPlanEditor4 = class {
   }
   _saveSystem(s2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(s2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(s2)); } catch(e) {}
   }
   _genId() {
     return "ca4plan_" + Date.now() + "_" + Math.random().toString(36).substr(2, 8);
@@ -1154832,7 +1153737,7 @@ var ComplianceAuditScopeEditor4 = class {
   }
   _saveSystem(s2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(s2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(s2)); } catch(e) {}
   }
   _genId() {
     return "ca4scope_" + Date.now() + "_" + Math.random().toString(36).substr(2, 8);
@@ -1154962,7 +1153867,7 @@ var ComplianceAuditFindingEditor4 = class {
   }
   _saveSystem(s2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(s2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(s2)); } catch(e) {}
   }
   _genId() {
     return "ca4find_" + Date.now() + "_" + Math.random().toString(36).substr(2, 8);
@@ -1155091,7 +1153996,7 @@ var ComplianceAuditReportEditor4 = class {
   }
   _saveSystem(s2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(s2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(s2)); } catch(e) {}
   }
   _genId() {
     return "ca4rpt_" + Date.now() + "_" + Math.random().toString(36).substr(2, 8);
@@ -1155221,7 +1154126,7 @@ var ComplianceAuditActionEditor4 = class {
   }
   _saveSystem(s2) {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(s2));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(s2)); } catch(e) {}
   }
   _genId() {
     return "ca4act_" + Date.now() + "_" + Math.random().toString(36).substr(2, 8);
@@ -1155367,12 +1154272,6 @@ var ComplianceAuditManager4 = class {
     };
   }
 };
-var complianceAuditPlanEditor4 = new ComplianceAuditPlanEditor4();
-var complianceAuditScopeEditor4 = new ComplianceAuditScopeEditor4();
-var complianceAuditFindingEditor4 = new ComplianceAuditFindingEditor4();
-var complianceAuditReportEditor4 = new ComplianceAuditReportEditor4();
-var complianceAuditActionEditor4 = new ComplianceAuditActionEditor4();
-var complianceAuditManager4 = new ComplianceAuditManager4();
 var ZeroTrustAuditPlanEditor4 = class {
   constructor() {
     this.storageKey = "ksp_zerotrusta4_plan";
@@ -1155394,7 +1154293,7 @@ var ZeroTrustAuditPlanEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "zta4p_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1155515,7 +1154414,7 @@ var ZeroTrustAuditScopeEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "zta4s_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1155636,7 +1154535,7 @@ var ZeroTrustAuditFindingEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "zta4f_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1155757,7 +1154656,7 @@ var ZeroTrustAuditReportEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "zta4r_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1155878,7 +1154777,7 @@ var ZeroTrustAuditActionEditor4 = class {
   }
   _saveSystem() {
     var t = this;
-    localStorage.setItem(t.storageKey, JSON.stringify(t._system));
+    try { localStorage.setItem(t.storageKey, JSON.stringify(t._system)); } catch(e) {}
   }
   _genId() {
     return "zta4a_" + Date.now().toString(36) + "_" + Math.random().toString(36).substr(2, 6);
@@ -1156026,14 +1154925,6 @@ var ZeroTrustAuditManager4 = class {
     return all;
   }
 };
-var zeroTrustAuditPlanEditor4 = new ZeroTrustAuditPlanEditor4();
-var zeroTrustAuditScopeEditor4 = new ZeroTrustAuditScopeEditor4();
-var zeroTrustAuditFindingEditor4 = new ZeroTrustAuditFindingEditor4();
-var zeroTrustAuditReportEditor4 = new ZeroTrustAuditReportEditor4();
-var zeroTrustAuditActionEditor4 = new ZeroTrustAuditActionEditor4();
-var zeroTrustAuditManager4 = new ZeroTrustAuditManager4();
-
-
 // === index.ts ===
 const container = document.getElementById("app");
 if (!container) {
