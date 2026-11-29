@@ -236490,7 +236490,7 @@ class CosmicWebRenderer {
       this.deflector.position.y = 0.12;
       this.group.add(this.deflector);
       const nozGeo = new THREE.CylinderGeometry(0.01, 0.01, 0.02, 8);
-      this.nozzle = new THREE.Mesh(nozzGeo, this.frameMaterial);
+      this.nozzle = new THREE.Mesh(nozGeo, this.frameMaterial);
       this.nozzle.position.y = 0.15;
       this.group.add(this.nozzle);
       const foamGeo = new THREE.CylinderGeometry(0.03, 0.04, 0.1, 8);
@@ -236874,7 +236874,7 @@ class CosmicWebRenderer {
       this.hose.castShadow = true;
       this.group.add(this.hose);
       const nozGeo = new THREE.ConeGeometry(0.03, 0.08, 8);
-      this.nozzle = new THREE.Mesh(nozzGeo, this.valveMaterial);
+      this.nozzle = new THREE.Mesh(nozGeo, this.valveMaterial);
       this.nozzle.position.set(0.3, 0.2, 0.05);
       this.nozzle.rotation.x = -Math.PI / 2;
       this.group.add(this.nozzle);
