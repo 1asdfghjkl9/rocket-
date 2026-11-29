@@ -367699,6 +367699,2808 @@ void new AtmosphereNormalTexGenV20();
   };
   void new DynamicNormalAnimV20();
 }
+var PlanetSurfaceDetailV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.detailMeshes = [];
+    this.cityLights = null;
+    this.vegetation = null;
+    this.riverNetwork = null;
+    this.roadNetwork = null;
+    this.lightOffset = 0;
+    this.nightSideThreshold = 0.1;
+    this.rotationSpeed = 5e-3;
+  }
+  generateCityLights(radius, count) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 512;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, 1024, 512);
+    var regions = [];
+    for (var i = 0; i < count; i++) {
+      var lat = (Math.random() - 0.5) * Math.PI;
+      var lon = (Math.random() - 0.5) * Math.PI * 2;
+      regions.push({ lat, lon, size: 3 + Math.random() * 12, brightness: 0.5 + Math.random() * 0.5 });
+    }
+    for (var r = 0; r < regions.length; r++) {
+      var reg = regions[r];
+      var px = (reg.lon + Math.PI) / (Math.PI * 2) * 1024;
+      var py = (Math.PI * 0.5 - reg.lat) / Math.PI * 512;
+      var grd = ctx.createRadialGradient(px, py, 0, px, py, reg.size);
+      grd.addColorStop(0, "rgba(255,220,120," + reg.brightness.toFixed(3) + ")");
+      grd.addColorStop(0.5, "rgba(220,180,80," + (reg.brightness * 0.5).toFixed(3) + ")");
+      grd.addColorStop(1, "rgba(180,140,40,0)");
+      ctx.fillStyle = grd;
+      ctx.fillRect(px - reg.size, py - reg.size, reg.size * 2, reg.size * 2);
+    }
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    var geo = new THREE.SphereGeometry(radius * 1.002, 128, 64);
+    var mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    var mesh = new THREE.Mesh(geo, mat);
+    this.cityLights = mesh;
+    this.detailMeshes.push(mesh);
+    return mesh;
+  }
+  generateVegetation(radius, density) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 512;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, 1024, 512);
+    var clusters = Math.floor(density * 200);
+    for (var i = 0; i < clusters; i++) {
+      var lat = (Math.random() - 0.5) * Math.PI * 0.8;
+      var lon = (Math.random() - 0.5) * Math.PI * 2;
+      var px = (lon + Math.PI) / (Math.PI * 2) * 1024;
+      var py = (Math.PI * 0.5 - lat) / Math.PI * 512;
+      var sz = 8 + Math.random() * 25;
+      var g = 60 + Math.floor(Math.random() * 80);
+      var grd = ctx.createRadialGradient(px, py, 0, px, py, sz);
+      grd.addColorStop(0, "rgba(30," + (g + 60) + ",20,0.7)");
+      grd.addColorStop(0.6, "rgba(20," + g + ",10,0.4)");
+      grd.addColorStop(1, "rgba(10,40,5,0)");
+      ctx.fillStyle = grd;
+      ctx.fillRect(px - sz, py - sz, sz * 2, sz * 2);
+    }
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    var geo = new THREE.SphereGeometry(radius * 1.001, 96, 48);
+    var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    this.vegetation = mesh;
+    this.detailMeshes.push(mesh);
+    return mesh;
+  }
+  generateRiverNetwork(radius, segments) {
+    var positions = [];
+    var colors = [];
+    var lineCount = Math.floor(segments / 4);
+    for (var r = 0; r < lineCount; r++) {
+      var lat = (Math.random() - 0.5) * Math.PI;
+      var lon = (Math.random() - 0.5) * Math.PI * 2;
+      var pts = [];
+      var steps = 20 + Math.floor(Math.random() * 30);
+      for (var s = 0; s < steps; s++) {
+        var r2 = radius * 1.003;
+        pts.push(new THREE.Vector3(r2 * Math.cos(lat) * Math.cos(lon), r2 * Math.sin(lat), r2 * Math.cos(lat) * Math.sin(lon)));
+        lat += (Math.random() - 0.5) * 0.05;
+        lon += 0.02 + Math.random() * 0.03;
+        if (Math.abs(lat) > Math.PI * 0.48) lat *= 0.95;
+      }
+      for (var p = 0; p < pts.length - 1; p++) {
+        positions.push(pts[p].x, pts[p].y, pts[p].z, pts[p + 1].x, pts[p + 1].y, pts[p + 1].z);
+        colors.push(0.1, 0.3, 0.6, 0.1, 0.3, 0.6);
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    var mesh = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending }));
+    this.riverNetwork = mesh;
+    this.detailMeshes.push(mesh);
+    return mesh;
+  }
+  generateRoadNetwork(radius, segments) {
+    var positions = [];
+    var roadCount = Math.floor(segments / 6);
+    for (var r = 0; r < roadCount; r++) {
+      var lat = (Math.random() - 0.5) * Math.PI * 0.6;
+      var lon = (Math.random() - 0.5) * Math.PI * 2;
+      var len = 5 + Math.floor(Math.random() * 15);
+      for (var s = 0; s < len; s++) {
+        var r2 = radius * 1.004;
+        var p1 = new THREE.Vector3(r2 * Math.cos(lat) * Math.cos(lon), r2 * Math.sin(lat), r2 * Math.cos(lat) * Math.sin(lon));
+        lat += (Math.random() - 0.5) * 0.03;
+        lon += 0.01 + Math.random() * 0.02;
+        var p2 = new THREE.Vector3(r2 * Math.cos(lat) * Math.cos(lon), r2 * Math.sin(lat), r2 * Math.cos(lat) * Math.sin(lon));
+        positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    var mesh = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 8939076, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending }));
+    this.roadNetwork = mesh;
+    this.detailMeshes.push(mesh);
+    return mesh;
+  }
+  update(dt) {
+    this.lightOffset += dt * 0.02;
+    if (this.cityLights && this.cityLights.material) {
+      this.cityLights.material.opacity = 0.7 + Math.sin(this.lightOffset * 2) * 0.1;
+    }
+    for (var i = 0; i < this.detailMeshes.length; i++) {
+      if (this.detailMeshes[i] && this.detailMeshes[i].rotation) this.detailMeshes[i].rotation.y += dt * 5e-3;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.detailMeshes.length; i++) {
+      var m = this.detailMeshes[i];
+      if (m) {
+        if (m.geometry) m.geometry.dispose();
+        if (m.material) {
+          if (m.material.map) m.material.map.dispose();
+          m.material.dispose();
+        }
+      }
+    }
+    this.detailMeshes = [];
+    this.cityLights = null;
+    this.vegetation = null;
+    this.riverNetwork = null;
+    this.roadNetwork = null;
+  }
+  getInfo() {
+    return { type: "PlanetSurfaceDetailV20", detailCount: this.detailMeshes.length, hasCityLights: !!this.cityLights, hasVegetation: !!this.vegetation, hasRivers: !!this.riverNetwork, hasRoads: !!this.roadNetwork, disposed: this.disposed };
+  }
+};
+void new PlanetSurfaceDetailV20();
+var PlanetRingRendererV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.ringMeshes = [];
+    this.rotationSpeed = 0.01;
+  }
+  _generateRingTexture(size2, innerRatio, densityPattern) {
+    var canvas = document.createElement("canvas");
+    canvas.width = size2;
+    canvas.height = size2;
+    var ctx = canvas.getContext("2d");
+    var imgData = ctx.createImageData(size2, size2);
+    var data = imgData.data;
+    var cx = size2 * 0.5;
+    var cy = size2 * 0.5;
+    var innerR = size2 * 0.5 * innerRatio;
+    var outerR = size2 * 0.5;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var dx = x - cx;
+        var dy = y - cy;
+        var r = Math.sqrt(dx * dx + dy * dy);
+        var idx = (y * size2 + x) * 4;
+        if (r >= innerR && r <= outerR) {
+          var t = (r - innerR) / (outerR - innerR);
+          var density = densityPattern(t);
+          var gap = Math.sin(t * 30) * 0.5 + 0.5;
+          if (t > 0.3 && t < 0.35) density *= 0.1;
+          if (t > 0.6 && t < 0.62) density *= 0.3;
+          density *= gap * 0.5 + 0.5;
+          var brightness = 200 + Math.random() * 55;
+          data[idx] = Math.floor(brightness * 0.9);
+          data[idx + 1] = Math.floor(brightness * 0.8);
+          data[idx + 2] = Math.floor(brightness * 0.6);
+          data[idx + 3] = Math.floor(255 * density);
+        } else {
+          data[idx + 3] = 0;
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+  _buildRingMesh(innerR, outerR, segments, densityFn, colorTint) {
+    var geo = new THREE.RingGeometry(innerR, outerR, segments, 8);
+    var pos = geo.attributes.position;
+    var uv = geo.attributes.uv;
+    for (var i = 0; i < pos.count; i++) {
+      var x = pos.getX(i);
+      var y = pos.getY(i);
+      var r = Math.sqrt(x * x + y * y);
+      uv.setXY(i, (r - innerR) / (outerR - innerR), 0.5);
+    }
+    var tex = this._generateRingTexture(512, innerR / outerR, densityFn);
+    var mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    if (colorTint !== void 0) mat.color = new THREE.Color(colorTint);
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = Math.PI * 0.5;
+    return mesh;
+  }
+  createSaturnRings() {
+    var mesh = this._buildRingMesh(1.2, 2.3, 128, function(t) {
+      return 0.5 + 0.5 * Math.sin(t * 20);
+    }, 13940886);
+    this.ringMeshes.push(mesh);
+    return mesh;
+  }
+  createUranusRings() {
+    var mesh = this._buildRingMesh(1.5, 1.9, 96, function(t) {
+      return 0.3 + 0.4 * Math.sin(t * 40);
+    }, 4482730);
+    mesh.rotation.x = 0;
+    mesh.rotation.z = Math.PI * 0.5;
+    this.ringMeshes.push(mesh);
+    return mesh;
+  }
+  createDustRings() {
+    var mesh = this._buildRingMesh(1.1, 1.5, 64, function(t) {
+      return 0.2 + 0.3 * Math.sin(t * 50);
+    }, 8939076);
+    this.ringMeshes.push(mesh);
+    return mesh;
+  }
+  createDebrisRings() {
+    var mesh = this._buildRingMesh(2, 3.5, 128, function(t) {
+      return 0.15 + 0.25 * Math.sin(t * 15);
+    }, 6706500);
+    this.ringMeshes.push(mesh);
+    return mesh;
+  }
+  createCustomRings(innerR, outerR, density) {
+    var d = density || 0.5;
+    var mesh = this._buildRingMesh(innerR, outerR, 96, function(t) {
+      return d * (0.4 + 0.6 * Math.sin(t * 25));
+    });
+    this.ringMeshes.push(mesh);
+    return mesh;
+  }
+  update(dt) {
+    for (var i = 0; i < this.ringMeshes.length; i++) {
+      if (this.ringMeshes[i]) this.ringMeshes[i].rotation.z += dt * 0.01 * (i + 1) * 0.5;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.ringMeshes.length; i++) {
+      var m = this.ringMeshes[i];
+      if (m) {
+        if (m.geometry) m.geometry.dispose();
+        if (m.material) {
+          if (m.material.map) m.material.map.dispose();
+          m.material.dispose();
+        }
+      }
+    }
+    this.ringMeshes = [];
+  }
+  getInfo() {
+    return {
+      type: "PlanetRingRendererV20",
+      ringCount: this.ringMeshes.length,
+      disposed: this.disposed
+    };
+  }
+};
+void new PlanetRingRendererV20();
+var StellarRendererV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.stellarMeshes = [];
+    this.coronaMeshes = [];
+    this.flareMeshes = [];
+    this.coreMesh = null;
+    this.time = 0;
+    this.pulseRate = 2;
+  }
+  _createNoiseTexture(size2, freq, r1, g1, b1, r2, g2, b2) {
+    var canvas = document.createElement("canvas");
+    canvas.width = size2;
+    canvas.height = size2;
+    var ctx = canvas.getContext("2d");
+    var imgData = ctx.createImageData(size2, size2);
+    var data = imgData.data;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var idx = (y * size2 + x) * 4;
+        var nx = x / size2 * freq;
+        var ny = y / size2 * freq;
+        var val = 0;
+        val += Math.sin(nx * 3.1 + ny * 2.7) * 0.3;
+        val += Math.sin(nx * 7.3 - ny * 5.1) * 0.2;
+        val += Math.sin(nx * 13.7 + ny * 11.3) * 0.15;
+        val += Math.sin(nx * 23.1 + ny * 19.7) * 0.1;
+        val = (val + 0.75) * 0.5;
+        if (val < 0) val = 0;
+        if (val > 1) val = 1;
+        data[idx] = Math.floor(r1 + (r2 - r1) * val);
+        data[idx + 1] = Math.floor(g1 + (g2 - g1) * val);
+        data[idx + 2] = Math.floor(b1 + (b2 - b1) * val);
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+  createSun(radius) {
+    var group = new THREE.Group();
+    var coreTex = this._createNoiseTexture(512, 8, 255, 200, 60, 255, 120, 20);
+    var core = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 32), new THREE.MeshBasicMaterial({ map: coreTex }));
+    group.add(core);
+    this.coreMesh = core;
+    var surfTex = this._createNoiseTexture(512, 12, 255, 100, 0, 200, 40, 0);
+    var surf = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.02, 64, 32), new THREE.MeshBasicMaterial({ map: surfTex, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending }));
+    group.add(surf);
+    this.stellarMeshes.push(surf);
+    var corona = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.3, 32, 16), new THREE.MeshBasicMaterial({ color: 16746496, transparent: true, opacity: 0.15, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    group.add(corona);
+    this.coronaMeshes.push(corona);
+    var halo = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.8, 32, 16), new THREE.MeshBasicMaterial({ color: 16729088, transparent: true, opacity: 0.05, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    group.add(halo);
+    this.coronaMeshes.push(halo);
+    var light = new THREE.PointLight(16755268, 2, radius * 50, 2);
+    group.add(light);
+    return group;
+  }
+  createRedGiant() {
+    var group = new THREE.Group();
+    var tex = this._createNoiseTexture(512, 6, 200, 50, 0, 255, 80, 10);
+    var core = new THREE.Mesh(new THREE.SphereGeometry(10, 64, 32), new THREE.MeshBasicMaterial({ map: tex }));
+    group.add(core);
+    this.coreMesh = core;
+    var corona = new THREE.Mesh(new THREE.SphereGeometry(11.5, 32, 16), new THREE.MeshBasicMaterial({ color: 16724736, transparent: true, opacity: 0.2, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    group.add(corona);
+    this.coronaMeshes.push(corona);
+    var halo = new THREE.Mesh(new THREE.SphereGeometry(14, 32, 16), new THREE.MeshBasicMaterial({ color: 11145472, transparent: true, opacity: 0.08, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    group.add(halo);
+    this.coronaMeshes.push(halo);
+    var light = new THREE.PointLight(16729122, 1.5, 200, 2);
+    group.add(light);
+    return group;
+  }
+  createWhiteDwarf() {
+    var group = new THREE.Group();
+    var tex = this._createNoiseTexture(256, 16, 220, 220, 255, 180, 200, 255);
+    var core = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 16), new THREE.MeshBasicMaterial({ map: tex }));
+    group.add(core);
+    this.coreMesh = core;
+    var corona = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 16), new THREE.MeshBasicMaterial({ color: 11193599, transparent: true, opacity: 0.3, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    group.add(corona);
+    this.coronaMeshes.push(corona);
+    var light = new THREE.PointLight(14540287, 3, 30, 2);
+    group.add(light);
+    return group;
+  }
+  createNeutronStar() {
+    var group = new THREE.Group();
+    var core = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 12), new THREE.MeshBasicMaterial({ color: 14540287 }));
+    group.add(core);
+    this.coreMesh = core;
+    var beamMat = new THREE.MeshBasicMaterial({ color: 8956671, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending });
+    var beam1 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 4, 8), beamMat);
+    var beam2 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 4, 8), beamMat);
+    beam2.rotation.x = Math.PI;
+    group.add(beam1);
+    group.add(beam2);
+    this.flareMeshes.push(beam1);
+    this.flareMeshes.push(beam2);
+    var light = new THREE.PointLight(12307711, 4, 15, 2);
+    group.add(light);
+    return group;
+  }
+  createBinaryStar(r1, r2) {
+    var group = new THREE.Group();
+    var s1 = this.createSun(r1);
+    s1.position.x = -r1 * 3;
+    group.add(s1);
+    var s2 = this.createSun(r2);
+    s2.position.x = r2 * 3;
+    group.add(s2);
+    return group;
+  }
+  update(dt) {
+    this.time += dt;
+    if (this.coreMesh && this.coreMesh.material && this.coreMesh.material.map) this.coreMesh.material.map.offset.x += dt * 0.01;
+    for (var i = 0; i < this.stellarMeshes.length; i++) {
+      if (this.stellarMeshes[i] && this.stellarMeshes[i].material && this.stellarMeshes[i].material.map) this.stellarMeshes[i].material.map.offset.x -= dt * 5e-3;
+    }
+    for (var j = 0; j < this.coronaMeshes.length; j++) {
+      if (this.coronaMeshes[j]) {
+        var p = 1 + Math.sin(this.time * 2 + j) * 0.03;
+        this.coronaMeshes[j].scale.set(p, p, p);
+      }
+    }
+    for (var k = 0; k < this.flareMeshes.length; k++) {
+      if (this.flareMeshes[k]) this.flareMeshes[k].rotation.y += dt * 5;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    var all = this.stellarMeshes.concat(this.coronaMeshes, this.flareMeshes);
+    if (this.coreMesh) all.push(this.coreMesh);
+    for (var i = 0; i < all.length; i++) {
+      var m = all[i];
+      if (m) {
+        if (m.geometry) m.geometry.dispose();
+        if (m.material) {
+          if (m.material.map) m.material.map.dispose();
+          m.material.dispose();
+        }
+      }
+    }
+    this.stellarMeshes = [];
+    this.coronaMeshes = [];
+    this.flareMeshes = [];
+    this.coreMesh = null;
+  }
+  getInfo() {
+    return {
+      type: "StellarRendererV20",
+      stellarCount: this.stellarMeshes.length,
+      coronaCount: this.coronaMeshes.length,
+      flareCount: this.flareMeshes.length,
+      hasCore: !!this.coreMesh,
+      disposed: this.disposed
+    };
+  }
+};
+void new StellarRendererV20();
+var BlackHoleRendererV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.diskMesh = null;
+    this.lensMesh = null;
+    this.jetMeshes = [];
+    this.photonMesh = null;
+    this.eventHorizonMesh = null;
+    this.time = 0;
+    this.diskRotationSpeed = 0.3;
+  }
+  createBlackHole(radius) {
+    var group = new THREE.Group();
+    var eh = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), new THREE.MeshBasicMaterial({ color: 0 }));
+    group.add(eh);
+    this.eventHorizonMesh = eh;
+    var photon = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.5, 32, 16), new THREE.MeshBasicMaterial({ color: 3351057, transparent: true, opacity: 0.2, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    group.add(photon);
+    this.photonMesh = photon;
+    group.add(this.createAccretionDisk(radius));
+    var jet1 = this.createRelativisticJet(radius);
+    jet1.position.y = radius * 2;
+    group.add(jet1);
+    var jet2 = this.createRelativisticJet(radius);
+    jet2.position.y = -radius * 2;
+    jet2.rotation.x = Math.PI;
+    group.add(jet2);
+    return group;
+  }
+  createAccretionDisk(radius) {
+    var innerR = radius * 1.6;
+    var outerR = radius * 5;
+    var geo = new THREE.RingGeometry(innerR, outerR, 128, 8);
+    var pos = geo.attributes.position;
+    var uv = geo.attributes.uv;
+    var colors = [];
+    for (var i = 0; i < pos.count; i++) {
+      var x = pos.getX(i);
+      var y = pos.getY(i);
+      var r = Math.sqrt(x * x + y * y);
+      var t = (r - innerR) / (outerR - innerR);
+      uv.setXY(i, t, 0.5);
+      var heat = 1 - t;
+      colors.push(heat, heat * 0.5, heat * 0.1);
+    }
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    var canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+    var ctx = canvas.getContext("2d");
+    var imgData = ctx.createImageData(512, 512);
+    var data = imgData.data;
+    for (var yy = 0; yy < 512; yy++) {
+      for (var xx = 0; xx < 512; xx++) {
+        var idx = (yy * 512 + xx) * 4;
+        var val = 0;
+        val += Math.sin(xx * 0.05 + yy * 0.03) * 0.3;
+        val += Math.sin(xx * 0.11 - yy * 0.07) * 0.2;
+        val += Math.sin(xx * 0.23 + yy * 0.19) * 0.15;
+        val = (val + 0.65) * 0.5;
+        if (val < 0) val = 0;
+        if (val > 1) val = 1;
+        data[idx] = Math.floor(255 * val);
+        data[idx + 1] = Math.floor(180 * val);
+        data[idx + 2] = Math.floor(40 * val);
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    var mat = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = Math.PI * 0.5;
+    this.diskMesh = mesh;
+    return mesh;
+  }
+  createGravitationalLens(radius) {
+    var mesh = new THREE.Mesh(new THREE.SphereGeometry(radius * 6, 32, 16), new THREE.MeshBasicMaterial({ color: 2236996, transparent: true, opacity: 0.08, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    this.lensMesh = mesh;
+    return mesh;
+  }
+  createRelativisticJet(radius) {
+    var mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.1, radius * 0.5, radius * 6, 16), new THREE.MeshBasicMaterial({ color: 4491519, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending }));
+    this.jetMeshes.push(mesh);
+    return mesh;
+  }
+  createPhotonSphere(radius) {
+    var mesh = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.5, 32, 16), new THREE.MeshBasicMaterial({ color: 5583650, transparent: true, opacity: 0.15, side: THREE.BackSide, blending: THREE.AdditiveBlending }));
+    this.photonMesh = mesh;
+    return mesh;
+  }
+  update(dt) {
+    this.time += dt;
+    if (this.diskMesh) {
+      this.diskMesh.rotation.z += dt * 0.3;
+      if (this.diskMesh.material && this.diskMesh.material.map) this.diskMesh.material.map.offset.x += dt * 0.05;
+    }
+    if (this.photonMesh) {
+      var p = 1 + Math.sin(this.time * 3) * 0.05;
+      this.photonMesh.scale.set(p, p, p);
+    }
+    for (var i = 0; i < this.jetMeshes.length; i++) {
+      if (this.jetMeshes[i]) this.jetMeshes[i].scale.y = 1 + Math.sin(this.time * 4 + i * 1.5) * 0.1;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    var all = [];
+    if (this.diskMesh) all.push(this.diskMesh);
+    if (this.lensMesh) all.push(this.lensMesh);
+    if (this.photonMesh) all.push(this.photonMesh);
+    if (this.eventHorizonMesh) all.push(this.eventHorizonMesh);
+    all = all.concat(this.jetMeshes);
+    for (var i = 0; i < all.length; i++) {
+      var m = all[i];
+      if (m) {
+        if (m.geometry) m.geometry.dispose();
+        if (m.material) {
+          if (m.material.map) m.material.map.dispose();
+          m.material.dispose();
+        }
+      }
+    }
+    this.diskMesh = null;
+    this.lensMesh = null;
+    this.photonMesh = null;
+    this.eventHorizonMesh = null;
+    this.jetMeshes = [];
+  }
+  getInfo() {
+    return {
+      type: "BlackHoleRendererV20",
+      hasDisk: !!this.diskMesh,
+      hasLens: !!this.lensMesh,
+      hasPhoton: !!this.photonMesh,
+      hasEventHorizon: !!this.eventHorizonMesh,
+      jetCount: this.jetMeshes.length,
+      disposed: this.disposed
+    };
+  }
+};
+void new BlackHoleRendererV20();
+var NebulaRendererV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.nebulaMeshes = [];
+    this.time = 0;
+    this.driftSpeed = 5e-3;
+  }
+  _createNebulaTexture(size2, palette) {
+    var canvas = document.createElement("canvas");
+    canvas.width = size2;
+    canvas.height = size2;
+    var ctx = canvas.getContext("2d");
+    var imgData = ctx.createImageData(size2, size2);
+    var data = imgData.data;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var idx = (y * size2 + x) * 4;
+        var nx = x / size2;
+        var ny = y / size2;
+        var val = 0;
+        val += Math.sin(nx * 5 + ny * 3) * 0.25;
+        val += Math.sin(nx * 11 - ny * 7) * 0.2;
+        val += Math.sin(nx * 19 + ny * 13) * 0.15;
+        val += Math.sin(nx * 29 - ny * 23) * 0.1;
+        val = (val + 0.7) * 0.5;
+        if (val < 0) val = 0;
+        if (val > 1) val = 1;
+        var dx = nx - 0.5;
+        var dy = ny - 0.5;
+        var dist = Math.sqrt(dx * dx + dy * dy) * 2;
+        var falloff = 1 - dist;
+        if (falloff < 0) falloff = 0;
+        val *= falloff;
+        var p = Math.floor(val * (palette.length - 1));
+        var frac = val * (palette.length - 1) - p;
+        var c1 = palette[p];
+        var c2 = palette[Math.min(p + 1, palette.length - 1)];
+        data[idx] = Math.floor(c1[0] + (c2[0] - c1[0]) * frac);
+        data[idx + 1] = Math.floor(c1[1] + (c2[1] - c1[1]) * frac);
+        data[idx + 2] = Math.floor(c1[2] + (c2[2] - c1[2]) * frac);
+        data[idx + 3] = Math.floor(255 * val * 0.6);
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+  _buildNebulaGroup(radius, layers, palette, opacityScale) {
+    var op = opacityScale || 0.3;
+    var group = new THREE.Group();
+    for (var i = 0; i < layers; i++) {
+      var tex = this._createNebulaTexture(256, palette);
+      var r = radius * (1 + i * 0.1);
+      var mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: op * (1 - i * 0.1), side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+      mesh.rotation.x = Math.random() * Math.PI;
+      mesh.rotation.y = Math.random() * Math.PI;
+      group.add(mesh);
+      this.nebulaMeshes.push(mesh);
+    }
+    return group;
+  }
+  createEmissionNebula() {
+    return this._buildNebulaGroup(8, 4, [[80, 0, 20], [200, 40, 60], [255, 100, 80], [255, 200, 120], [255, 240, 200]], 0.35);
+  }
+  createDarkNebula() {
+    return this._buildNebulaGroup(6, 5, [[5, 0, 10], [15, 5, 20], [30, 10, 35], [50, 20, 50], [60, 30, 60]], 0.25);
+  }
+  createPlanetaryNebula() {
+    return this._buildNebulaGroup(3, 4, [[20, 40, 80], [60, 100, 180], [120, 180, 255], [200, 220, 255], [255, 255, 220]], 0.4);
+  }
+  createSupernovaRemnant() {
+    return this._buildNebulaGroup(10, 6, [[10, 0, 0], [80, 10, 5], [200, 60, 20], [255, 150, 50], [255, 240, 180]], 0.3);
+  }
+  createMolecularCloud() {
+    return this._buildNebulaGroup(15, 5, [[5, 5, 15], [20, 15, 40], [40, 30, 70], [70, 50, 100], [100, 80, 130]], 0.2);
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.nebulaMeshes.length; i++) {
+      var m = this.nebulaMeshes[i];
+      if (m) {
+        m.rotation.y += dt * 5e-3 * (i % 2 === 0 ? 1 : -1);
+        if (m.material && m.material.map) m.material.map.offset.x += dt * 2e-3 * (i + 1) * 0.3;
+      }
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.nebulaMeshes.length; i++) {
+      var m = this.nebulaMeshes[i];
+      if (m) {
+        if (m.geometry) m.geometry.dispose();
+        if (m.material) {
+          if (m.material.map) m.material.map.dispose();
+          m.material.dispose();
+        }
+      }
+    }
+    this.nebulaMeshes = [];
+  }
+  getInfo() {
+    return {
+      type: "NebulaRendererV20",
+      meshCount: this.nebulaMeshes.length,
+      disposed: this.disposed
+    };
+  }
+};
+void new NebulaRendererV20();
+var TidalGeoEffectV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.effectMeshes = [];
+    this.originalPositions = [];
+    this.deformationStrength = 0;
+    this.time = 0;
+    this.pulseRate = 1.5;
+  }
+  applyTidalDeformation(mesh, strength) {
+    if (!mesh || !mesh.geometry) return;
+    var pos = mesh.geometry.attributes.position;
+    var orig = [];
+    for (var i = 0; i < pos.count; i++) orig.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+    this.originalPositions.push({ mesh, positions: orig });
+    this.deformationStrength = strength;
+    for (var j = 0; j < pos.count; j++) {
+      var ox = orig[j * 3];
+      var oy = orig[j * 3 + 1];
+      var oz = orig[j * 3 + 2];
+      var r = Math.sqrt(ox * ox + oy * oy + oz * oz);
+      if (r < 1e-3) continue;
+      var factor = 1 + strength * (ox / r) * (ox / r);
+      pos.setXYZ(j, ox * factor, oy, oz);
+    }
+    pos.needsUpdate = true;
+    mesh.geometry.computeVertexNormals();
+  }
+  createTectonicActivity(radius, intensity) {
+    var positions = [];
+    var colors = [];
+    var lineCount = Math.floor(intensity * 30);
+    for (var i = 0; i < lineCount; i++) {
+      var lat = (Math.random() - 0.5) * Math.PI;
+      var lon = (Math.random() - 0.5) * Math.PI * 2;
+      var steps = 15 + Math.floor(Math.random() * 20);
+      for (var s = 0; s < steps; s++) {
+        var r1 = radius * 1.005;
+        var p1 = new THREE.Vector3(r1 * Math.cos(lat) * Math.cos(lon), r1 * Math.sin(lat), r1 * Math.cos(lat) * Math.sin(lon));
+        lat += (Math.random() - 0.5) * 0.04;
+        lon += 0.02 + Math.random() * 0.02;
+        var r2 = radius * 1.005;
+        var p2 = new THREE.Vector3(r2 * Math.cos(lat) * Math.cos(lon), r2 * Math.sin(lat), r2 * Math.cos(lat) * Math.sin(lon));
+        positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+        var heat = 0.3 + Math.random() * 0.5;
+        colors.push(heat, heat * 0.2, 0.05, heat, heat * 0.2, 0.05);
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    var mesh = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending }));
+    this.effectMeshes.push(mesh);
+    return mesh;
+  }
+  createVolcanicEruption(radius) {
+    var particleCount = 200;
+    var positions = [];
+    var colors = [];
+    var velocities = [];
+    for (var i = 0; i < particleCount; i++) {
+      var angle = Math.random() * Math.PI * 2;
+      var elev = Math.random() * 0.5;
+      var r = radius * 1.01;
+      positions.push(r * Math.cos(elev) * Math.cos(angle), r * Math.sin(elev), r * Math.cos(elev) * Math.sin(angle));
+      var speed = 0.5 + Math.random() * 1.5;
+      velocities.push(Math.cos(elev) * Math.cos(angle) * speed, Math.sin(elev) * speed + 0.5, Math.cos(elev) * Math.sin(angle) * speed);
+      var heat = 0.5 + Math.random() * 0.5;
+      colors.push(1, heat * 0.4, 0.05);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    var mesh = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.15, vertexColors: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    mesh.userData.velocities = velocities;
+    mesh.userData.maxLife = 3;
+    mesh.userData.life = 0;
+    this.effectMeshes.push(mesh);
+    return mesh;
+  }
+  createGeyser(radius) {
+    var particleCount = 100;
+    var positions = [];
+    var colors = [];
+    var velocities = [];
+    var angle = Math.random() * Math.PI * 2;
+    for (var i = 0; i < particleCount; i++) {
+      var r = radius * 1.01;
+      positions.push(r * Math.cos(angle), r * 0.01, r * Math.sin(angle));
+      velocities.push((Math.random() - 0.5) * 0.1, 1 + Math.random() * 2, (Math.random() - 0.5) * 0.1);
+      var t = Math.random();
+      colors.push(0.6 + t * 0.4, 0.8 + t * 0.2, 1);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    var mesh = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.1, vertexColors: true, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }));
+    mesh.userData.velocities = velocities;
+    mesh.userData.maxLife = 2;
+    mesh.userData.life = 0;
+    this.effectMeshes.push(mesh);
+    return mesh;
+  }
+  createEarthquake(radius, count) {
+    var positions = [];
+    for (var i = 0; i < count; i++) {
+      var lat = (Math.random() - 0.5) * Math.PI;
+      var lon = (Math.random() - 0.5) * Math.PI * 2;
+      var r = radius * 1.003;
+      positions.push(r * Math.cos(lat) * Math.cos(lon), r * Math.sin(lat), r * Math.cos(lat) * Math.sin(lon));
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    var mesh = new THREE.Points(geo, new THREE.PointsMaterial({ color: 8930338, size: 0.2, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    mesh.userData.isEarthquake = true;
+    mesh.userData.intensity = 1;
+    this.effectMeshes.push(mesh);
+    return mesh;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.effectMeshes.length; i++) {
+      var m = this.effectMeshes[i];
+      if (!m) continue;
+      if (m.userData.velocities) {
+        var pos = m.geometry.attributes.position;
+        var vels = m.userData.velocities;
+        m.userData.life += dt;
+        var lifeRatio = m.userData.life / m.userData.maxLife;
+        for (var j = 0; j < pos.count; j++) {
+          pos.setXYZ(j, pos.getX(j) + vels[j * 3] * dt, pos.getY(j) + vels[j * 3 + 1] * dt - 0.5 * dt * dt * 0.5, pos.getZ(j) + vels[j * 3 + 2] * dt);
+        }
+        pos.needsUpdate = true;
+        if (m.material) m.material.opacity = Math.max(0, 0.8 * (1 - lifeRatio));
+        if (lifeRatio >= 1) {
+          m.userData.life = 0;
+          for (var k = 0; k < m.geometry.attributes.position.count; k++) vels[k * 3 + 1] = 1 + Math.random() * 2;
+        }
+      }
+      if (m.userData.isEarthquake) {
+        var shake = Math.sin(this.time * 30) * 0.01 * m.userData.intensity;
+        m.position.x = shake;
+        m.position.z = shake * 0.7;
+      }
+    }
+    if (this.originalPositions.length > 0) {
+      var pulse = 1 + Math.sin(this.time * 1.5) * 0.2 * this.deformationStrength;
+      for (var n = 0; n < this.originalPositions.length; n++) {
+        var entry = this.originalPositions[n];
+        var mesh = entry.mesh;
+        var orig = entry.positions;
+        if (!mesh || !mesh.geometry) continue;
+        var p = mesh.geometry.attributes.position;
+        for (var p2 = 0; p2 < p.count; p2++) {
+          var ox2 = orig[p2 * 3];
+          var oy2 = orig[p2 * 3 + 1];
+          var oz2 = orig[p2 * 3 + 2];
+          var r2 = Math.sqrt(ox2 * ox2 + oy2 * oy2 + oz2 * oz2);
+          if (r2 < 1e-3) continue;
+          p.setXYZ(p2, ox2 * (1 + (pulse - 1) * (ox2 / r2) * (ox2 / r2)), oy2, oz2);
+        }
+        p.needsUpdate = true;
+      }
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.effectMeshes.length; i++) {
+      var m = this.effectMeshes[i];
+      if (m) {
+        if (m.geometry) m.geometry.dispose();
+        if (m.material) m.material.dispose();
+      }
+    }
+    this.effectMeshes = [];
+    this.originalPositions = [];
+  }
+  getInfo() {
+    return {
+      type: "TidalGeoEffectV20",
+      effectCount: this.effectMeshes.length,
+      deformationCount: this.originalPositions.length,
+      disposed: this.disposed
+    };
+  }
+};
+void new TidalGeoEffectV20();
+var AtmosphereShaderV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.materials = [];
+    this.time = 0;
+  }
+  createAtmosphereMaterial() {
+    var vert = `varying vec3 vN, vWP;
+void main() {
+  vN = normalize(normalMatrix * normal);
+  vWP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+    var frag = `uniform vec3 uSunDir, uCam; uniform float uPR, uAR;
+uniform vec3 uRay; uniform float uMie; varying vec3 vN, vWP;
+float rayleighPhase(float c) { return 0.0596831 * (1.0 + c * c); }
+float miePhase(float c, float g) {
+  float g2 = g * g;
+  return 0.119366 * (1.0 - g2) / pow(1.0 + g2 - 2.0 * g * c, 1.5);
+}
+void main() {
+  vec3 vd = normalize(uCam - vWP);
+  float ct = dot(normalize(vN), uSunDir);
+  float cv = dot(vd, normalize(vN));
+  float intensity = pow(max(0.0, cv), 2.0);
+  vec3 rc = uRay * rayleighPhase(ct);
+  float mc = uMie * miePhase(ct, 0.76);
+  vec3 color = (rc + vec3(mc)) * intensity;
+  gl_FragColor = vec4(color, intensity * 0.8);
+}`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: vert,
+      fragmentShader: frag,
+      uniforms: {
+        uSunDir: { value: new THREE.Vector3(1, 0, 0) },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uPR: { value: 1 },
+        uAR: { value: 1.1 },
+        uRay: { value: new THREE.Vector3(0.188, 0.398, 0.678) },
+        uMie: { value: 0.01 }
+      },
+      transparent: true,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createOceanAtmosphere() {
+    var v = `varying vec3 vN, vP;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun, uCam, uOC; uniform float uTime;
+varying vec3 vN, vP;
+void main() { vec3 vd = normalize(uCam - vP);
+  float ct = dot(normalize(vN), uSun), cv = dot(vd, normalize(vN));
+  float rim = pow(1.0 - max(0.0, cv), 3.0);
+  vec3 c = uOC * (0.3 + 0.7 * max(0.0, ct)) + vec3(0.1, 0.2, 0.4) * rim;
+  gl_FragColor = vec4(c, rim * 0.6 + 0.2 * max(0.0, ct)); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 0, 0) },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uTime: { value: 0 },
+        uOC: { value: new THREE.Color(2245768) }
+      },
+      transparent: true,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createThinAtmosphere() {
+    var v = `varying vec3 vN, vP;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun, uCam; uniform float uDens;
+varying vec3 vN, vP;
+void main() { vec3 vd = normalize(uCam - vP);
+  float ct = dot(normalize(vN), uSun), cv = dot(vd, normalize(vN));
+  float rim = pow(1.0 - max(0.0, cv), 4.0);
+  vec3 c = vec3(0.8, 0.6, 0.4) * rim * uDens;
+  gl_FragColor = vec4(c, rim * uDens * 0.5); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 0, 0) },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uDens: { value: 0.15 }
+      },
+      transparent: true,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createToxicAtmosphere() {
+    var v = `varying vec3 vN, vP;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun, uCam; uniform float uTime;
+varying vec3 vN, vP;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+void main() { vec3 vd = normalize(uCam - vP);
+  float ct = dot(normalize(vN), uSun), cv = dot(vd, normalize(vN));
+  float rim = pow(1.0 - max(0.0, cv), 2.5);
+  float n = hash(vP * 10.0 + uTime * 0.1);
+  vec3 c = (vec3(0.4, 0.7, 0.2) + vec3(n * 0.1)) * rim * (0.5 + 0.5 * max(0.0, ct));
+  gl_FragColor = vec4(c, rim * 0.7); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 0, 0) },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uTime: { value: 0 }
+      },
+      transparent: true,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.materials.length; i++) {
+      if (this.materials[i].uniforms.uTime) this.materials[i].uniforms.uTime.value = this.time;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.materials.length; i++) this.materials[i].dispose();
+    this.materials = [];
+  }
+  getInfo() {
+    return { type: "AtmosphereShaderV20", count: this.materials.length, disposed: this.disposed };
+  }
+};
+void new AtmosphereShaderV20();
+var PlanetSurfaceShaderV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.materials = [];
+    this.time = 0;
+  }
+  createTerrainMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv; varying float vH;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  vH = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun; uniform float uSnow, uShore;
+varying vec3 vN, vP; varying vec2 vUv; varying float vH;
+void main() {
+  vec3 rock = vec3(0.4, 0.3, 0.2), grass = vec3(0.2, 0.4, 0.1);
+  vec3 sand = vec3(0.7, 0.6, 0.4), snow = vec3(0.9, 0.9, 0.95);
+  vec3 base = mix(sand, grass, smoothstep2(uShore, uShore + 0.1, vH));
+  base = mix(base, rock, smoothstep2(uShore + 0.3, uShore + 0.5, vH));
+  base = mix(base, snow, smoothstep2(uSnow, uSnow + 0.05, vH));
+  float light = max(0.2, dot(normalize(vN), uSun));
+  gl_FragColor = vec4(base * light, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 1, 0) },
+        uSnow: { value: 0.7 },
+        uShore: { value: 0 }
+      },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createOceanMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun; uniform float uTime; uniform vec3 uDeep, uShallow;
+varying vec3 vN, vP; varying vec2 vUv;
+float wave(vec2 p, float t) { return sin(p.x * 5.0 + t) * 0.5 + sin(p.y * 7.0 + t * 1.3) * 0.3; }
+void main() {
+  float w = wave(vUv * 10.0, uTime);
+  vec3 c = mix(uDeep, uShallow, w * 0.5 + 0.5);
+  float spec = pow(max(0.0, dot(reflect(-uSun, normalize(vN)), vec3(0, 0, 1))), 32.0);
+  gl_FragColor = vec4(c + spec * 0.5, 0.85); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 1, 0) },
+        uTime: { value: 0 },
+        uDeep: { value: new THREE.Color(1127253) },
+        uShallow: { value: new THREE.Color(3372970) }
+      },
+      transparent: true
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createDesertMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun; uniform float uTime;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  float n = hash(vUv * 20.0) * 0.3 + hash(vUv * 80.0) * 0.15;
+  vec3 dune = vec3(0.8, 0.6, 0.3) + vec3(n);
+  float ripple = sin(vUv.x * 50.0 + n * 10.0) * 0.05;
+  dune += vec3(ripple);
+  float light = max(0.3, dot(normalize(vN), uSun));
+  gl_FragColor = vec4(dune * light, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uSun: { value: new THREE.Vector3(1, 1, 0) }, uTime: { value: 0 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createIceMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun; uniform float uTime;
+varying vec3 vN, vP; varying vec2 vUv;
+void main() {
+  float crack = abs(sin(vUv.x * 30.0)) * abs(sin(vUv.y * 30.0));
+  vec3 ice = mix(vec3(0.8, 0.9, 1.0), vec3(0.6, 0.7, 0.9), crack);
+  float fresnel = pow(1.0 - max(0.0, dot(normalize(vN), vec3(0, 0, 1))), 3.0);
+  ice += vec3(0.2, 0.3, 0.4) * fresnel;
+  float light = max(0.4, dot(normalize(vN), uSun));
+  gl_FragColor = vec4(ice * light, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uSun: { value: new THREE.Vector3(1, 1, 0) }, uTime: { value: 0 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createVolcanicMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun; uniform float uTime;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  float crack = smoothstep2(0.4, 0.5, hash(vUv * 15.0));
+  float pulse = 0.5 + 0.5 * sin(uTime * 2.0 + hash(vUv * 5.0) * 10.0);
+  vec3 rock = vec3(0.2, 0.1, 0.05);
+  vec3 lava = vec3(0.9, 0.3, 0.05) * pulse;
+  vec3 c = mix(rock, lava, crack);
+  float light = max(0.2, dot(normalize(vN), uSun));
+  gl_FragColor = vec4(c * light + lava * crack * 0.5, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uSun: { value: new THREE.Vector3(1, 1, 0) }, uTime: { value: 0 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.materials.length; i++) {
+      if (this.materials[i].uniforms.uTime) this.materials[i].uniforms.uTime.value = this.time;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.materials.length; i++) this.materials[i].dispose();
+    this.materials = [];
+  }
+  getInfo() {
+    return { type: "PlanetSurfaceShaderV20", count: this.materials.length, disposed: this.disposed };
+  }
+};
+void new PlanetSurfaceShaderV20();
+var VolumetricCloudShaderV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.materials = [];
+    this.time = 0;
+  }
+  createCloudMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun, uCam; uniform float uTime; uniform float uSteps;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x),
+    mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+    mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+void main() {
+  vec3 dir = normalize(uCam - vP);
+  float density = 0.0;
+  for (float s = 0.0; s < 20.0; s += 1.0) {
+    vec3 sp = vP + dir * s * 0.05;
+    density += noise(sp * 2.0 + uTime * 0.1) * 0.05;
+  }
+  float light = max(0.3, dot(normalize(vN), uSun));
+  vec3 c = vec3(1.0, 0.95, 0.9) * light;
+  gl_FragColor = vec4(c, min(density, 1.0) * 0.7); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 1, 0) },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uTime: { value: 0 },
+        uSteps: { value: 20 }
+      },
+      transparent: true,
+      blending: THREE.NormalBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createStormCloudMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uSun, uCam; uniform float uTime;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+void main() {
+  float t = uTime * 0.5;
+  float swirl = sin(vUv.x * 10.0 + t) * cos(vUv.y * 8.0 + t * 1.3);
+  float n = hash(vP * 5.0 + t);
+  float flash = step(0.95, n) * (0.5 + 0.5 * sin(t * 20.0));
+  vec3 c = mix(vec3(0.2, 0.2, 0.3), vec3(0.5, 0.5, 0.6), swirl * 0.5 + 0.5);
+  c += vec3(flash);
+  float a = 0.8 + swirl * 0.2;
+  gl_FragColor = vec4(c, a); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uSun: { value: new THREE.Vector3(1, 1, 0) },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uTime: { value: 0 }
+      },
+      transparent: true,
+      blending: THREE.NormalBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createNebulaCloudMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform vec3 uCam; uniform float uTime; uniform vec3 uColor1, uColor2;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float fbm(vec3 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) { v += a * hash(p); p *= 2.0; a *= 0.5; }
+  return v;
+}
+void main() {
+  float n = fbm(vP * 3.0 + uTime * 0.05);
+  vec3 c = mix(uColor1, uColor2, n);
+  c += vec3(0.1, 0.0, 0.1) * pow(n, 3.0);
+  gl_FragColor = vec4(c, n * 0.6); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uTime: { value: 0 },
+        uColor1: { value: new THREE.Color(4465254) },
+        uColor2: { value: new THREE.Color(6693546) }
+      },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createDustCloudMaterial() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uDustColor;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+void main() {
+  float n = hash(vP * 8.0 + uTime * 0.2);
+  float n2 = hash(vP * 20.0 - uTime * 0.1);
+  vec3 c = uDustColor * (n * 0.6 + n2 * 0.3);
+  float a = n * 0.4 + n2 * 0.2;
+  gl_FragColor = vec4(c, a); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uDustColor: { value: new THREE.Color(8939076) }
+      },
+      transparent: true,
+      blending: THREE.NormalBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.materials.length; i++) {
+      if (this.materials[i].uniforms.uTime) this.materials[i].uniforms.uTime.value = this.time;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.materials.length; i++) this.materials[i].dispose();
+    this.materials = [];
+  }
+  getInfo() {
+    return { type: "VolumetricCloudShaderV20", count: this.materials.length, disposed: this.disposed };
+  }
+};
+void new VolumetricCloudShaderV20();
+var PostProcessShaderV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.materials = [];
+    this.time = 0;
+  }
+  createBloomShader() {
+    var v = `varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+    var f = `uniform sampler2D tDiffuse; uniform float uIntensity;
+varying vec2 vUv;
+void main() {
+  vec4 c = texture2D(tDiffuse, vUv);
+  float bright = max(c.r, max(c.g, c.b));
+  vec3 bloom = c.rgb * smoothstep2(0.6, 1.0, bright) * uIntensity;
+  gl_FragColor = vec4(c.rgb + bloom, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { tDiffuse: { value: null }, uIntensity: { value: 1 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createToneMapShader() {
+    var v = `varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+    var f = `uniform sampler2D tDiffuse; uniform float uExposure;
+varying vec2 vUv;
+vec3 tonemap(vec3 c) { return c / (c + vec3(1.0)); }
+void main() {
+  vec4 c = texture2D(tDiffuse, vUv);
+  vec3 mapped = tonemap(c.rgb * uExposure);
+  mapped = pow(mapped, vec3(1.0 / 2.2));
+  gl_FragColor = vec4(mapped, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { tDiffuse: { value: null }, uExposure: { value: 1 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createChromaticAberrationShader() {
+    var v = `varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+    var f = `uniform sampler2D tDiffuse; uniform float uAmount;
+varying vec2 vUv;
+void main() {
+  vec2 dir = vUv - vec2(0.5);
+  float dist = length(dir);
+  vec2 offset = dir * dist * uAmount;
+  float r = texture2D(tDiffuse, vUv + offset).r;
+  float g = texture2D(tDiffuse, vUv).g;
+  float b = texture2D(tDiffuse, vUv - offset).b;
+  gl_FragColor = vec4(r, g, b, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { tDiffuse: { value: null }, uAmount: { value: 5e-3 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createVignetteShader() {
+    var v = `varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+    var f = `uniform sampler2D tDiffuse; uniform float uStrength;
+varying vec2 vUv;
+void main() {
+  vec4 c = texture2D(tDiffuse, vUv);
+  float dist = distance(vUv, vec2(0.5));
+  float vig = smoothstep2(0.8, 0.3, dist * uStrength);
+  gl_FragColor = vec4(c.rgb * vig, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { tDiffuse: { value: null }, uStrength: { value: 1.2 } },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createFogShader() {
+    var v = `varying vec2 vUv; varying vec3 vP;
+void main() { vUv = uv; vP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform sampler2D tDiffuse; uniform vec3 uFogColor; uniform float uFogNear, uFogFar;
+varying vec2 vUv; varying vec3 vP;
+void main() {
+  vec4 c = texture2D(tDiffuse, vUv);
+  float dist = length(vP);
+  float fogFactor = smoothstep2(uFogNear, uFogFar, dist);
+  gl_FragColor = vec4(mix(c.rgb, uFogColor, fogFactor), 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        tDiffuse: { value: null },
+        uFogColor: { value: new THREE.Color(8952251) },
+        uFogNear: { value: 10 },
+        uFogFar: { value: 100 }
+      },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.materials.length; i++) this.materials[i].dispose();
+    this.materials = [];
+  }
+  getInfo() {
+    return { type: "PostProcessShaderV20", count: this.materials.length, disposed: this.disposed };
+  }
+};
+void new PostProcessShaderV20();
+var EngineEffectShaderV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.materials = [];
+    this.time = 0;
+  }
+  createEnginePlasmaShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uColor1, uColor2;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  float t = uTime * 3.0;
+  float n = hash(vUv * 10.0 + t) * 0.5 + hash(vUv * 25.0 - t * 0.7) * 0.3;
+  float core = smoothstep2(0.8, 0.2, length(vUv - 0.5));
+  vec3 c = mix(uColor1, uColor2, n + core * 0.5);
+  c += uColor2 * core * (0.5 + 0.5 * sin(t * 5.0));
+  float a = core * (0.7 + n * 0.3);
+  gl_FragColor = vec4(c, a); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uColor1: { value: new THREE.Color(16737826) },
+        uColor2: { value: new THREE.Color(16768324) }
+      },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createShockwaveShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform float uMaxRadius;
+varying vec3 vN, vP; varying vec2 vUv;
+void main() {
+  float radius = mod(uTime * 0.5, 1.0) * uMaxRadius;
+  float dist = length(vUv - 0.5) * 2.0;
+  float ring = smoothstep2(radius - 0.05, radius, dist) * smoothstep2(radius + 0.05, radius, dist);
+  float fade = 1.0 - radius;
+  vec3 c = vec3(0.6, 0.8, 1.0) * ring * fade;
+  gl_FragColor = vec4(c, ring * fade * 0.8); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uTime: { value: 0 }, uMaxRadius: { value: 1 } },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createShieldShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uCam;
+varying vec3 vN, vP; varying vec2 vUv;
+void main() {
+  float fresnel = pow(1.0 - max(0.0, dot(normalize(vN), normalize(uCam - vP))), 2.0);
+  float hex = abs(sin(vUv.x * 30.0) * sin(vUv.y * 26.0));
+  float pulse = 0.5 + 0.5 * sin(uTime * 2.0);
+  vec3 c = vec3(0.2, 0.5, 0.9) * (fresnel + hex * 0.3) * (0.7 + pulse * 0.3);
+  gl_FragColor = vec4(c, fresnel * 0.6); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uTime: { value: 0 }, uCam: { value: new THREE.Vector3(0, 0, 10) } },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createForceFieldShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uCam; uniform vec3 uFieldColor;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  float fresnel = pow(1.0 - max(0.0, dot(normalize(vN), normalize(uCam - vP))), 3.0);
+  float n = hash(vUv * 15.0 + uTime * 0.5);
+  float scan = sin(vUv.y * 20.0 + uTime * 3.0) * 0.5 + 0.5;
+  vec3 c = uFieldColor * (fresnel + n * 0.2 + scan * 0.15);
+  gl_FragColor = vec4(c, fresnel * 0.5 + n * 0.1); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uCam: { value: new THREE.Vector3(0, 0, 10) },
+        uFieldColor: { value: new THREE.Color(4521864) }
+      },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createWarpEffectShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform float uWarpStrength;
+varying vec3 vN, vP; varying vec2 vUv;
+void main() {
+  float angle = atan(vUv.y - 0.5, vUv.x - 0.5);
+  float dist = length(vUv - 0.5);
+  float swirl = sin(angle * 6.0 + dist * 20.0 - uTime * 5.0);
+  float tunnel = 1.0 / (dist + 0.1);
+  vec3 c = vec3(0.3, 0.5, 0.9) * swirl * tunnel * uWarpStrength;
+  c += vec3(0.8, 0.6, 1.0) * pow(dist, 0.5) * uWarpStrength;
+  gl_FragColor = vec4(c, 0.7); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uTime: { value: 0 }, uWarpStrength: { value: 1 } },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.materials.length; i++) {
+      if (this.materials[i].uniforms.uTime) this.materials[i].uniforms.uTime.value = this.time;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.materials.length; i++) this.materials[i].dispose();
+    this.materials = [];
+  }
+  getInfo() {
+    return { type: "EngineEffectShaderV20", count: this.materials.length, disposed: this.disposed };
+  }
+};
+void new EngineEffectShaderV20();
+var StellarShaderV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.materials = [];
+    this.time = 0;
+  }
+  createSunSurfaceShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uHot, uCool;
+varying vec3 vN, vP; varying vec2 vUv;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float fbm(vec3 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) { v += a * hash(p); p *= 2.1; a *= 0.5; }
+  return v;
+}
+void main() {
+  float n = fbm(vP * 3.0 + uTime * 0.2);
+  float n2 = fbm(vP * 8.0 - uTime * 0.15);
+  vec3 c = mix(uCool, uHot, n * 0.7 + n2 * 0.3);
+  c += uHot * pow(n, 4.0) * 2.0;
+  gl_FragColor = vec4(c, 1.0); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uHot: { value: new THREE.Color(16755234) },
+        uCool: { value: new THREE.Color(16729105) }
+      },
+      transparent: false
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createCoronaShader() {
+    var v = `varying vec3 vN, vP;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uCam; uniform vec3 uCoronaColor;
+varying vec3 vN, vP;
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+void main() {
+  vec3 vd = normalize(uCam - vP);
+  float fresnel = pow(1.0 - max(0.0, dot(normalize(vN), vd)), 2.5);
+  float n = hash(vP * 5.0 + uTime * 0.1);
+  float flicker = 0.8 + 0.2 * sin(uTime * 3.0 + n * 10.0);
+  vec3 c = uCoronaColor * fresnel * flicker;
+  gl_FragColor = vec4(c, fresnel * 0.5); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uCam: { value: new THREE.Vector3(0, 0, 20) },
+        uCoronaColor: { value: new THREE.Color(16755302) }
+      },
+      transparent: true,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createSolarFlareShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uFlareColor;
+varying vec3 vN, vP; varying vec2 vUv;
+void main() {
+  float t = uTime * 0.8;
+  float arc = sin(vUv.x * 10.0 + t) * sin(vUv.y * 6.0 - t * 1.3);
+  float intensity = pow(max(0.0, arc), 3.0);
+  float fade = smoothstep2(0.0, 0.3, vUv.y) * smoothstep2(1.0, 0.7, vUv.y);
+  vec3 c = uFlareColor * intensity * fade;
+  gl_FragColor = vec4(c, intensity * fade * 0.8); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uFlareColor: { value: new THREE.Color(16768392) }
+      },
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createStarGlowShader() {
+    var v = `varying vec3 vN, vP;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uCam; uniform vec3 uGlowColor;
+varying vec3 vN, vP;
+void main() {
+  vec3 vd = normalize(uCam - vP);
+  float fresnel = pow(1.0 - max(0.0, dot(normalize(vN), vd)), 4.0);
+  float pulse = 0.85 + 0.15 * sin(uTime * 1.5);
+  vec3 c = uGlowColor * fresnel * pulse;
+  gl_FragColor = vec4(c, fresnel * 0.4); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: {
+        uTime: { value: 0 },
+        uCam: { value: new THREE.Vector3(0, 0, 30) },
+        uGlowColor: { value: new THREE.Color(11193599) }
+      },
+      transparent: true,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  createBlackHoleShader() {
+    var v = `varying vec3 vN, vP; varying vec2 vUv;
+void main() { vN = normalize(normalMatrix * normal);
+  vP = (modelMatrix * vec4(position, 1.0)).xyz; vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+    var f = `uniform float uTime; uniform vec3 uCam;
+varying vec3 vN, vP; varying vec2 vUv;
+void main() {
+  float dist = length(vUv - 0.5) * 2.0;
+  float hole = smoothstep2(0.3, 0.15, dist);
+  float ring = smoothstep2(0.35, 0.3, dist) * smoothstep2(0.25, 0.3, dist);
+  float swirl = sin(atan(vUv.y - 0.5, vUv.x - 0.5) * 8.0 + uTime * 2.0);
+  vec3 c = vec3(0.9, 0.6, 0.2) * ring * (1.0 + swirl * 0.3);
+  c += vec3(0.3, 0.1, 0.0) * ring * 0.5;
+  gl_FragColor = vec4(c, 1.0 - hole); }`;
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: v,
+      fragmentShader: f,
+      uniforms: { uTime: { value: 0 }, uCam: { value: new THREE.Vector3(0, 0, 20) } },
+      transparent: true
+    });
+    this.materials.push(mat);
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.materials.length; i++) {
+      if (this.materials[i].uniforms.uTime) this.materials[i].uniforms.uTime.value = this.time;
+    }
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.materials.length; i++) this.materials[i].dispose();
+    this.materials = [];
+  }
+  getInfo() {
+    return { type: "StellarShaderV20", count: this.materials.length, disposed: this.disposed };
+  }
+};
+void new StellarShaderV20();
+var GPUParticleSystemV20 = class {
+  constructor() {
+    this.maxParticles = 1e4;
+    this.particles = null;
+    this.geometry = null;
+    this.material = null;
+    this.disposed = false;
+    this.velocities = null;
+    this.maxLifes = null;
+    this.cursor = 0;
+    this._init();
+  }
+  _init() {
+    var positions = new Float32Array(this.maxParticles * 3);
+    var velocities = new Float32Array(this.maxParticles * 3);
+    var colors = new Float32Array(this.maxParticles * 3);
+    var sizes = new Float32Array(this.maxParticles);
+    var lifes = new Float32Array(this.maxParticles);
+    var maxLifes = new Float32Array(this.maxParticles);
+    for (var i = 0; i < this.maxParticles; i++) {
+      positions[i * 3] = 0;
+      positions[i * 3 + 1] = 0;
+      positions[i * 3 + 2] = 0;
+      velocities[i * 3] = 0;
+      velocities[i * 3 + 1] = 0;
+      velocities[i * 3 + 2] = 0;
+      colors[i * 3] = 1;
+      colors[i * 3 + 1] = 1;
+      colors[i * 3 + 2] = 1;
+      sizes[i] = 1;
+      lifes[i] = 0;
+      maxLifes[i] = 1;
+    }
+    this.geometry = new THREE.BufferGeometry();
+    this.geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    this.geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+    this.geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    this.geometry.setAttribute("aLife", new THREE.BufferAttribute(lifes, 1));
+    this.velocities = velocities;
+    this.maxLifes = maxLifes;
+    this.cursor = 0;
+    this.material = new THREE.ShaderMaterial({
+      vertexShader: [
+        "attribute vec3 aColor;",
+        "attribute float aSize;",
+        "attribute float aLife;",
+        "varying vec3 vColor;",
+        "varying float vLife;",
+        "void main() {",
+        "  vColor = aColor;",
+        "  vLife = aLife;",
+        "  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);",
+        "  gl_PointSize = aSize * (300.0 / -mvPos.z) * aLife;",
+        "  gl_Position = projectionMatrix * mvPos;",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "varying vec3 vColor;",
+        "varying float vLife;",
+        "void main() {",
+        "  vec2 c = gl_PointCoord - vec2(0.5);",
+        "  float d = length(c);",
+        "  if (d > 0.5) discard;",
+        "  float alpha = (1.0 - d * 2.0) * vLife;",
+        "  gl_FragColor = vec4(vColor, alpha);",
+        "}"
+      ].join("\n"),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    this.particles = new THREE.Points(this.geometry, this.material);
+    this.particles.frustumCulled = false;
+  }
+  emit(x, y, z, vx, vy, vz, r, g, b, size2, life) {
+    var i = this.cursor;
+    var pos = this.geometry.attributes.position;
+    var col = this.geometry.attributes.aColor;
+    var sz = this.geometry.attributes.aSize;
+    var lf = this.geometry.attributes.aLife;
+    pos.setXYZ(i, x, y, z);
+    this.velocities[i * 3] = vx;
+    this.velocities[i * 3 + 1] = vy;
+    this.velocities[i * 3 + 2] = vz;
+    col.setXYZ(i, r, g, b);
+    sz.setX(i, size2);
+    lf.setX(i, 1);
+    this.maxLifes[i] = life;
+    this.cursor = (this.cursor + 1) % this.maxParticles;
+  }
+  createEngineExhaust() {
+    return {
+      count: 200,
+      colorR: 1,
+      colorG: 0.6,
+      colorB: 0.2,
+      sizeMin: 2,
+      sizeMax: 6,
+      lifeMin: 0.3,
+      lifeMax: 0.8,
+      speedMin: 5,
+      speedMax: 15,
+      spread: 0.3
+    };
+  }
+  createExplosion() {
+    return {
+      count: 500,
+      colorR: 1,
+      colorG: 0.4,
+      colorB: 0.1,
+      sizeMin: 4,
+      sizeMax: 12,
+      lifeMin: 0.5,
+      lifeMax: 1.5,
+      speedMin: 10,
+      speedMax: 30,
+      spread: 1
+    };
+  }
+  createSmokeTrail() {
+    return {
+      count: 100,
+      colorR: 0.4,
+      colorG: 0.4,
+      colorB: 0.4,
+      sizeMin: 3,
+      sizeMax: 8,
+      lifeMin: 1,
+      lifeMax: 2.5,
+      speedMin: 1,
+      speedMax: 3,
+      spread: 0.5
+    };
+  }
+  createDustCloud() {
+    return {
+      count: 300,
+      colorR: 0.7,
+      colorG: 0.6,
+      colorB: 0.5,
+      sizeMin: 5,
+      sizeMax: 15,
+      lifeMin: 2,
+      lifeMax: 4,
+      speedMin: 0.5,
+      speedMax: 2,
+      spread: 0.8
+    };
+  }
+  createSparkShower() {
+    return {
+      count: 150,
+      colorR: 1,
+      colorG: 0.9,
+      colorB: 0.5,
+      sizeMin: 1,
+      sizeMax: 3,
+      lifeMin: 0.2,
+      lifeMax: 0.6,
+      speedMin: 8,
+      speedMax: 20,
+      spread: 0.9
+    };
+  }
+  update(dt) {
+    var pos = this.geometry.attributes.position;
+    var lf = this.geometry.attributes.aLife;
+    for (var i = 0; i < this.maxParticles; i++) {
+      var life = lf.getX(i);
+      if (life > 0) {
+        life -= dt / this.maxLifes[i];
+        lf.setX(i, Math.max(0, life));
+        pos.setXYZ(
+          i,
+          pos.getX(i) + this.velocities[i * 3] * dt,
+          pos.getY(i) + this.velocities[i * 3 + 1] * dt,
+          pos.getZ(i) + this.velocities[i * 3 + 2] * dt
+        );
+        this.velocities[i * 3 + 1] -= 0.5 * dt;
+        this.velocities[i * 3] *= 1 - 0.5 * dt;
+        this.velocities[i * 3 + 2] *= 1 - 0.5 * dt;
+      }
+    }
+    pos.needsUpdate = true;
+    lf.needsUpdate = true;
+  }
+  dispose() {
+    if (this.geometry) this.geometry.dispose();
+    if (this.material) this.material.dispose();
+    this.disposed = true;
+  }
+  getInfo() {
+    return { type: "GPUParticleSystemV20", max: this.maxParticles, cursor: this.cursor };
+  }
+};
+void new GPUParticleSystemV20();
+var FluidParticleV20 = class {
+  constructor() {
+    this.maxParticles = 800;
+    this.particles = null;
+    this.geometry = null;
+    this.material = null;
+    this.disposed = false;
+    this.velocities = null;
+    this.densities = null;
+    this.pressures = null;
+    this.maxLifes = null;
+    this.cursor = 0;
+    this.smoothingRadius = 2;
+    this.restDensity = 10;
+    this.stiffness = 200;
+    this.viscosity = 0.5;
+    this._init();
+  }
+  _init() {
+    var positions = new Float32Array(this.maxParticles * 3);
+    var velocities = new Float32Array(this.maxParticles * 3);
+    var colors = new Float32Array(this.maxParticles * 3);
+    var sizes = new Float32Array(this.maxParticles);
+    var lifes = new Float32Array(this.maxParticles);
+    var maxLifes = new Float32Array(this.maxParticles);
+    var densities = new Float32Array(this.maxParticles);
+    var pressures = new Float32Array(this.maxParticles);
+    for (var i = 0; i < this.maxParticles; i++) {
+      positions[i * 3] = 0;
+      positions[i * 3 + 1] = 0;
+      positions[i * 3 + 2] = 0;
+      velocities[i * 3] = 0;
+      velocities[i * 3 + 1] = 0;
+      velocities[i * 3 + 2] = 0;
+      colors[i * 3] = 0.3;
+      colors[i * 3 + 1] = 0.5;
+      colors[i * 3 + 2] = 0.8;
+      sizes[i] = 2;
+      lifes[i] = 0;
+      maxLifes[i] = 1;
+      densities[i] = 0;
+      pressures[i] = 0;
+    }
+    this.geometry = new THREE.BufferGeometry();
+    this.geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    this.geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+    this.geometry.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    this.geometry.setAttribute("aLife", new THREE.BufferAttribute(lifes, 1));
+    this.velocities = velocities;
+    this.densities = densities;
+    this.pressures = pressures;
+    this.maxLifes = maxLifes;
+    this.cursor = 0;
+    this.material = new THREE.ShaderMaterial({
+      vertexShader: [
+        "attribute vec3 aColor;",
+        "attribute float aSize;",
+        "attribute float aLife;",
+        "varying vec3 vColor;",
+        "varying float vLife;",
+        "void main() {",
+        "  vColor = aColor;",
+        "  vLife = aLife;",
+        "  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);",
+        "  gl_PointSize = aSize * (200.0 / -mvPos.z) * vLife;",
+        "  gl_Position = projectionMatrix * mvPos;",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "varying vec3 vColor;",
+        "varying float vLife;",
+        "void main() {",
+        "  vec2 c = gl_PointCoord - vec2(0.5);",
+        "  float d = length(c);",
+        "  if (d > 0.5) discard;",
+        "  float alpha = smoothstep2(0.5, 0.3, d) * vLife;",
+        "  vec3 col = vColor * (1.0 + (1.0 - d) * 0.5);",
+        "  gl_FragColor = vec4(col, alpha * 0.8);",
+        "}"
+      ].join("\n"),
+      transparent: true,
+      blending: THREE.NormalBlending,
+      depthWrite: false
+    });
+    this.particles = new THREE.Points(this.geometry, this.material);
+    this.particles.frustumCulled = false;
+  }
+  spawn(x, y, z, vx, vy, vz, r, g, b, size2, life) {
+    var i = this.cursor;
+    var pos = this.geometry.attributes.position;
+    var col = this.geometry.attributes.aColor;
+    var sz = this.geometry.attributes.aSize;
+    var lf = this.geometry.attributes.aLife;
+    pos.setXYZ(i, x, y, z);
+    this.velocities[i * 3] = vx;
+    this.velocities[i * 3 + 1] = vy;
+    this.velocities[i * 3 + 2] = vz;
+    col.setXYZ(i, r, g, b);
+    sz.setX(i, size2);
+    lf.setX(i, 1);
+    this.maxLifes[i] = life;
+    this.cursor = (this.cursor + 1) % this.maxParticles;
+  }
+  createFuelFlow() {
+    return {
+      count: 300,
+      colorR: 0.9,
+      colorG: 0.7,
+      colorB: 0.2,
+      sizeMin: 1.5,
+      sizeMax: 4,
+      lifeMin: 1,
+      lifeMax: 3,
+      speedMin: 2,
+      speedMax: 6,
+      spread: 0.2,
+      viscosity: 0.8,
+      stiffness: 150
+    };
+  }
+  createCoolantLeak() {
+    return {
+      count: 200,
+      colorR: 0.2,
+      colorG: 0.8,
+      colorB: 1,
+      sizeMin: 1,
+      sizeMax: 3,
+      lifeMin: 2,
+      lifeMax: 4,
+      speedMin: 1,
+      speedMax: 4,
+      spread: 0.3,
+      viscosity: 0.6,
+      stiffness: 180
+    };
+  }
+  createOilSpill() {
+    return {
+      count: 250,
+      colorR: 0.1,
+      colorG: 0.1,
+      colorB: 0.1,
+      sizeMin: 2,
+      sizeMax: 5,
+      lifeMin: 3,
+      lifeMax: 6,
+      speedMin: 0.5,
+      speedMax: 2,
+      spread: 0.4,
+      viscosity: 0.9,
+      stiffness: 120
+    };
+  }
+  createWaterSplash() {
+    return {
+      count: 400,
+      colorR: 0.5,
+      colorG: 0.7,
+      colorB: 0.9,
+      sizeMin: 1,
+      sizeMax: 3.5,
+      lifeMin: 0.5,
+      lifeMax: 1.5,
+      speedMin: 5,
+      speedMax: 12,
+      spread: 0.7,
+      viscosity: 0.3,
+      stiffness: 250
+    };
+  }
+  _computeDensityPressure() {
+    var h = this.smoothingRadius;
+    var h2 = h * h;
+    var pos = this.geometry.attributes.position;
+    var lf = this.geometry.attributes.aLife;
+    for (var i = 0; i < this.maxParticles; i++) {
+      this.densities[i] = 0;
+      this.pressures[i] = 0;
+    }
+    for (var i = 0; i < this.maxParticles; i++) {
+      if (lf.getX(i) <= 0) continue;
+      var xi = pos.getX(i);
+      var yi = pos.getY(i);
+      var zi = pos.getZ(i);
+      for (var j = i + 1; j < this.maxParticles; j++) {
+        if (lf.getX(j) <= 0) continue;
+        var dx = xi - pos.getX(j);
+        var dy = yi - pos.getY(j);
+        var dz = zi - pos.getZ(j);
+        var r2 = dx * dx + dy * dy + dz * dz;
+        if (r2 < h2) {
+          var w = 1 - r2 / h2;
+          this.densities[i] += w;
+          this.densities[j] += w;
+        }
+      }
+      this.pressures[i] = this.stiffness * (this.densities[i] - this.restDensity);
+    }
+  }
+  _computeForces(dt) {
+    var h = this.smoothingRadius;
+    var pos = this.geometry.attributes.position;
+    var lf = this.geometry.attributes.aLife;
+    for (var i = 0; i < this.maxParticles; i++) {
+      if (lf.getX(i) <= 0) continue;
+      var xi = pos.getX(i);
+      var yi = pos.getY(i);
+      var zi = pos.getZ(i);
+      var fx = 0, fy = 0, fz = 0;
+      for (var j = 0; j < this.maxParticles; j++) {
+        if (i === j) continue;
+        if (lf.getX(j) <= 0) continue;
+        var dx = xi - pos.getX(j);
+        var dy = yi - pos.getY(j);
+        var dz = zi - pos.getZ(j);
+        var r2 = dx * dx + dy * dy + dz * dz;
+        if (r2 < h * h && r2 > 1e-4) {
+          var r = Math.sqrt(r2);
+          var w = 1 - r / h;
+          var pf = -0.5 * (this.pressures[i] + this.pressures[j]) * w / r;
+          fx += pf * dx;
+          fy += pf * dy;
+          fz += pf * dz;
+          var vd = this.viscosity * w;
+          fx += vd * (this.velocities[j * 3] - this.velocities[i * 3]);
+          fy += vd * (this.velocities[j * 3 + 1] - this.velocities[i * 3 + 1]);
+          fz += vd * (this.velocities[j * 3 + 2] - this.velocities[i * 3 + 2]);
+        }
+      }
+      this.velocities[i * 3] += fx * dt;
+      this.velocities[i * 3 + 1] += fy * dt;
+      this.velocities[i * 3 + 2] += fz * dt;
+    }
+  }
+  update(dt) {
+    this._computeDensityPressure();
+    this._computeForces(dt);
+    var pos = this.geometry.attributes.position;
+    var lf = this.geometry.attributes.aLife;
+    for (var i = 0; i < this.maxParticles; i++) {
+      var life = lf.getX(i);
+      if (life > 0) {
+        life -= dt / this.maxLifes[i];
+        lf.setX(i, Math.max(0, life));
+        pos.setXYZ(
+          i,
+          pos.getX(i) + this.velocities[i * 3] * dt,
+          pos.getY(i) + this.velocities[i * 3 + 1] * dt,
+          pos.getZ(i) + this.velocities[i * 3 + 2] * dt
+        );
+        this.velocities[i * 3 + 1] -= 2 * dt;
+      }
+    }
+    pos.needsUpdate = true;
+    lf.needsUpdate = true;
+  }
+  dispose() {
+    if (this.geometry) this.geometry.dispose();
+    if (this.material) this.material.dispose();
+    this.disposed = true;
+  }
+  getInfo() {
+    return { type: "FluidParticleV20", max: this.maxParticles, radius: this.smoothingRadius };
+  }
+};
+void new FluidParticleV20();
+var DynamicLightingV20 = class {
+  constructor() {
+    this.lights = [];
+    this.disposed = false;
+    this.sunLight = null;
+    this.engineLights = [];
+    this.explosionLights = [];
+    this.retrogradeLight = null;
+    this.dockingLight = null;
+    this.time = 0;
+  }
+  createSunLight() {
+    var light = new THREE.DirectionalLight(16772778, 1.5);
+    light.position.set(100, 200, 100);
+    light.castShadow = true;
+    light.shadow.mapSize.width = 2048;
+    light.shadow.mapSize.height = 2048;
+    light.shadow.camera.near = 1;
+    light.shadow.camera.far = 500;
+    light.shadow.camera.left = -100;
+    light.shadow.camera.right = 100;
+    light.shadow.camera.top = 100;
+    light.shadow.camera.bottom = -100;
+    light.shadow.bias = -5e-4;
+    this.sunLight = light;
+    this.lights.push(light);
+    return light;
+  }
+  createEngineLight(x, y, z) {
+    var light = new THREE.PointLight(16737826, 3, 50, 2);
+    light.position.set(x || 0, y || 0, z || 0);
+    this.engineLights.push(light);
+    this.lights.push(light);
+    return light;
+  }
+  createExplosionLight(x, y, z) {
+    var light = new THREE.PointLight(16724770, 8, 100, 2);
+    light.position.set(x || 0, y || 0, z || 0);
+    this.explosionLights.push(light);
+    this.lights.push(light);
+    return light;
+  }
+  createRetrogradeLight(x, y, z) {
+    var light = new THREE.PointLight(6728447, 2, 30, 2);
+    light.position.set(x || 0, y || 0, z || 0);
+    this.retrogradeLight = light;
+    this.lights.push(light);
+    return light;
+  }
+  createDockingLight(x, y, z) {
+    var light = new THREE.SpotLight(2293606, 2, 40, Math.PI / 6, 0.3, 1.5);
+    light.position.set(x || 0, y || 0, z || 0);
+    this.dockingLight = light;
+    this.lights.push(light);
+    return light;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.engineLights.length; i++) {
+      var flicker = 0.8 + Math.sin(this.time * 30 + i) * 0.2 + Math.random() * 0.1;
+      this.engineLights[i].intensity = 3 * flicker;
+    }
+    for (var j = 0; j < this.explosionLights.length; j++) {
+      this.explosionLights[j].intensity *= 1 - dt * 2;
+      if (this.explosionLights[j].intensity < 0.01) this.explosionLights[j].intensity = 0;
+    }
+    if (this.retrogradeLight)
+      this.retrogradeLight.intensity = 2 + Math.sin(this.time * 5) * 0.5;
+    if (this.dockingLight) {
+      var pulse = Math.sin(this.time * 3) * 0.5 + 0.5;
+      this.dockingLight.intensity = 1.5 + pulse * 1;
+    }
+  }
+  dispose() {
+    for (var i = 0; i < this.lights.length; i++) this.lights[i] = null;
+    this.lights = [];
+    this.engineLights = [];
+    this.explosionLights = [];
+    this.disposed = true;
+  }
+  getInfo() {
+    return { type: "DynamicLightingV20", lightCount: this.lights.length, time: this.time };
+  }
+};
+void new DynamicLightingV20();
+var ShadowEnhancerV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.renderer = null;
+    this.softShadowMaterials = [];
+    this.contactShadows = [];
+    this.pcssRadius = 2;
+    this.pcssSamples = 16;
+    this.time = 0;
+  }
+  setRenderer(renderer) {
+    this.renderer = renderer;
+  }
+  setupPCSShadows() {
+    if (!this.renderer) return;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+  createSoftShadow(width, height) {
+    var rt = new THREE.WebGLRenderTarget(width || 512, height || 512, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat
+    });
+    var mat = new THREE.ShaderMaterial({
+      uniforms: {
+        tDiffuse: { value: null },
+        uSpread: { value: this.pcssRadius },
+        uSamples: { value: this.pcssSamples }
+      },
+      vertexShader: [
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vUv = uv;",
+        "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform sampler2D tDiffuse;",
+        "uniform float uSpread;",
+        "uniform int uSamples;",
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vec4 sum = vec4(0.0);",
+        "  float total = 0.0;",
+        "  for (int i = 0; i < 32; i++) {",
+        "    if (i >= uSamples) break;",
+        "    float a = float(i) / float(uSamples) * 6.28318;",
+        "    vec2 off = vec2(cos(a), sin(a)) * uSpread / 512.0;",
+        "    sum += texture2D(tDiffuse, vUv + off);",
+        "    total += 1.0;",
+        "  }",
+        "  gl_FragColor = sum / total;",
+        "}"
+      ].join("\n")
+    });
+    this.softShadowMaterials.push(mat);
+    return { target: rt, material: mat };
+  }
+  createContactShadow(mesh) {
+    var geo = new THREE.PlaneGeometry(10, 10);
+    var mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5, color: 0, depthWrite: false });
+    var plane = new THREE.Mesh(geo, mat);
+    plane.rotation.x = -Math.PI / 2;
+    if (mesh) {
+      plane.position.x = mesh.position.x;
+      plane.position.z = mesh.position.z;
+      plane.position.y = mesh.position.y - 0.01;
+    }
+    this.contactShadows.push(plane);
+    return plane;
+  }
+  createAO(radius, intensity) {
+    var r = radius || 1;
+    var inten = intensity || 1;
+    var mat = new THREE.ShaderMaterial({
+      uniforms: { uRadius: { value: r }, uIntensity: { value: inten } },
+      vertexShader: [
+        "varying vec3 vNormal;",
+        "varying vec3 vPos;",
+        "void main() {",
+        "  vNormal = normalMatrix * normal;",
+        "  vPos = (modelViewMatrix * vec4(position, 1.0)).xyz;",
+        "  gl_Position = projectionMatrix * vec4(vPos, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform float uRadius;",
+        "uniform float uIntensity;",
+        "varying vec3 vNormal;",
+        "varying vec3 vPos;",
+        "void main() {",
+        "  vec3 n = normalize(vNormal);",
+        "  float ao = 1.0 - uIntensity * (1.0 - max(dot(n, vec3(0,1,0)), 0.0)) * uRadius;",
+        "  gl_FragColor = vec4(vec3(ao), 1.0);",
+        "}"
+      ].join("\n")
+    });
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    for (var i = 0; i < this.softShadowMaterials.length; i++) this.softShadowMaterials[i].dispose();
+    for (var j = 0; j < this.contactShadows.length; j++) {
+      if (this.contactShadows[j].geometry) this.contactShadows[j].geometry.dispose();
+      if (this.contactShadows[j].material) this.contactShadows[j].material.dispose();
+    }
+    this.softShadowMaterials = [];
+    this.contactShadows = [];
+    this.disposed = true;
+  }
+  getInfo() {
+    return {
+      type: "ShadowEnhancerV20",
+      softCount: this.softShadowMaterials.length,
+      contactCount: this.contactShadows.length
+    };
+  }
+};
+void new ShadowEnhancerV20();
+var ReflectionEnvV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.cubeCameras = [];
+    this.envMaps = [];
+    this.planarTargets = [];
+    this.ssrMaterial = null;
+    this.time = 0;
+  }
+  createCubeCamera(resolution, near, far) {
+    var res = resolution || 256;
+    var cubeRT = new THREE.WebGLCubeRenderTarget(res, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat
+    });
+    var cubeCam = new THREE.CubeCamera(near || 0.1, far || 1e3, cubeRT);
+    this.cubeCameras.push({ camera: cubeCam, target: cubeRT });
+    return cubeCam;
+  }
+  createEnvMap(scene, renderer) {
+    if (this.cubeCameras.length === 0) return null;
+    var entry = this.cubeCameras[0];
+    entry.camera.update(renderer, scene);
+    var envMap = entry.target.texture;
+    this.envMaps.push(envMap);
+    return envMap;
+  }
+  createPlanarReflection(width, height) {
+    var w = width || 512;
+    var h = height || 512;
+    var rt = new THREE.WebGLRenderTarget(w, h, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat
+    });
+    var mat = new THREE.ShaderMaterial({
+      uniforms: { tReflection: { value: rt.texture }, uOpacity: { value: 0.8 } },
+      vertexShader: [
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vUv = uv;",
+        "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform sampler2D tReflection;",
+        "uniform float uOpacity;",
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vec4 refl = texture2D(tReflection, vec2(vUv.x, 1.0 - vUv.y));",
+        "  gl_FragColor = vec4(refl.rgb, uOpacity);",
+        "}"
+      ].join("\n"),
+      transparent: true
+    });
+    this.planarTargets.push({ target: rt, material: mat });
+    return { target: rt, material: mat };
+  }
+  createSSR() {
+    var mat = new THREE.ShaderMaterial({
+      uniforms: {
+        tDiffuse: { value: null },
+        tNormal: { value: null },
+        tPosition: { value: null },
+        uStep: { value: 0.1 },
+        uMaxSteps: { value: 30 },
+        uThickness: { value: 0.5 }
+      },
+      vertexShader: [
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vUv = uv;",
+        "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform sampler2D tDiffuse;",
+        "uniform sampler2D tNormal;",
+        "uniform sampler2D tPosition;",
+        "uniform float uStep;",
+        "uniform int uMaxSteps;",
+        "uniform float uThickness;",
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vec3 normal = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;",
+        "  vec3 pos = texture2D(tPosition, vUv).xyz;",
+        "  vec3 refl = reflect(normalize(pos), normal);",
+        "  vec2 sampleUv = vUv;",
+        "  float fade = 1.0;",
+        "  for (int i = 0; i < 64; i++) {",
+        "    if (i >= uMaxSteps) break;",
+        "    sampleUv += refl.xy * uStep * 0.01;",
+        "    vec3 curPos = texture2D(tPosition, sampleUv).xyz;",
+        "    float dist = distance(curPos, pos + refl * float(i) * uStep);",
+        "    if (dist < uThickness) {",
+        "      vec4 col = texture2D(tDiffuse, sampleUv);",
+        "      gl_FragColor = vec4(col.rgb * fade, fade);",
+        "      return;",
+        "    }",
+        "    fade *= 0.95;",
+        "  }",
+        "  gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);",
+        "}"
+      ].join("\n"),
+      transparent: true,
+      depthWrite: false
+    });
+    this.ssrMaterial = mat;
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    for (var i = 0; i < this.cubeCameras.length; i++) this.cubeCameras[i].target.dispose();
+    for (var j = 0; j < this.planarTargets.length; j++) {
+      this.planarTargets[j].target.dispose();
+      this.planarTargets[j].material.dispose();
+    }
+    if (this.ssrMaterial) this.ssrMaterial.dispose();
+    this.cubeCameras = [];
+    this.envMaps = [];
+    this.planarTargets = [];
+    this.disposed = true;
+  }
+  getInfo() {
+    return {
+      type: "ReflectionEnvV20",
+      cubeCount: this.cubeCameras.length,
+      planarCount: this.planarTargets.length
+    };
+  }
+};
+void new ReflectionEnvV20();
+var LensFlareV20 = class {
+  constructor() {
+    this.disposed = false;
+    this.flares = [];
+    this.dirtTexture = null;
+    this.godRayMaterial = null;
+    this.streakMaterial = null;
+    this.bloomMaterial = null;
+    this.time = 0;
+  }
+  _createFlareTexture() {
+    var canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 128;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.2, "rgba(255,240,200,0.8)");
+    grad.addColorStop(0.5, "rgba(255,200,100,0.3)");
+    grad.addColorStop(1, "rgba(255,200,100,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 128, 128);
+    var tex = new THREE.CanvasTexture(canvas);
+    return tex;
+  }
+  createSunFlare(x, y, z) {
+    var tex = this._createFlareTexture();
+    var mat = new THREE.SpriteMaterial({
+      map: tex,
+      color: 16772778,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    var sprite = new THREE.Sprite(mat);
+    sprite.position.set(x || 0, y || 0, z || 0);
+    sprite.scale.set(30, 30, 1);
+    this.flares.push(sprite);
+    return sprite;
+  }
+  createLensDirt() {
+    var canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 256;
+    var ctx = canvas.getContext("2d");
+    for (var i = 0; i < 20; i++) {
+      var cx = Math.random() * 256;
+      var cy = Math.random() * 256;
+      var r = 5 + Math.random() * 30;
+      var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      grad.addColorStop(0, "rgba(200,180,150,0.4)");
+      grad.addColorStop(1, "rgba(200,180,150,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    }
+    this.dirtTexture = new THREE.CanvasTexture(canvas);
+    return this.dirtTexture;
+  }
+  createGodRays() {
+    var mat = new THREE.ShaderMaterial({
+      uniforms: {
+        tDiffuse: { value: null },
+        uLightPos: { value: new THREE.Vector2(0.5, 0.5) },
+        uDecay: { value: 0.95 },
+        uExposure: { value: 0.3 },
+        uDensity: { value: 0.9 },
+        uWeight: { value: 0.4 },
+        uSamples: { value: 80 }
+      },
+      vertexShader: [
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vUv = uv;",
+        "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform sampler2D tDiffuse;",
+        "uniform vec2 uLightPos;",
+        "uniform float uDecay;",
+        "uniform float uExposure;",
+        "uniform float uDensity;",
+        "uniform float uWeight;",
+        "uniform int uSamples;",
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vec2 delta = (vUv - uLightPos) * uDensity / float(uSamples);",
+        "  vec2 pos = vUv;",
+        "  vec4 col = texture2D(tDiffuse, pos);",
+        "  float illum = 1.0;",
+        "  for (int i = 0; i < 100; i++) {",
+        "    if (i >= uSamples) break;",
+        "    pos -= delta;",
+        "    vec4 s = texture2D(tDiffuse, pos);",
+        "    s *= illum * uWeight;",
+        "    col += s;",
+        "    illum *= uDecay;",
+        "  }",
+        "  gl_FragColor = col * uExposure;",
+        "}"
+      ].join("\n")
+    });
+    this.godRayMaterial = mat;
+    return mat;
+  }
+  createLightStreaks() {
+    var mat = new THREE.ShaderMaterial({
+      uniforms: {
+        tDiffuse: { value: null },
+        uAngle: { value: 0 },
+        uThreshold: { value: 0.8 },
+        uIntensity: { value: 1 }
+      },
+      vertexShader: [
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vUv = uv;",
+        "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform sampler2D tDiffuse;",
+        "uniform float uAngle;",
+        "uniform float uThreshold;",
+        "uniform float uIntensity;",
+        "varying vec2 vUv;",
+        "void main() {",
+        "  float ca = cos(uAngle);",
+        "  float sa = sin(uAngle);",
+        "  vec4 sum = vec4(0.0);",
+        "  for (int i = -4; i <= 4; i++) {",
+        "    float off = float(i) * 0.005;",
+        "    vec2 d = vec2(ca * off, sa * off);",
+        "    sum += texture2D(tDiffuse, vUv + d);",
+        "  }",
+        "  sum /= 9.0;",
+        "  float bright = max(sum.r, max(sum.g, sum.b));",
+        "  if (bright < uThreshold) sum = vec4(0.0);",
+        "  gl_FragColor = sum * uIntensity;",
+        "}"
+      ].join("\n")
+    });
+    this.streakMaterial = mat;
+    return mat;
+  }
+  createBloomGlow() {
+    var mat = new THREE.ShaderMaterial({
+      uniforms: {
+        tDiffuse: { value: null },
+        uThreshold: { value: 0.7 },
+        uIntensity: { value: 1.5 },
+        uRadius: { value: 4 }
+      },
+      vertexShader: [
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vUv = uv;",
+        "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform sampler2D tDiffuse;",
+        "uniform float uThreshold;",
+        "uniform float uIntensity;",
+        "uniform float uRadius;",
+        "varying vec2 vUv;",
+        "void main() {",
+        "  vec4 center = texture2D(tDiffuse, vUv);",
+        "  float bright = max(center.r, max(center.g, center.b));",
+        "  if (bright < uThreshold) { gl_FragColor = vec4(0.0); return; }",
+        "  vec4 sum = vec4(0.0);",
+        "  float total = 0.0;",
+        "  for (int x = -4; x <= 4; x++) {",
+        "    for (int y = -4; y <= 4; y++) {",
+        "      vec2 off = vec2(float(x), float(y)) * uRadius / 512.0;",
+        "      float w = 1.0 / (1.0 + float(x*x + y*y));",
+        "      sum += texture2D(tDiffuse, vUv + off) * w;",
+        "      total += w;",
+        "    }",
+        "  }",
+        "  gl_FragColor = (sum / total) * uIntensity;",
+        "}"
+      ].join("\n")
+    });
+    this.bloomMaterial = mat;
+    return mat;
+  }
+  update(dt) {
+    this.time += dt;
+    for (var i = 0; i < this.flares.length; i++) {
+      var pulse = 0.9 + Math.sin(this.time * 2 + i) * 0.1;
+      this.flares[i].scale.set(30 * pulse, 30 * pulse, 1);
+    }
+  }
+  dispose() {
+    for (var i = 0; i < this.flares.length; i++) {
+      if (this.flares[i].material) {
+        if (this.flares[i].material.map) this.flares[i].material.map.dispose();
+        this.flares[i].material.dispose();
+      }
+    }
+    if (this.dirtTexture) this.dirtTexture.dispose();
+    if (this.godRayMaterial) this.godRayMaterial.dispose();
+    if (this.streakMaterial) this.streakMaterial.dispose();
+    if (this.bloomMaterial) this.bloomMaterial.dispose();
+    this.flares = [];
+    this.disposed = true;
+  }
+  getInfo() {
+    return { type: "LensFlareV20", flareCount: this.flares.length, time: this.time };
+  }
+};
+void new LensFlareV20();
 
 
 // === entities.ts ===
