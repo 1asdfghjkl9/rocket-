@@ -365056,6 +365056,2649 @@ class CosmicWebRenderer {
   const _i405d = new QualificationTestV21("I405D", 5148570);
   const _i405e = new AcceptanceTestV21("I405E", 6265515);
 }
+var _nmNoise2D = function(x, y) {
+  var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+  return (n - Math.floor(n)) * 2 - 1;
+};
+var _nmSmoothNoise = function(x, y) {
+  var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+  var a = _nmNoise2D(ix, iy), b = _nmNoise2D(ix + 1, iy);
+  var c = _nmNoise2D(ix, iy + 1), d = _nmNoise2D(ix + 1, iy + 1);
+  var ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+};
+var _nmFbm = function(x, y, octaves, persistence) {
+  var val = 0, amp = 1, freq = 1, maxVal = 0;
+  for (var i = 0; i < octaves; i++) {
+    val += _nmSmoothNoise(x * freq, y * freq) * amp;
+    maxVal += amp;
+    amp *= persistence;
+    freq *= 2;
+  }
+  return val / maxVal;
+};
+var _nmHeightToNormal = function(heightData, size2, strength, ctx) {
+  var nd2 = ctx.createImageData(size2, size2), h = heightData.data, n = nd2.data;
+  for (var y = 0; y < size2; y++) {
+    for (var x = 0; x < size2; x++) {
+      var xL = h[(y * size2 + Math.max(0, x - 1)) * 4], xR = h[(y * size2 + Math.min(size2 - 1, x + 1)) * 4];
+      var yU = h[(Math.max(0, y - 1) * size2 + x) * 4], yD = h[(Math.min(size2 - 1, y + 1) * size2 + x) * 4];
+      var dx = (xR - xL) * strength, dy = (yD - yU) * strength, dz = 128;
+      var len = Math.sqrt(dx * dx + dy * dy + dz * dz), idx = (y * size2 + x) * 4;
+      n[idx] = Math.max(0, Math.min(255, (dx / len + 1) * 127.5));
+      n[idx + 1] = Math.max(0, Math.min(255, (dy / len + 1) * 127.5));
+      n[idx + 2] = Math.max(0, Math.min(255, (dz / len + 1) * 127.5));
+      n[idx + 3] = 255;
+    }
+  }
+  return nd2;
+};
+var _nmCreateTex = function(canvas, ctx, nd2) {
+  ctx.putImageData(nd2, 0, 0);
+  var tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.flipY = false;
+  return tex;
+};
+var RockNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+    this.disposed = false;
+    this.time = 0;
+    this.textures = [];
+  }
+  _makeHeightMap(scale, octaves, persistence) {
+    var ctx = this.ctx, imgData = ctx.createImageData(this.size, this.size), data = imgData.data;
+    for (var y = 0; y < this.size; y++) {
+      for (var x = 0; x < this.size; x++) {
+        var val = _nmFbm(x / this.size * scale, y / this.size * scale, octaves, persistence);
+        var h = Math.max(0, Math.min(255, (val + 1) * 127.5));
+        var idx = (y * this.size + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    return imgData;
+  }
+  generateCraterNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numCraters = 8 + Math.floor(Math.random() * 6), craters = [];
+    for (var i = 0; i < numCraters; i++) {
+      craters.push({
+        x: Math.random() * size2,
+        y: Math.random() * size2,
+        r: 20 + Math.random() * 60,
+        depth: 0.4 + Math.random() * 0.6
+      });
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128;
+        for (var c = 0; c < craters.length; c++) {
+          var cr = craters[c], dx = x - cr.x, dy = y - cr.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < cr.r) {
+            var t = dist / cr.r;
+            if (t < 0.7) {
+              h += -cr.depth * (1 - t / 0.7) * 80;
+            } else {
+              h += cr.depth * (t - 0.7) / 0.3 * 40;
+            }
+          }
+        }
+        h += _nmFbm(x / 20, y / 20, 4, 0.5) * 15;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateRockFissureNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var baseData = this._makeHeightMap(8, 5, 0.5).data;
+    var numFissures = 5 + Math.floor(Math.random() * 4), fissures = [];
+    for (var f = 0; f < numFissures; f++) {
+      var points = [], sx = Math.random() * size2, sy = Math.random() * size2;
+      var angle = Math.random() * Math.PI * 2;
+      var segments = 10 + Math.floor(Math.random() * 10);
+      for (var s = 0; s <= segments; s++) {
+        var t = s / segments;
+        var px = sx + Math.cos(angle) * t * size2 * 0.8 + (Math.random() - 0.5) * 30;
+        var py = sy + Math.sin(angle) * t * size2 * 0.8 + (Math.random() - 0.5) * 30;
+        points.push({ x: px, y: py });
+      }
+      fissures.push({ points, width: 3 + Math.random() * 5 });
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = baseData[(y * size2 + x) * 4];
+        for (var fi = 0; fi < fissures.length; fi++) {
+          var fissure = fissures[fi];
+          for (var p = 0; p < fissure.points.length - 1; p++) {
+            var p1 = fissure.points[p], p2 = fissure.points[p + 1];
+            var ddx = p2.x - p1.x, ddy = p2.y - p1.y, lenSq = ddx * ddx + ddy * ddy;
+            if (lenSq < 1e-3) continue;
+            var tt = ((x - p1.x) * ddx + (y - p1.y) * ddy) / lenSq;
+            tt = Math.max(0, Math.min(1, tt));
+            var cx = p1.x + ddx * tt, cy = p1.y + ddy * tt;
+            var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+            if (dist < fissure.width) {
+              h -= (1 - dist / fissure.width) * 60;
+            }
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2.5, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateWeatheringNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var v1 = _nmFbm(x / 30, y / 30, 4, 0.5);
+        var v2 = _nmFbm(x / 8, y / 8, 3, 0.6) * 0.5;
+        var v3 = _nmFbm(x / 3, y / 3, 2, 0.4) * 0.25;
+        var h = (v1 + v2 + v3 + 1.75) / 3.5 * 255;
+        var ang = Math.atan2(y - size2 / 2, x - size2 / 2);
+        h += Math.abs(Math.sin(ang * 6)) * 20;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1.5, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.textures.length; i++) {
+      if (this.textures[i]) this.textures[i].dispose();
+    }
+    this.textures = [];
+  }
+  getInfo() {
+    return { type: "RockNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
+  }
+};
+void new RockNormalTexGenV20();
+var MetalNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+    this.disposed = false;
+    this.time = 0;
+    this.textures = [];
+  }
+  generateBrushedMetalNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var dirAngle = Math.random() * Math.PI, dirX = Math.cos(dirAngle), dirY = Math.sin(dirAngle);
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var proj = x * dirX + y * dirY;
+        var h = 128 + _nmFbm(proj / 5, 0, 4, 0.5) * 30;
+        h += _nmFbm(x / 50, y / 50, 3, 0.4) * 10;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateRivetNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var spacing = 48, rivetR = 10;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128 + _nmFbm(x / 40, y / 40, 3, 0.5) * 8;
+        var gx = Math.round(x / spacing) * spacing, gy = Math.round(y / spacing) * spacing;
+        var dx = x - gx, dy = y - gy, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < rivetR) {
+          h += Math.cos(dist / rivetR * Math.PI * 0.5) * 50;
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateWeldSeamNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var centerY = size2 / 2;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128 + _nmFbm(x / 40, y / 40, 4, 0.5) * 10;
+        var distFromCenter = Math.abs(y - centerY);
+        var seamWidth = 15 + Math.sin(x / 20) * 5;
+        if (distFromCenter < seamWidth) {
+          h += Math.cos(distFromCenter / seamWidth * Math.PI * 0.5) * 60;
+        }
+        h += _nmFbm(x / 10, y / 10, 3, 0.4) * 5;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2.5, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateCorrosionNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numPits = 30 + Math.floor(Math.random() * 20), pits = [];
+    for (var i = 0; i < numPits; i++) {
+      pits.push({
+        x: Math.random() * size2,
+        y: Math.random() * size2,
+        r: 5 + Math.random() * 15,
+        depth: 20 + Math.random() * 40
+      });
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128 + _nmFbm(x / 15, y / 15, 5, 0.5) * 25;
+        for (var p = 0; p < pits.length; p++) {
+          var pit = pits[p], dx = x - pit.x, dy = y - pit.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < pit.r) {
+            h -= (1 - dist / pit.r) * pit.depth;
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.textures.length; i++) {
+      if (this.textures[i]) this.textures[i].dispose();
+    }
+    this.textures = [];
+  }
+  getInfo() {
+    return { type: "MetalNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
+  }
+};
+void new MetalNormalTexGenV20();
+var IceNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+    this.disposed = false;
+    this.time = 0;
+    this.textures = [];
+  }
+  generateIceCrackNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numCracks = 4 + Math.floor(Math.random() * 4), cracks = [];
+    for (var c = 0; c < numCracks; c++) {
+      var branches = [], sx = Math.random() * size2, sy = Math.random() * size2;
+      var numBranches = 3 + Math.floor(Math.random() * 4);
+      for (var b = 0; b < numBranches; b++) {
+        var angle = b / numBranches * Math.PI * 2 + Math.random() * 0.5;
+        var length2 = 80 + Math.random() * 120;
+        var segs = 8 + Math.floor(Math.random() * 6), pts = [];
+        for (var s = 0; s <= segs; s++) {
+          var t = s / segs;
+          var px = sx + Math.cos(angle) * length2 * t + (Math.random() - 0.5) * 15;
+          var py = sy + Math.sin(angle) * length2 * t + (Math.random() - 0.5) * 15;
+          pts.push({ x: px, y: py });
+        }
+        branches.push({ pts, width: 2 + Math.random() * 3 });
+      }
+      cracks.push(branches);
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 140 + _nmFbm(x / 25, y / 25, 3, 0.4) * 10;
+        for (var ci = 0; ci < cracks.length; ci++) {
+          var brs = cracks[ci];
+          for (var bi = 0; bi < brs.length; bi++) {
+            var pts = brs[bi].pts, w = brs[bi].width;
+            for (var p = 0; p < pts.length - 1; p++) {
+              var p1 = pts[p], p2 = pts[p + 1];
+              var ddx = p2.x - p1.x, ddy = p2.y - p1.y, lenSq = ddx * ddx + ddy * ddy;
+              if (lenSq < 1e-3) continue;
+              var tt = ((x - p1.x) * ddx + (y - p1.y) * ddy) / lenSq;
+              tt = Math.max(0, Math.min(1, tt));
+              var cx = p1.x + ddx * tt, cy = p1.y + ddy * tt;
+              var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+              if (dist < w) {
+                h -= (1 - dist / w) * 50;
+              }
+            }
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateFrostNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var v1 = _nmFbm(x / 12, y / 12, 5, 0.55);
+        var v2 = Math.abs(_nmFbm(x / 6, y / 6, 3, 0.5)) * 0.5;
+        var h = 128 + (v1 + v2) * 30;
+        var ang = Math.atan2(y - size2 / 2, x - size2 / 2);
+        h += Math.abs(Math.sin(ang * 12 + _nmFbm(x / 30, y / 30, 2, 0.3) * 3)) * 15;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1.8, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateIceCrystalNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numCrystals = 6 + Math.floor(Math.random() * 5), crystals = [];
+    for (var i = 0; i < numCrystals; i++) {
+      crystals.push({
+        x: Math.random() * size2,
+        y: Math.random() * size2,
+        r: 30 + Math.random() * 50,
+        rot: Math.random() * Math.PI
+      });
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128 + _nmFbm(x / 20, y / 20, 4, 0.4) * 8;
+        for (var c = 0; c < crystals.length; c++) {
+          var cr = crystals[c], dx = x - cr.x, dy = y - cr.y;
+          var rx = dx * Math.cos(cr.rot) + dy * Math.sin(cr.rot);
+          var ry = -dx * Math.sin(cr.rot) + dy * Math.cos(cr.rot);
+          var dist = Math.sqrt(rx * rx + ry * ry);
+          if (dist < cr.r) {
+            var ang = Math.atan2(ry, rx);
+            h += Math.abs(Math.sin(ang * 3)) * (1 - dist / cr.r) * 40;
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2.2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateSnowDriftNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var windDir = Math.random() * Math.PI * 2;
+    var wdx = Math.cos(windDir), wdy = Math.sin(windDir);
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var proj = x * wdx + y * wdy, perp = x * wdy - y * wdx;
+        var v1 = _nmFbm(proj / 40, perp / 40, 4, 0.5);
+        var v2 = _nmFbm(x / 100, y / 100, 3, 0.4) * 0.3;
+        var h = 128 + (v1 + v2) * 20;
+        h += Math.abs(_nmFbm(x / 8, y / 8, 2, 0.3)) * 5;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.textures.length; i++) {
+      if (this.textures[i]) this.textures[i].dispose();
+    }
+    this.textures = [];
+  }
+  getInfo() {
+    return { type: "IceNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
+  }
+};
+void new IceNormalTexGenV20();
+var LavaNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+    this.disposed = false;
+    this.time = 0;
+    this.textures = [];
+  }
+  generateLavaFlowNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var flowAngle = Math.random() * Math.PI, fx = Math.cos(flowAngle), fy = Math.sin(flowAngle);
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var proj = x * fx + y * fy, perp = x * fy - y * fx;
+        var v1 = _nmFbm(proj / 60, perp / 15, 5, 0.55);
+        var v2 = _nmFbm(proj / 20, perp / 8, 3, 0.4) * 0.4;
+        var h = 128 + (v1 + v2) * 35;
+        h += Math.sin(proj / 25 + _nmFbm(x / 40, y / 40, 2, 0.3) * 5) * 15;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1.5, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateLavaBubbleNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numBubbles = 15 + Math.floor(Math.random() * 15), bubbles = [];
+    for (var i = 0; i < numBubbles; i++) {
+      bubbles.push({
+        x: Math.random() * size2,
+        y: Math.random() * size2,
+        r: 10 + Math.random() * 35,
+        height: 30 + Math.random() * 50
+      });
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128 + _nmFbm(x / 20, y / 20, 4, 0.5) * 12;
+        for (var b = 0; b < bubbles.length; b++) {
+          var bub = bubbles[b], dx = x - bub.x, dy = y - bub.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < bub.r) {
+            h += Math.sin(dist / bub.r * Math.PI) * bub.height;
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateSolidifiedLavaNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numCracks = 6 + Math.floor(Math.random() * 5), crackLines = [];
+    for (var c = 0; c < numCracks; c++) {
+      var pts = [], cx = Math.random() * size2, cy = Math.random() * size2;
+      var segs = 12 + Math.floor(Math.random() * 8);
+      var ang = Math.random() * Math.PI * 2;
+      for (var s = 0; s <= segs; s++) {
+        var t = s / segs;
+        var px = cx + Math.cos(ang) * t * size2 * 0.7 + (Math.random() - 0.5) * 25;
+        var py = cy + Math.sin(ang) * t * size2 * 0.7 + (Math.random() - 0.5) * 25;
+        pts.push({ x: px, y: py });
+      }
+      crackLines.push({ pts, width: 4 + Math.random() * 4 });
+    }
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var h = 128 + _nmFbm(x / 18, y / 18, 5, 0.5) * 20;
+        for (var ci = 0; ci < crackLines.length; ci++) {
+          var cl = crackLines[ci];
+          for (var p = 0; p < cl.pts.length - 1; p++) {
+            var p1 = cl.pts[p], p2 = cl.pts[p + 1];
+            var ddx = p2.x - p1.x, ddy = p2.y - p1.y, lenSq = ddx * ddx + ddy * ddy;
+            if (lenSq < 1e-3) continue;
+            var tt = ((x - p1.x) * ddx + (y - p1.y) * ddy) / lenSq;
+            tt = Math.max(0, Math.min(1, tt));
+            var nx = p1.x + ddx * tt, ny = p1.y + ddy * tt;
+            var dist = Math.sqrt((x - nx) * (x - nx) + (y - ny) * (y - ny));
+            if (dist < cl.width) {
+              h -= (1 - dist / cl.width) * 55;
+            }
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2.2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateCraterNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var cx = size2 / 2, cy = size2 / 2, craterR = size2 * 0.35;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy);
+        var h = 128 + _nmFbm(x / 25, y / 25, 4, 0.5) * 15;
+        if (dist < craterR) {
+          var t = dist / craterR;
+          if (t < 0.6) {
+            h -= (1 - t / 0.6) * 80;
+          } else {
+            h += Math.sin((t - 0.6) / 0.4 * Math.PI) * 50;
+          }
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2.5, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.textures.length; i++) {
+      if (this.textures[i]) this.textures[i].dispose();
+    }
+    this.textures = [];
+  }
+  getInfo() {
+    return { type: "LavaNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
+  }
+};
+void new LavaNormalTexGenV20();
+var GasGiantNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+    this.disposed = false;
+    this.time = 0;
+    this.textures = [];
+  }
+  generateStripeNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var numBands = 8 + Math.floor(Math.random() * 6);
+    for (var y = 0; y < size2; y++) {
+      var bandPos = y / size2 * numBands;
+      for (var x = 0; x < size2; x++) {
+        var v1 = _nmFbm(x / 80, bandPos, 4, 0.5);
+        var v2 = _nmFbm(x / 20, y / 8, 3, 0.4) * 0.3;
+        var h = 128 + (v1 + v2) * 25;
+        h += Math.sin(y / 15 + _nmFbm(x / 50, y / 50, 2, 0.3) * 4) * 8;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1.2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateStormNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var stormCx = size2 * (0.3 + Math.random() * 0.4), stormCy = size2 * (0.3 + Math.random() * 0.4);
+    var stormR = size2 * (0.2 + Math.random() * 0.15);
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var dx = x - stormCx, dy = y - stormCy, dist = Math.sqrt(dx * dx + dy * dy);
+        var h = 128 + _nmFbm(x / 30, y / 30, 4, 0.5) * 15;
+        if (dist < stormR) {
+          var t = dist / stormR, ang = Math.atan2(dy, dx);
+          h += Math.sin(ang * 4 + t * 8) * (1 - t) * 30;
+          h += (1 - t) * 20;
+        }
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateVortexNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    var cx = size2 / 2, cy = size2 / 2, maxR = size2 * 0.45;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy);
+        var ang = Math.atan2(dy, dx), h = 128;
+        if (dist < maxR) {
+          var t = dist / maxR;
+          h += Math.sin(ang * 6 + t * 15) * (1 - t) * 35;
+          h += _nmFbm(ang * 3, t * 5, 4, 0.5) * 20 * (1 - t);
+        }
+        h += _nmFbm(x / 40, y / 40, 3, 0.4) * 8;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 2, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  generateTurbulenceNormal() {
+    var size2 = this.size, ctx = this.ctx;
+    var imgData = ctx.createImageData(size2, size2), data = imgData.data;
+    for (var y = 0; y < size2; y++) {
+      for (var x = 0; x < size2; x++) {
+        var v1 = _nmFbm(x / 25, y / 25, 6, 0.6);
+        var v2 = _nmFbm(x / 10, y / 10, 4, 0.5) * 0.4;
+        var v3 = _nmFbm(x / 4, y / 4, 2, 0.3) * 0.15;
+        var h = 128 + (v1 + v2 + v3) * 28;
+        var curl = Math.sin(x / 30 + _nmFbm(x / 60, y / 60, 2, 0.3) * 3);
+        curl *= Math.cos(y / 30 + _nmFbm(x / 60, y / 60, 2, 0.3) * 3);
+        h += curl * 12;
+        h = Math.max(0, Math.min(255, h));
+        var idx = (y * size2 + x) * 4;
+        data[idx] = h;
+        data[idx + 1] = h;
+        data[idx + 2] = h;
+        data[idx + 3] = 255;
+      }
+    }
+    var tex = _nmCreateTex(this.canvas, ctx, _nmHeightToNormal(imgData, size2, 1.5, ctx));
+    this.textures.push(tex);
+    return tex;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.textures.length; i++) {
+      if (this.textures[i]) this.textures[i].dispose();
+    }
+    this.textures = [];
+  }
+  getInfo() {
+    return { type: "GasGiantNormalTexGenV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
+  }
+};
+void new GasGiantNormalTexGenV20();
+var NormalTexBlenderV20 = class {
+  constructor() {
+    this.size = 512;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+    this.disposed = false;
+    this.time = 0;
+    this.textures = [];
+  }
+  _readTexData(tex, size2) {
+    return tex.image.getContext("2d").getImageData(0, 0, size2, size2).data;
+  }
+  blendNormal(tex1, tex2, factor) {
+    var size2 = this.size, ctx = this.ctx;
+    var d1 = this._readTexData(tex1, size2), d2 = this._readTexData(tex2, size2);
+    var imgData = ctx.createImageData(size2, size2), r = imgData.data;
+    for (var i = 0; i < r.length; i += 4) {
+      r[i] = d1[i] * (1 - factor) + d2[i] * factor;
+      r[i + 1] = d1[i + 1] * (1 - factor) + d2[i + 1] * factor;
+      r[i + 2] = d1[i + 2] * (1 - factor) + d2[i + 2] * factor;
+      r[i + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.flipY = false;
+    this.textures.push(tex);
+    return tex;
+  }
+  addNormal(tex1, tex2) {
+    var size2 = this.size, ctx = this.ctx;
+    var d1 = this._readTexData(tex1, size2), d2 = this._readTexData(tex2, size2);
+    var imgData = ctx.createImageData(size2, size2), r = imgData.data;
+    for (var i = 0; i < r.length; i += 4) {
+      var rx = d1[i] - 128 + (d2[i] - 128) + 128;
+      var ry = d1[i + 1] - 128 + (d2[i + 1] - 128) + 128;
+      var rz = Math.max(d1[i + 2], d2[i + 2]);
+      var len = Math.sqrt((rx - 128) * (rx - 128) + (ry - 128) * (ry - 128) + (rz - 128) * (rz - 128));
+      if (len < 1e-3) len = 1;
+      r[i] = Math.max(0, Math.min(255, (rx - 128) / len * 127.5 + 127.5));
+      r[i + 1] = Math.max(0, Math.min(255, (ry - 128) / len * 127.5 + 127.5));
+      r[i + 2] = Math.max(0, Math.min(255, (rz - 128) / len * 127.5 + 127.5));
+      r[i + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.flipY = false;
+    this.textures.push(tex);
+    return tex;
+  }
+  mixNormal(tex1, tex2, factor) {
+    var size2 = this.size, ctx = this.ctx;
+    var d1 = this._readTexData(tex1, size2), d2 = this._readTexData(tex2, size2);
+    var imgData = ctx.createImageData(size2, size2), r = imgData.data;
+    var f2 = factor * factor * (3 - 2 * factor);
+    for (var i = 0; i < r.length; i += 4) {
+      r[i] = d1[i] * (1 - f2) + d2[i] * f2;
+      r[i + 1] = d1[i + 1] * (1 - f2) + d2[i + 1] * f2;
+      r[i + 2] = d1[i + 2] * (1 - f2) + d2[i + 2] * f2;
+      r[i + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.flipY = false;
+    this.textures.push(tex);
+    return tex;
+  }
+  maskNormal(tex1, tex2, maskTex) {
+    var size2 = this.size, ctx = this.ctx;
+    var d1 = this._readTexData(tex1, size2), d2 = this._readTexData(tex2, size2);
+    var dm = this._readTexData(maskTex, size2);
+    var imgData = ctx.createImageData(size2, size2), r = imgData.data;
+    for (var i = 0; i < r.length; i += 4) {
+      var mv = dm[i] / 255;
+      r[i] = d1[i] * (1 - mv) + d2[i] * mv;
+      r[i + 1] = d1[i + 1] * (1 - mv) + d2[i + 1] * mv;
+      r[i + 2] = d1[i + 2] * (1 - mv) + d2[i + 2] * mv;
+      r[i + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.flipY = false;
+    this.textures.push(tex);
+    return tex;
+  }
+  update(dt) {
+    this.time += dt;
+  }
+  dispose() {
+    this.disposed = true;
+    for (var i = 0; i < this.textures.length; i++) {
+      if (this.textures[i]) this.textures[i].dispose();
+    }
+    this.textures = [];
+  }
+  getInfo() {
+    return { type: "NormalTexBlenderV20", size: this.size, disposed: this.disposed, textureCount: this.textures.length };
+  }
+};
+void new NormalTexBlenderV20();
+var EarthLikeNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.strength = 2;
+    this.canvas = null;
+    this.ctx = null;
+    this._initCanvas();
+    this.disposed = false;
+  }
+  _initCanvas() {
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+  }
+  _noise2D(x, y) {
+    var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  _smoothNoise(x, y, scale) {
+    var x1 = Math.floor(x * scale), y1 = Math.floor(y * scale);
+    var dx = x * scale - x1, dy = y * scale - y1;
+    var n00 = this._noise2D(x1, y1), n10 = this._noise2D(x1 + 1, y1);
+    var n01 = this._noise2D(x1, y1 + 1), n11 = this._noise2D(x1 + 1, y1 + 1);
+    var sx = dx * dx * (3 - 2 * dx), sy = dy * dy * (3 - 2 * dy);
+    var nx0 = n00 * (1 - sx) + n10 * sx;
+    var nx1 = n01 * (1 - sx) + n11 * sx;
+    return nx0 * (1 - sy) + nx1 * sy;
+  }
+  _perlinNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      total += this._smoothNoise(x, y, frequency) * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _ridgedNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      var n = this._smoothNoise(x, y, frequency);
+      n = 1 - Math.abs(2 * n - 1);
+      total += n * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _heightToNormal(heightMap, strength) {
+    var s = this.size;
+    var normalData2 = this.ctx.createImageData(s, s);
+    var data = normalData2.data;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var xl = (x - 1 + s) % s, xr = (x + 1) % s;
+        var yu = (y - 1 + s) % s, yd = (y + 1) % s;
+        var hL = heightMap[y * s + xl], hR = heightMap[y * s + xr];
+        var hU = heightMap[yu * s + x], hD = heightMap[yd * s + x];
+        var dx = (hR - hL) * strength, dy = (hD - hU) * strength;
+        var dz = 1;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var idx = (y * s + x) * 4;
+        data[idx] = (dx / len * 0.5 + 0.5) * 255;
+        data[idx + 1] = (dy / len * 0.5 + 0.5) * 255;
+        data[idx + 2] = (dz / len * 0.5 + 0.5) * 255;
+        data[idx + 3] = 255;
+      }
+    }
+    return normalData2;
+  }
+  _createTexture(imageData) {
+    this.ctx.putImageData(imageData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  generateContinentNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = this._perlinNoise(x / s * 8, y / s * 8, 6, 0.5, 2);
+        heightMap[y * s + x] = h < 0.45 ? 0.45 : h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength));
+  }
+  generateOceanWaveNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var nx = x / s * 16, ny = y / s * 16;
+        var h = this._perlinNoise(nx, ny, 4, 0.6, 2);
+        h += 0.3 * Math.sin(nx * 3) * Math.cos(ny * 3);
+        heightMap[y * s + x] = h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.5));
+  }
+  generateCoastlineNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = this._perlinNoise(x / s * 12, y / s * 12, 5, 0.5, 2);
+        var edge = Math.abs(h - 0.5);
+        heightMap[y * s + x] = 0.5 + (h - 0.5) * (1 - Math.min(edge * 4, 1) * 0.5);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 0.8));
+  }
+  generateMountainRangeNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._ridgedNoise(x / s * 10, y / s * 10, 6, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 2.5));
+  }
+  update(dt) {
+  }
+  dispose() {
+    this.disposed = true;
+    this.canvas = null;
+    this.ctx = null;
+  }
+  getInfo() {
+    return { type: "EarthLikeNormalTexGenV20", size: this.size, strength: this.strength };
+  }
+};
+void new EarthLikeNormalTexGenV20();
+var DesertNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.strength = 2;
+    this.canvas = null;
+    this.ctx = null;
+    this._initCanvas();
+    this.disposed = false;
+  }
+  _initCanvas() {
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+  }
+  _noise2D(x, y) {
+    var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  _smoothNoise(x, y, scale) {
+    var x1 = Math.floor(x * scale), y1 = Math.floor(y * scale);
+    var dx = x * scale - x1, dy = y * scale - y1;
+    var n00 = this._noise2D(x1, y1), n10 = this._noise2D(x1 + 1, y1);
+    var n01 = this._noise2D(x1, y1 + 1), n11 = this._noise2D(x1 + 1, y1 + 1);
+    var sx = dx * dx * (3 - 2 * dx), sy = dy * dy * (3 - 2 * dy);
+    var nx0 = n00 * (1 - sx) + n10 * sx;
+    var nx1 = n01 * (1 - sx) + n11 * sx;
+    return nx0 * (1 - sy) + nx1 * sy;
+  }
+  _perlinNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      total += this._smoothNoise(x, y, frequency) * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _worleyNoise(x, y, cellSize) {
+    var minDist = 1;
+    var cellX = Math.floor(x / cellSize), cellY = Math.floor(y / cellSize);
+    for (var dx = -1; dx <= 1; dx++) {
+      for (var dy = -1; dy <= 1; dy++) {
+        var px = (cellX + dx) * cellSize + this._noise2D(cellX + dx + 31, cellY + dy + 17) * cellSize;
+        var py = (cellY + dy) * cellSize + this._noise2D(cellX + dx + 71, cellY + dy + 53) * cellSize;
+        var dist = Math.sqrt((x - px) * (x - px) + (y - py) * (y - py));
+        if (dist < minDist) {
+          minDist = dist;
+        }
+      }
+    }
+    return minDist / cellSize;
+  }
+  _heightToNormal(heightMap, strength) {
+    var s = this.size;
+    var normalData2 = this.ctx.createImageData(s, s);
+    var data = normalData2.data;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var xl = (x - 1 + s) % s, xr = (x + 1) % s;
+        var yu = (y - 1 + s) % s, yd = (y + 1) % s;
+        var hL = heightMap[y * s + xl], hR = heightMap[y * s + xr];
+        var hU = heightMap[yu * s + x], hD = heightMap[yd * s + x];
+        var dx = (hR - hL) * strength, dy = (hD - hU) * strength;
+        var dz = 1;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var idx = (y * s + x) * 4;
+        data[idx] = (dx / len * 0.5 + 0.5) * 255;
+        data[idx + 1] = (dy / len * 0.5 + 0.5) * 255;
+        data[idx + 2] = (dz / len * 0.5 + 0.5) * 255;
+        data[idx + 3] = 255;
+      }
+    }
+    return normalData2;
+  }
+  _createTexture(imageData) {
+    this.ctx.putImageData(imageData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  generateDuneNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = Math.sin(x / s * 12) * 0.5 + 0.5;
+        h += this._perlinNoise(x / s * 6, y / s * 6, 4, 0.5, 2) * 0.3;
+        heightMap[y * s + x] = h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.2));
+  }
+  generateWindErosionNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._perlinNoise(x / s * 20, y / s * 4, 5, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1));
+  }
+  generateCrackedGroundNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var w = this._worleyNoise(x / s, y / s, 0.08);
+        var h = 1 - Math.min(w * 3, 1);
+        heightMap[y * s + x] = Math.pow(h, 0.5);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 2));
+  }
+  generateSandstormNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = Math.abs(this._perlinNoise(x / s * 14, y / s * 14, 5, 0.6, 2) - 0.5) * 2;
+        heightMap[y * s + x] = h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.5));
+  }
+  update(dt) {
+  }
+  dispose() {
+    this.disposed = true;
+    this.canvas = null;
+    this.ctx = null;
+  }
+  getInfo() {
+    return { type: "DesertNormalTexGenV20", size: this.size, strength: this.strength };
+  }
+};
+void new DesertNormalTexGenV20();
+var FrozenNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.strength = 2;
+    this.canvas = null;
+    this.ctx = null;
+    this._initCanvas();
+    this.disposed = false;
+  }
+  _initCanvas() {
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+  }
+  _noise2D(x, y) {
+    var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  _smoothNoise(x, y, scale) {
+    var x1 = Math.floor(x * scale), y1 = Math.floor(y * scale);
+    var dx = x * scale - x1, dy = y * scale - y1;
+    var n00 = this._noise2D(x1, y1), n10 = this._noise2D(x1 + 1, y1);
+    var n01 = this._noise2D(x1, y1 + 1), n11 = this._noise2D(x1 + 1, y1 + 1);
+    var sx = dx * dx * (3 - 2 * dx), sy = dy * dy * (3 - 2 * dy);
+    var nx0 = n00 * (1 - sx) + n10 * sx;
+    var nx1 = n01 * (1 - sx) + n11 * sx;
+    return nx0 * (1 - sy) + nx1 * sy;
+  }
+  _perlinNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      total += this._smoothNoise(x, y, frequency) * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _heightToNormal(heightMap, strength) {
+    var s = this.size;
+    var normalData2 = this.ctx.createImageData(s, s);
+    var data = normalData2.data;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var xl = (x - 1 + s) % s, xr = (x + 1) % s;
+        var yu = (y - 1 + s) % s, yd = (y + 1) % s;
+        var hL = heightMap[y * s + xl], hR = heightMap[y * s + xr];
+        var hU = heightMap[yu * s + x], hD = heightMap[yd * s + x];
+        var dx = (hR - hL) * strength, dy = (hD - hU) * strength;
+        var dz = 1;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var idx = (y * s + x) * 4;
+        data[idx] = (dx / len * 0.5 + 0.5) * 255;
+        data[idx + 1] = (dy / len * 0.5 + 0.5) * 255;
+        data[idx + 2] = (dz / len * 0.5 + 0.5) * 255;
+        data[idx + 3] = 255;
+      }
+    }
+    return normalData2;
+  }
+  _createTexture(imageData) {
+    this.ctx.putImageData(imageData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  generateGlacierNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._perlinNoise(x / s * 4, y / s * 4, 4, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 0.6));
+  }
+  generatePermafrostCrackNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = this._perlinNoise(x / s * 10, y / s * 10, 4, 0.5, 2);
+        var crack = Math.abs(h - 0.5);
+        heightMap[y * s + x] = crack < 0.04 ? 0.1 : 1;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 2));
+  }
+  generateIceCapNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    var cx = s * 0.5, cy = s * 0.5;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (s * 0.5);
+        var h = this._perlinNoise(x / s * 6, y / s * 6, 4, 0.5, 2);
+        heightMap[y * s + x] = h * (1 - dist * 0.5);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1));
+  }
+  generateFreezeThawNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._perlinNoise(x / s * 18, y / s * 18, 5, 0.6, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.3));
+  }
+  update(dt) {
+  }
+  dispose() {
+    this.disposed = true;
+    this.canvas = null;
+    this.ctx = null;
+  }
+  getInfo() {
+    return { type: "FrozenNormalTexGenV20", size: this.size, strength: this.strength };
+  }
+};
+void new FrozenNormalTexGenV20();
+var VolcanicNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.strength = 2;
+    this.canvas = null;
+    this.ctx = null;
+    this._initCanvas();
+    this.disposed = false;
+  }
+  _initCanvas() {
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+  }
+  _noise2D(x, y) {
+    var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  _smoothNoise(x, y, scale) {
+    var x1 = Math.floor(x * scale), y1 = Math.floor(y * scale);
+    var dx = x * scale - x1, dy = y * scale - y1;
+    var n00 = this._noise2D(x1, y1), n10 = this._noise2D(x1 + 1, y1);
+    var n01 = this._noise2D(x1, y1 + 1), n11 = this._noise2D(x1 + 1, y1 + 1);
+    var sx = dx * dx * (3 - 2 * dx), sy = dy * dy * (3 - 2 * dy);
+    var nx0 = n00 * (1 - sx) + n10 * sx;
+    var nx1 = n01 * (1 - sx) + n11 * sx;
+    return nx0 * (1 - sy) + nx1 * sy;
+  }
+  _perlinNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      total += this._smoothNoise(x, y, frequency) * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _ridgedNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      var n = this._smoothNoise(x, y, frequency);
+      n = 1 - Math.abs(2 * n - 1);
+      total += n * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _heightToNormal(heightMap, strength) {
+    var s = this.size;
+    var normalData2 = this.ctx.createImageData(s, s);
+    var data = normalData2.data;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var xl = (x - 1 + s) % s, xr = (x + 1) % s;
+        var yu = (y - 1 + s) % s, yd = (y + 1) % s;
+        var hL = heightMap[y * s + xl], hR = heightMap[y * s + xr];
+        var hU = heightMap[yu * s + x], hD = heightMap[yd * s + x];
+        var dx = (hR - hL) * strength, dy = (hD - hU) * strength;
+        var dz = 1;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var idx = (y * s + x) * 4;
+        data[idx] = (dx / len * 0.5 + 0.5) * 255;
+        data[idx + 1] = (dy / len * 0.5 + 0.5) * 255;
+        data[idx + 2] = (dz / len * 0.5 + 0.5) * 255;
+        data[idx + 3] = 255;
+      }
+    }
+    return normalData2;
+  }
+  _createTexture(imageData) {
+    this.ctx.putImageData(imageData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  generateLavaTubeNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._ridgedNoise(x / s * 8, y / s * 8, 5, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 2));
+  }
+  generateVolcanoCraterNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    var cx = s * 0.5, cy = s * 0.5;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (s * 0.5);
+        var h = (1 - dist) * this._perlinNoise(x / s * 6, y / s * 6, 4, 0.5, 2);
+        heightMap[y * s + x] = h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.5));
+  }
+  generateMagmaFlowNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._perlinNoise(x / s * 16, y / s * 6, 5, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.2));
+  }
+  generateGeothermalCrackNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = this._perlinNoise(x / s * 12, y / s * 12, 4, 0.5, 2);
+        var crack = Math.abs(h - 0.5);
+        heightMap[y * s + x] = crack < 0.05 ? 0.1 : 0.9;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 2.5));
+  }
+  update(dt) {
+  }
+  dispose() {
+    this.disposed = true;
+    this.canvas = null;
+    this.ctx = null;
+  }
+  getInfo() {
+    return { type: "VolcanicNormalTexGenV20", size: this.size, strength: this.strength };
+  }
+};
+void new VolcanicNormalTexGenV20();
+var RingSystemNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.strength = 2;
+    this.canvas = null;
+    this.ctx = null;
+    this._initCanvas();
+    this.disposed = false;
+  }
+  _initCanvas() {
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+  }
+  _noise2D(x, y) {
+    var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  _smoothNoise(x, y, scale) {
+    var x1 = Math.floor(x * scale), y1 = Math.floor(y * scale);
+    var dx = x * scale - x1, dy = y * scale - y1;
+    var n00 = this._noise2D(x1, y1), n10 = this._noise2D(x1 + 1, y1);
+    var n01 = this._noise2D(x1, y1 + 1), n11 = this._noise2D(x1 + 1, y1 + 1);
+    var sx = dx * dx * (3 - 2 * dx), sy = dy * dy * (3 - 2 * dy);
+    var nx0 = n00 * (1 - sx) + n10 * sx;
+    var nx1 = n01 * (1 - sx) + n11 * sx;
+    return nx0 * (1 - sy) + nx1 * sy;
+  }
+  _perlinNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      total += this._smoothNoise(x, y, frequency) * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _heightToNormal(heightMap, strength) {
+    var s = this.size;
+    var normalData2 = this.ctx.createImageData(s, s);
+    var data = normalData2.data;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var xl = (x - 1 + s) % s, xr = (x + 1) % s;
+        var yu = (y - 1 + s) % s, yd = (y + 1) % s;
+        var hL = heightMap[y * s + xl], hR = heightMap[y * s + xr];
+        var hU = heightMap[yu * s + x], hD = heightMap[yd * s + x];
+        var dx = (hR - hL) * strength, dy = (hD - hU) * strength;
+        var dz = 1;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var idx = (y * s + x) * 4;
+        data[idx] = (dx / len * 0.5 + 0.5) * 255;
+        data[idx + 1] = (dy / len * 0.5 + 0.5) * 255;
+        data[idx + 2] = (dz / len * 0.5 + 0.5) * 255;
+        data[idx + 3] = 255;
+      }
+    }
+    return normalData2;
+  }
+  _createTexture(imageData) {
+    this.ctx.putImageData(imageData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  generateRingDustNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var band = Math.sin(y / s * Math.PI * 40) * 0.3 + 0.7;
+        heightMap[y * s + x] = band * this._perlinNoise(x / s * 8, y / s * 8, 4, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1));
+  }
+  generateAsteroidBeltNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = this._perlinNoise(x / s * 14, y / s * 14, 6, 0.5, 2);
+        heightMap[y * s + x] = Math.pow(h, 3);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 2));
+  }
+  generateDebrisRingNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._perlinNoise(x / s * 20, y / s * 20, 5, 0.6, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.5));
+  }
+  generateGapRingNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var pos = y / s;
+        var gap = pos > 0.4 && pos < 0.45 || pos > 0.7 && pos < 0.73 ? 0.1 : 1;
+        heightMap[y * s + x] = gap * this._perlinNoise(x / s * 6, y / s * 6, 3, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.2));
+  }
+  update(dt) {
+  }
+  dispose() {
+    this.disposed = true;
+    this.canvas = null;
+    this.ctx = null;
+  }
+  getInfo() {
+    return { type: "RingSystemNormalTexGenV20", size: this.size, strength: this.strength };
+  }
+};
+void new RingSystemNormalTexGenV20();
+var AtmosphereNormalTexGenV20 = class {
+  constructor() {
+    this.size = 512;
+    this.strength = 2;
+    this.canvas = null;
+    this.ctx = null;
+    this._initCanvas();
+    this.disposed = false;
+  }
+  _initCanvas() {
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext("2d");
+  }
+  _noise2D(x, y) {
+    var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  _smoothNoise(x, y, scale) {
+    var x1 = Math.floor(x * scale), y1 = Math.floor(y * scale);
+    var dx = x * scale - x1, dy = y * scale - y1;
+    var n00 = this._noise2D(x1, y1), n10 = this._noise2D(x1 + 1, y1);
+    var n01 = this._noise2D(x1, y1 + 1), n11 = this._noise2D(x1 + 1, y1 + 1);
+    var sx = dx * dx * (3 - 2 * dx), sy = dy * dy * (3 - 2 * dy);
+    var nx0 = n00 * (1 - sx) + n10 * sx;
+    var nx1 = n01 * (1 - sx) + n11 * sx;
+    return nx0 * (1 - sy) + nx1 * sy;
+  }
+  _perlinNoise(x, y, octaves, persistence, lacunarity) {
+    var total = 0, frequency = 1, amplitude = 1, maxValue = 0;
+    for (var i = 0; i < octaves; i++) {
+      total += this._smoothNoise(x, y, frequency) * amplitude;
+      maxValue += amplitude;
+      amplitude *= persistence;
+      frequency *= lacunarity;
+    }
+    return total / maxValue;
+  }
+  _heightToNormal(heightMap, strength) {
+    var s = this.size;
+    var normalData2 = this.ctx.createImageData(s, s);
+    var data = normalData2.data;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var xl = (x - 1 + s) % s, xr = (x + 1) % s;
+        var yu = (y - 1 + s) % s, yd = (y + 1) % s;
+        var hL = heightMap[y * s + xl], hR = heightMap[y * s + xr];
+        var hU = heightMap[yu * s + x], hD = heightMap[yd * s + x];
+        var dx = (hR - hL) * strength, dy = (hD - hU) * strength;
+        var dz = 1;
+        var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var idx = (y * s + x) * 4;
+        data[idx] = (dx / len * 0.5 + 0.5) * 255;
+        data[idx + 1] = (dy / len * 0.5 + 0.5) * 255;
+        data[idx + 2] = (dz / len * 0.5 + 0.5) * 255;
+        data[idx + 3] = 255;
+      }
+    }
+    return normalData2;
+  }
+  _createTexture(imageData) {
+    this.ctx.putImageData(imageData, 0, 0);
+    var tex = new THREE.CanvasTexture(this.canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  generateCloudLayerNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        heightMap[y * s + x] = this._perlinNoise(x / s * 6, y / s * 6, 5, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 0.8));
+  }
+  generateStormSystemNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    var cx = s * 0.5, cy = s * 0.5;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var ddx = x - cx, ddy = y - cy;
+        var dist = Math.sqrt(ddx * ddx + ddy * ddy) / (s * 0.5);
+        var angle = Math.atan2(ddy, ddx) + dist * 5;
+        var nx = Math.cos(angle) * dist * 8;
+        var ny = Math.sin(angle) * dist * 8;
+        heightMap[y * s + x] = this._perlinNoise(nx, ny, 5, 0.5, 2);
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.5));
+  }
+  generateAtmosphericTurbulenceNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var h = Math.abs(this._perlinNoise(x / s * 12, y / s * 12, 5, 0.6, 2) - 0.5) * 2;
+        heightMap[y * s + x] = h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1));
+  }
+  generateAuroraNormal() {
+    var s = this.size, heightMap = new Float32Array(s * s);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var band = Math.sin(y / s * Math.PI * 6 + this._perlinNoise(x / s * 4, y / s * 4, 3, 0.5, 2) * 4);
+        var h = this._perlinNoise(x / s * 8, y / s * 4, 5, 0.5, 2) * (0.5 + 0.5 * band);
+        heightMap[y * s + x] = h;
+      }
+    }
+    return this._createTexture(this._heightToNormal(heightMap, this.strength * 1.8));
+  }
+  update(dt) {
+  }
+  dispose() {
+    this.disposed = true;
+    this.canvas = null;
+    this.ctx = null;
+  }
+  getInfo() {
+    return { type: "AtmosphereNormalTexGenV20", size: this.size, strength: this.strength };
+  }
+};
+void new AtmosphereNormalTexGenV20();
+{
+  var HullNormalTexGenV20 = class {
+    constructor() {
+      this.size = 512;
+      this.strength = 2.5;
+      this.canvas = null;
+      this.ctx = null;
+      this._initCanvas();
+      this.disposed = false;
+      this.texCount = 0;
+    }
+    _initCanvas() {
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.size;
+      this.canvas.height = this.size;
+      this.ctx = this.canvas.getContext("2d");
+    }
+    _valN(x, y) {
+      var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    _smoothN(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = this._valN(xi, yi), b = this._valN(xi + 1, yi), c = this._valN(xi, yi + 1), d = this._valN(xi + 1, yi + 1);
+      var ux = xf * xf * (3 - 2 * xf), uy = yf * yf * (3 - 2 * yf);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+    _voronoiN(x, y, seed) {
+      var minD = 999, xi = Math.floor(x), yi = Math.floor(y);
+      for (var dx = -1; dx <= 1; dx++) {
+        for (var dy = -1; dy <= 1; dy++) {
+          var cx = xi + dx, cy = yi + dy;
+          var px = cx + this._valN(cx + seed, cy) * 0.8 + 0.1, py = cy + this._valN(cx, cy + seed) * 0.8 + 0.1;
+          var dd = (px - x) * (px - x) + (py - y) * (py - y);
+          if (dd < minD) minD = dd;
+        }
+      }
+      return Math.sqrt(minD);
+    }
+    _h2n(hd, str) {
+      var s = this.size, nd2 = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var xl = hd[(y * s + (x - 1 + s) % s) * 4], xr = hd[(y * s + (x + 1) % s) * 4];
+          var yt = hd[((y - 1 + s) % s * s + x) * 4], yb = hd[((y + 1) % s * s + x) * 4];
+          var dx = (xr - xl) * str, dy = (yb - yt) * str, dz = 1;
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          nd2[(y * s + x) * 4] = dx / len;
+          nd2[(y * s + x) * 4 + 1] = dy / len;
+          nd2[(y * s + x) * 4 + 2] = dz / len;
+          nd2[(y * s + x) * 4 + 3] = 1;
+        }
+      }
+      return nd2;
+    }
+    _n2c(nd2) {
+      var s = this.size, id = this.ctx.createImageData(s, s);
+      for (var i = 0; i < s * s; i++) {
+        id.data[i * 4] = (nd2[i * 4] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 1] = (nd2[i * 4 + 1] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 2] = (nd2[i * 4 + 2] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 3] = 255;
+      }
+      this.ctx.putImageData(id, 0, 0);
+    }
+    _mkTex() {
+      var t = new THREE.CanvasTexture(this.canvas);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      this.texCount++;
+      return t;
+    }
+    generateRivetPanelNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), sp = 64, rad = 8;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.3;
+          var rdx = Math.min(x % sp, sp - x % sp), rdy = Math.min(y % sp, sp - y % sp);
+          var d = Math.sqrt(rdx * rdx + rdy * rdy);
+          if (d < rad) {
+            h += (1 - d / rad) * (1 - d / rad) * 0.7;
+          }
+          h += this._smoothN(x * 0.05, y * 0.05) * 0.1;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateHeatShieldNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), ts = 32, gap = 2;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, tx = x % ts, ty = y % ts, h = 0.5;
+          if (tx < gap || tx > ts - gap || ty < gap || ty > ts - gap) {
+            h = 0.2;
+          } else {
+            var cx = ts * 0.5, cy = ts * 0.5;
+            var d = Math.sqrt((tx - cx) * (tx - cx) + (ty - cy) * (ty - cy));
+            h = 0.5 + (1 - d / (ts * 0.5)) * 0.3;
+          }
+          h += this._smoothN(x * 0.1, y * 0.1) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateArmorPlateNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), ps = 128;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.4;
+          var ed = Math.min(x % ps, ps - x % ps, y % ps, ps - y % ps);
+          if (ed < 4) {
+            h = 0.15;
+          } else if (ed < 8) {
+            h = 0.15 + (ed - 4) * 0.0625;
+          }
+          h += this._voronoiN(x * 0.03, y * 0.03, 1) * 0.2;
+          h += this._smoothN(x * 0.08, y * 0.08) * 0.08;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateSeamNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), sp = 128, sw = 3;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.6;
+          if (x % sp < sw || x % sp > sp - sw) h = 0.3;
+          if (y % sp < sw || y % sp > sp - sw) h = 0.3;
+          h += this._smoothN(x * 0.06, y * 0.06) * 0.06;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    update(dt) {
+    }
+    dispose() {
+      this.disposed = true;
+      this.canvas = null;
+      this.ctx = null;
+    }
+    getInfo() {
+      return { type: "HullNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
+    }
+  };
+  void new HullNormalTexGenV20();
+}
+{
+  var EngineNormalTexGenV20 = class {
+    constructor() {
+      this.size = 512;
+      this.strength = 3;
+      this.canvas = null;
+      this.ctx = null;
+      this._initCanvas();
+      this.disposed = false;
+      this.texCount = 0;
+    }
+    _initCanvas() {
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.size;
+      this.canvas.height = this.size;
+      this.ctx = this.canvas.getContext("2d");
+    }
+    _valN(x, y) {
+      var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    _smoothN(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = this._valN(xi, yi), b = this._valN(xi + 1, yi), c = this._valN(xi, yi + 1), d = this._valN(xi + 1, yi + 1);
+      var ux = xf * xf * (3 - 2 * xf), uy = yf * yf * (3 - 2 * yf);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+    _voronoiN(x, y, seed) {
+      var minD = 999, xi = Math.floor(x), yi = Math.floor(y);
+      for (var dx = -1; dx <= 1; dx++) {
+        for (var dy = -1; dy <= 1; dy++) {
+          var cx = xi + dx, cy = yi + dy;
+          var px = cx + this._valN(cx + seed, cy) * 0.8 + 0.1, py = cy + this._valN(cx, cy + seed) * 0.8 + 0.1;
+          var dd = (px - x) * (px - x) + (py - y) * (py - y);
+          if (dd < minD) minD = dd;
+        }
+      }
+      return Math.sqrt(minD);
+    }
+    _h2n(hd, str) {
+      var s = this.size, nd2 = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var xl = hd[(y * s + (x - 1 + s) % s) * 4], xr = hd[(y * s + (x + 1) % s) * 4];
+          var yt = hd[((y - 1 + s) % s * s + x) * 4], yb = hd[((y + 1) % s * s + x) * 4];
+          var dx = (xr - xl) * str, dy = (yb - yt) * str, dz = 1;
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          nd2[(y * s + x) * 4] = dx / len;
+          nd2[(y * s + x) * 4 + 1] = dy / len;
+          nd2[(y * s + x) * 4 + 2] = dz / len;
+          nd2[(y * s + x) * 4 + 3] = 1;
+        }
+      }
+      return nd2;
+    }
+    _n2c(nd2) {
+      var s = this.size, id = this.ctx.createImageData(s, s);
+      for (var i = 0; i < s * s; i++) {
+        id.data[i * 4] = (nd2[i * 4] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 1] = (nd2[i * 4 + 1] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 2] = (nd2[i * 4 + 2] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 3] = 255;
+      }
+      this.ctx.putImageData(id, 0, 0);
+    }
+    _mkTex() {
+      var t = new THREE.CanvasTexture(this.canvas);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      this.texCount++;
+      return t;
+    }
+    generateNozzleNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), cx = s * 0.5, cy = s * 0.5;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy), h = 0.5;
+          h += Math.sin(dist * 0.15) * 0.15 * Math.max(0, 1 - dist / (s * 0.45));
+          h += this._smoothN(x * 0.04, y * 0.04) * 0.1;
+          h += Math.sin(Math.atan2(dy, dx) * 16) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateCombustionChamberNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), ringR = 32, holeR = 12;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.4;
+          var rdx = x % ringR - ringR * 0.5, rdy = y % ringR - ringR * 0.5;
+          var rd = Math.sqrt(rdx * rdx + rdy * rdy);
+          if (rd < holeR) {
+            h = 0.1;
+          } else if (rd < holeR + 3) {
+            h = 0.1 + (rd - holeR) * 0.1;
+          }
+          h += this._smoothN(x * 0.07, y * 0.07) * 0.08;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateCoolingChannelNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), chW = 8, period = 12;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.6, mx = x % period;
+          if (mx < chW) {
+            h = 0.3 + Math.sin(mx / chW * Math.PI) * 0.1;
+          }
+          h += this._smoothN(x * 0.05, y * 0.2) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateThrustChamberNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), cx = s * 0.5, throatR = s * 0.15;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dist = Math.abs(y - cx), h = 0.5;
+          if (dist < throatR) {
+            h = 0.2 + dist / throatR * 0.3;
+          } else {
+            var exp = Math.min(1, (dist - throatR) / (s * 0.3));
+            h = 0.5 + exp * 0.3;
+          }
+          h += Math.sin(x * 0.1) * 0.03;
+          h += this._voronoiN(x * 0.04, y * 0.04, 2) * 0.1;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    update(dt) {
+    }
+    dispose() {
+      this.disposed = true;
+      this.canvas = null;
+      this.ctx = null;
+    }
+    getInfo() {
+      return { type: "EngineNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
+    }
+  };
+  void new EngineNormalTexGenV20();
+}
+{
+  var SolarPanelNormalTexGenV20 = class {
+    constructor() {
+      this.size = 512;
+      this.strength = 1.8;
+      this.canvas = null;
+      this.ctx = null;
+      this._initCanvas();
+      this.disposed = false;
+      this.texCount = 0;
+    }
+    _initCanvas() {
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.size;
+      this.canvas.height = this.size;
+      this.ctx = this.canvas.getContext("2d");
+    }
+    _valN(x, y) {
+      var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    _smoothN(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = this._valN(xi, yi), b = this._valN(xi + 1, yi), c = this._valN(xi, yi + 1), d = this._valN(xi + 1, yi + 1);
+      var ux = xf * xf * (3 - 2 * xf), uy = yf * yf * (3 - 2 * yf);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+    _h2n(hd, str) {
+      var s = this.size, nd2 = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var xl = hd[(y * s + (x - 1 + s) % s) * 4], xr = hd[(y * s + (x + 1) % s) * 4];
+          var yt = hd[((y - 1 + s) % s * s + x) * 4], yb = hd[((y + 1) % s * s + x) * 4];
+          var dx = (xr - xl) * str, dy = (yb - yt) * str, dz = 1;
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          nd2[(y * s + x) * 4] = dx / len;
+          nd2[(y * s + x) * 4 + 1] = dy / len;
+          nd2[(y * s + x) * 4 + 2] = dz / len;
+          nd2[(y * s + x) * 4 + 3] = 1;
+        }
+      }
+      return nd2;
+    }
+    _n2c(nd2) {
+      var s = this.size, id = this.ctx.createImageData(s, s);
+      for (var i = 0; i < s * s; i++) {
+        id.data[i * 4] = (nd2[i * 4] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 1] = (nd2[i * 4 + 1] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 2] = (nd2[i * 4 + 2] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 3] = 255;
+      }
+      this.ctx.putImageData(id, 0, 0);
+    }
+    _mkTex() {
+      var t = new THREE.CanvasTexture(this.canvas);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      this.texCount++;
+      return t;
+    }
+    generateCellNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), cs = 64, gap = 2;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, cx = x % cs, cy = y % cs, h = 0.5;
+          if (cx < gap || cx > cs - gap || cy < gap || cy > cs - gap) {
+            h = 0.2;
+          } else {
+            var d = Math.sqrt((cx - cs * 0.5) * (cx - cs * 0.5) + (cy - cs * 0.5) * (cy - cs * 0.5));
+            h = 0.5 + (1 - d / (cs * 0.5)) * 0.15;
+          }
+          h += this._smoothN(x * 0.15, y * 0.15) * 0.03;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateGridNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), bw = 3, bp = 32, fp = 4, fw = 1;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.5;
+          if (x % bp < bw || y % bp < bw) h = 0.75;
+          if (x % fp < fw) h = 0.65;
+          h += this._smoothN(x * 0.12, y * 0.12) * 0.02;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateReflectiveSurfaceNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.5;
+          h += this._smoothN(x * 0.02, y * 0.02) * 0.02;
+          h += this._valN(x * 0.5, y * 0.5) * 0.01;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength * 0.5));
+      return this._mkTex();
+    }
+    generateFrameNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), fw = 24, holeR = 6, holeP = 48;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.3;
+          if (x < fw || x > s - fw || y < fw || y > s - fw) {
+            h = 0.7;
+            var hdx = x % holeP - holeP * 0.5, hdy = y % holeP - holeP * 0.5;
+            if (Math.sqrt(hdx * hdx + hdy * hdy) < holeR) h = 0.2;
+          }
+          h += this._smoothN(x * 0.06, y * 0.06) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    update(dt) {
+    }
+    dispose() {
+      this.disposed = true;
+      this.canvas = null;
+      this.ctx = null;
+    }
+    getInfo() {
+      return { type: "SolarPanelNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
+    }
+  };
+  void new SolarPanelNormalTexGenV20();
+}
+{
+  var StationNormalTexGenV20 = class {
+    constructor() {
+      this.size = 512;
+      this.strength = 2.2;
+      this.canvas = null;
+      this.ctx = null;
+      this._initCanvas();
+      this.disposed = false;
+      this.texCount = 0;
+    }
+    _initCanvas() {
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.size;
+      this.canvas.height = this.size;
+      this.ctx = this.canvas.getContext("2d");
+    }
+    _valN(x, y) {
+      var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    _smoothN(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = this._valN(xi, yi), b = this._valN(xi + 1, yi), c = this._valN(xi, yi + 1), d = this._valN(xi + 1, yi + 1);
+      var ux = xf * xf * (3 - 2 * xf), uy = yf * yf * (3 - 2 * yf);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+    _h2n(hd, str) {
+      var s = this.size, nd2 = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var xl = hd[(y * s + (x - 1 + s) % s) * 4], xr = hd[(y * s + (x + 1) % s) * 4];
+          var yt = hd[((y - 1 + s) % s * s + x) * 4], yb = hd[((y + 1) % s * s + x) * 4];
+          var dx = (xr - xl) * str, dy = (yb - yt) * str, dz = 1;
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          nd2[(y * s + x) * 4] = dx / len;
+          nd2[(y * s + x) * 4 + 1] = dy / len;
+          nd2[(y * s + x) * 4 + 2] = dz / len;
+          nd2[(y * s + x) * 4 + 3] = 1;
+        }
+      }
+      return nd2;
+    }
+    _n2c(nd2) {
+      var s = this.size, id = this.ctx.createImageData(s, s);
+      for (var i = 0; i < s * s; i++) {
+        id.data[i * 4] = (nd2[i * 4] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 1] = (nd2[i * 4 + 1] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 2] = (nd2[i * 4 + 2] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 3] = 255;
+      }
+      this.ctx.putImageData(id, 0, 0);
+    }
+    _mkTex() {
+      var t = new THREE.CanvasTexture(this.canvas);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      this.texCount++;
+      return t;
+    }
+    generateDockingPortNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), cx = s * 0.5, cy = s * 0.5;
+      var latchCount = 8, latchR = s * 0.35;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy), h = 0.5;
+          h += Math.sin(dist * 0.2) * 0.1;
+          for (var l = 0; l < latchCount; l++) {
+            var la = l / latchCount * Math.PI * 2;
+            var ld = Math.sqrt((cx + Math.cos(la) * latchR - x) * (cx + Math.cos(la) * latchR - x) + (cy + Math.sin(la) * latchR - y) * (cy + Math.sin(la) * latchR - y));
+            if (ld < 10) h = 0.2;
+          }
+          h += this._smoothN(x * 0.08, y * 0.08) * 0.04;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateAirlockNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), doorR = s * 0.35, cx = s * 0.5, cy = s * 0.5;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.3, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < doorR) {
+            h = 0.6;
+            if (Math.abs(dx) < 3) h = 0.3;
+            for (var b = 0; b < 12; b++) {
+              var ba = b / 12 * Math.PI * 2;
+              var bd = Math.sqrt((cx + Math.cos(ba) * doorR * 0.85 - x) * (cx + Math.cos(ba) * doorR * 0.85 - x) + (cy + Math.sin(ba) * doorR * 0.85 - y) * (cy + Math.sin(ba) * doorR * 0.85 - y));
+              if (bd < 5) h = 0.8;
+            }
+          }
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateAntennaBaseNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), baseR = s * 0.3, cx = s * 0.5, cy = s * 0.5;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy), h = 0.4;
+          if (dist < baseR) h = 0.7;
+          if (dist < baseR * 0.3) h = 0.8;
+          if (Math.sin(Math.atan2(dy, dx) * 4) > 0.7 && dist < baseR) h = 0.3;
+          h += this._smoothN(x * 0.1, y * 0.1) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateRadiatorNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), finW = 12, period = 16, pipeP = 64;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.5, my = y % period;
+          if (my < finW) {
+            h = 0.7 + Math.sin(my / finW * Math.PI) * 0.1;
+          } else {
+            h = 0.25;
+          }
+          if (x % pipeP < 4) h += 0.15;
+          h += this._smoothN(x * 0.08, y * 0.08) * 0.03;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    update(dt) {
+    }
+    dispose() {
+      this.disposed = true;
+      this.canvas = null;
+      this.ctx = null;
+    }
+    getInfo() {
+      return { type: "StationNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
+    }
+  };
+  void new StationNormalTexGenV20();
+}
+{
+  var DamageNormalTexGenV20 = class {
+    constructor() {
+      this.size = 512;
+      this.strength = 3.5;
+      this.canvas = null;
+      this.ctx = null;
+      this._initCanvas();
+      this.disposed = false;
+      this.texCount = 0;
+    }
+    _initCanvas() {
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.size;
+      this.canvas.height = this.size;
+      this.ctx = this.canvas.getContext("2d");
+    }
+    _valN(x, y) {
+      var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    _smoothN(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = this._valN(xi, yi), b = this._valN(xi + 1, yi), c = this._valN(xi, yi + 1), d = this._valN(xi + 1, yi + 1);
+      var ux = xf * xf * (3 - 2 * xf), uy = yf * yf * (3 - 2 * yf);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+    _voronoiN(x, y, seed) {
+      var minD = 999, xi = Math.floor(x), yi = Math.floor(y);
+      for (var dx = -1; dx <= 1; dx++) {
+        for (var dy = -1; dy <= 1; dy++) {
+          var cx = xi + dx, cy = yi + dy;
+          var px = cx + this._valN(cx + seed, cy) * 0.8 + 0.1, py = cy + this._valN(cx, cy + seed) * 0.8 + 0.1;
+          var dd = (px - x) * (px - x) + (py - y) * (py - y);
+          if (dd < minD) minD = dd;
+        }
+      }
+      return Math.sqrt(minD);
+    }
+    _h2n(hd, str) {
+      var s = this.size, nd2 = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var xl = hd[(y * s + (x - 1 + s) % s) * 4], xr = hd[(y * s + (x + 1) % s) * 4];
+          var yt = hd[((y - 1 + s) % s * s + x) * 4], yb = hd[((y + 1) % s * s + x) * 4];
+          var dx = (xr - xl) * str, dy = (yb - yt) * str, dz = 1;
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          nd2[(y * s + x) * 4] = dx / len;
+          nd2[(y * s + x) * 4 + 1] = dy / len;
+          nd2[(y * s + x) * 4 + 2] = dz / len;
+          nd2[(y * s + x) * 4 + 3] = 1;
+        }
+      }
+      return nd2;
+    }
+    _n2c(nd2) {
+      var s = this.size, id = this.ctx.createImageData(s, s);
+      for (var i = 0; i < s * s; i++) {
+        id.data[i * 4] = (nd2[i * 4] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 1] = (nd2[i * 4 + 1] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 2] = (nd2[i * 4 + 2] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 3] = 255;
+      }
+      this.ctx.putImageData(id, 0, 0);
+    }
+    _mkTex() {
+      var t = new THREE.CanvasTexture(this.canvas);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      this.texCount++;
+      return t;
+    }
+    generateBulletHoleNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4);
+      var holes = [{ x: 128, y: 96, r: 14 }, { x: 340, y: 200, r: 10 }, { x: 200, y: 380, r: 16 }];
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.5;
+          for (var hi = 0; hi < holes.length; hi++) {
+            var hole = holes[hi], dx = x - hole.x, dy = y - hole.y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < hole.r) {
+              h = 0.1;
+            } else if (d < hole.r + 4) {
+              h = 0.85;
+            } else if (d < hole.r + 12) {
+              if (Math.sin(Math.atan2(dy, dx) * 6) * 0.5 + 0.5 > 0.7) h = 0.3;
+            }
+          }
+          h += this._smoothN(x * 0.04, y * 0.04) * 0.08;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateCrackNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.6;
+          var n1 = this._smoothN(x * 0.01, y * 0.01), n2 = this._smoothN(x * 0.03 + 5, y * 0.03 + 5);
+          var n3 = this._smoothN(x * 0.06 + 10, y * 0.06 + 10);
+          var crack = Math.abs(n1 - 0.5) * Math.abs(n2 - 0.5);
+          if (crack < 0.02) {
+            h = 0.2;
+          } else if (crack < 0.04) {
+            h = 0.3;
+          }
+          if (Math.abs(n3 - 0.5) < 0.03 && crack < 0.06) h = 0.25;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateScorchMarkNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4), cx = s * 0.5, cy = s * 0.5;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy), maxR = s * 0.3, h = 0.5;
+          if (dist < maxR) {
+            var t = dist / maxR;
+            h = 0.2 + t * 0.3 + this._smoothN(x * 0.05, y * 0.05) * 0.3;
+          }
+          h += this._voronoiN(x * 0.05, y * 0.05, 3) * 0.1;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    generateCorrosionSpotNormal() {
+      var s = this.size, hd = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = 0.55;
+          var v1 = this._voronoiN(x * 0.02, y * 0.02, 1), v2 = this._voronoiN(x * 0.05, y * 0.05, 2);
+          if (v1 < 0.15) h = 0.25 + this._smoothN(x * 0.1, y * 0.1) * 0.1;
+          if (v2 < 0.1) h -= 0.15;
+          if (this._valN(x * 3, y * 3) < 0.05 && v1 < 0.2) h = 0.15;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._mkTex();
+    }
+    update(dt) {
+    }
+    dispose() {
+      this.disposed = true;
+      this.canvas = null;
+      this.ctx = null;
+    }
+    getInfo() {
+      return { type: "DamageNormalTexGenV20", size: this.size, strength: this.strength, texCount: this.texCount, disposed: this.disposed };
+    }
+  };
+  void new DamageNormalTexGenV20();
+}
+{
+  var DynamicNormalAnimV20 = class {
+    constructor() {
+      this.size = 512;
+      this.strength = 2;
+      this.canvas = null;
+      this.ctx = null;
+      this._initCanvas();
+      this.disposed = false;
+      this.texCount = 0;
+      this.time = 0;
+      this.activeTex = {};
+    }
+    _initCanvas() {
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.size;
+      this.canvas.height = this.size;
+      this.ctx = this.canvas.getContext("2d");
+    }
+    _valN(x, y) {
+      var n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    _smoothN(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var a = this._valN(xi, yi), b = this._valN(xi + 1, yi), c = this._valN(xi, yi + 1), d = this._valN(xi + 1, yi + 1);
+      var ux = xf * xf * (3 - 2 * xf), uy = yf * yf * (3 - 2 * yf);
+      return a * (1 - ux) * (1 - uy) + b * ux * (1 - uy) + c * (1 - ux) * uy + d * ux * uy;
+    }
+    _voronoiN(x, y, seed) {
+      var minD = 999, xi = Math.floor(x), yi = Math.floor(y);
+      for (var dx = -1; dx <= 1; dx++) {
+        for (var dy = -1; dy <= 1; dy++) {
+          var cx = xi + dx, cy = yi + dy;
+          var px = cx + this._valN(cx + seed, cy) * 0.8 + 0.1, py = cy + this._valN(cx, cy + seed) * 0.8 + 0.1;
+          var dd = (px - x) * (px - x) + (py - y) * (py - y);
+          if (dd < minD) minD = dd;
+        }
+      }
+      return Math.sqrt(minD);
+    }
+    _h2n(hd, str) {
+      var s = this.size, nd2 = new Float32Array(s * s * 4);
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var xl = hd[(y * s + (x - 1 + s) % s) * 4], xr = hd[(y * s + (x + 1) % s) * 4];
+          var yt = hd[((y - 1 + s) % s * s + x) * 4], yb = hd[((y + 1) % s * s + x) * 4];
+          var dx = (xr - xl) * str, dy = (yb - yt) * str, dz = 1;
+          var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          nd2[(y * s + x) * 4] = dx / len;
+          nd2[(y * s + x) * 4 + 1] = dy / len;
+          nd2[(y * s + x) * 4 + 2] = dz / len;
+          nd2[(y * s + x) * 4 + 3] = 1;
+        }
+      }
+      return nd2;
+    }
+    _n2c(nd2) {
+      var s = this.size, id = this.ctx.createImageData(s, s);
+      for (var i = 0; i < s * s; i++) {
+        id.data[i * 4] = (nd2[i * 4] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 1] = (nd2[i * 4 + 1] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 2] = (nd2[i * 4 + 2] * 0.5 + 0.5) * 255;
+        id.data[i * 4 + 3] = 255;
+      }
+      this.ctx.putImageData(id, 0, 0);
+    }
+    _getTex(key) {
+      var t = this.activeTex[key];
+      if (!t) {
+        t = new THREE.CanvasTexture(this.canvas);
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        this.activeTex[key] = t;
+        this.texCount++;
+      } else {
+        t.needsUpdate = true;
+      }
+      return t;
+    }
+    generateFlowingWaterNormal(dt) {
+      this.time += dt;
+      var s = this.size, hd = new Float32Array(s * s * 4), t = this.time * 60;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, h = Math.sin((x + t) * 0.05) * 0.3;
+          h += Math.sin((x + t * 0.8) * 0.08 + y * 0.03) * 0.2;
+          h += this._smoothN(x * 0.02 + this.time, y * 0.02) * 0.15;
+          h += Math.cos((y + t * 0.5) * 0.04) * 0.1;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._getTex("water");
+    }
+    generateFlutteringFlagNormal(dt) {
+      this.time += dt;
+      var s = this.size, hd = new Float32Array(s * s * 4), t = this.time * 40;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, amp = x / s;
+          var h = Math.sin((x + t) * 0.03) * 0.3 * amp;
+          h += Math.sin((x + t * 1.2) * 0.05 + y * 0.02) * 0.2 * amp;
+          h += this._smoothN(x * 0.03, y * 0.03) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._getTex("flag");
+    }
+    generateEnergyFieldNormal(dt) {
+      this.time += dt;
+      var s = this.size, hd = new Float32Array(s * s * 4), cx = s * 0.5, cy = s * 0.5, t = this.time * 50;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy), h = Math.sin(dist * 0.08 - t * 0.1) * 0.25;
+          h += Math.sin(dist * 0.15 - t * 0.15) * 0.15;
+          h += this._voronoiN(x * 0.04 + this.time, y * 0.04, 1) * 0.2;
+          h += Math.sin(this.time * 2) * 0.1 * Math.max(0, 1 - dist / (s * 0.4));
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._getTex("energy");
+    }
+    generateForceFieldRippleNormal(dt) {
+      this.time += dt;
+      var s = this.size, hd = new Float32Array(s * s * 4), cx = s * 0.5, cy = s * 0.5;
+      var period = 2, phase = this.time % period / period, maxR = s * 0.45, curR = phase * maxR;
+      for (var y = 0; y < s; y++) {
+        for (var x = 0; x < s; x++) {
+          var i = (y * s + x) * 4, dx = x - cx, dy = y - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy), h = 0.5;
+          var diff = Math.abs(dist - curR);
+          if (diff < 20) h += (1 - diff / 20) * 0.4;
+          var prevR = (phase + 0.5) % 1 * maxR, diff2 = Math.abs(dist - prevR);
+          if (diff2 < 20) h += (1 - diff2 / 20) * 0.2;
+          h += this._smoothN(x * 0.05, y * 0.05) * 0.05;
+          hd[i] = h;
+          hd[i + 1] = h;
+          hd[i + 2] = h;
+          hd[i + 3] = 1;
+        }
+      }
+      this._n2c(this._h2n(hd, this.strength));
+      return this._getTex("forcefield");
+    }
+    update(dt) {
+      this.time += dt;
+      for (var key in this.activeTex) {
+        this.activeTex[key].needsUpdate = true;
+      }
+    }
+    dispose() {
+      this.disposed = true;
+      for (var key in this.activeTex) {
+        this.activeTex[key].dispose();
+        delete this.activeTex[key];
+      }
+      this.canvas = null;
+      this.ctx = null;
+    }
+    getInfo() {
+      return { type: "DynamicNormalAnimV20", size: this.size, strength: this.strength, texCount: this.texCount, time: this.time, disposed: this.disposed };
+    }
+  };
+  void new DynamicNormalAnimV20();
+}
 
 
 // === entities.ts ===
