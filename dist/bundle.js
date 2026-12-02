@@ -58056,6 +58056,10 @@ function getResourceDistribution(systemId) {
 function getExplorationDifficulty(systemId) {
   return EXPLORATION_DIFFICULTY[systemId];
 }
+const TECH_NODE_MAP = TECH_TREE.reduce((m, t) => {
+  m[t.id] = t;
+  return m;
+}, {});
 const TECH_PREREQUISITE_DETAILS = {
   "basic_rocketry": {
     techId: "basic_rocketry",
@@ -59497,6 +59501,19 @@ function getDataStatistics() {
 
 
 // === physics.ts ===
+const DEFAULT_DRAG_POLAR = [
+  { mach: 0, cd: 0.021 },
+  { mach: 0.4, cd: 0.021 },
+  { mach: 0.7, cd: 0.024 },
+  { mach: 0.85, cd: 0.035 },
+  { mach: 0.95, cd: 0.075 },
+  { mach: 1.05, cd: 0.088 },
+  { mach: 1.2, cd: 0.072 },
+  { mach: 1.6, cd: 0.055 },
+  { mach: 2.5, cd: 0.045 },
+  { mach: 5, cd: 0.038 },
+  { mach: 10, cd: 0.034 }
+];
 class NBodySystem {
   constructor() {
     this.bodies = [];
@@ -68050,7 +68067,7 @@ class TextureFactory {
     return TextureFactory.quality;
   }
   static getResolution() {
-    return TextureFactory.quality === "low" ? 512 : TextureFactory.quality === "medium" ? 2048 : 8192;
+    return TextureFactory.quality === "low" ? 256 : TextureFactory.quality === "medium" ? 512 : 1024;
   }
   // --- Value noise ---
   static hash(x, y) {
@@ -68123,7 +68140,7 @@ class TextureFactory {
     const roughData = rctx.createImageData(roughCanvas.width, roughCanvas.height);
     const rd = roughData.data;
     const palette = TextureFactory.getPalette(data.textureType || "rock");
-    const octaves = TextureFactory.quality === "high" ? 16 : TextureFactory.quality === "medium" ? 10 : 5;
+    const octaves = TextureFactory.quality === "high" ? 10 : TextureFactory.quality === "medium" ? 8 : 5;
     const w = canvas.width, h = canvas.height;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -68733,6 +68750,12 @@ class TextureFactory {
         rd[idx + 2] = rd[idx];
       }
     }
+    const normalCanvas = document.createElement("canvas");
+    normalCanvas.width = size2;
+    normalCanvas.height = size2 / 2;
+    const nctx = normalCanvas.getContext("2d");
+    const normalData = nctx.createImageData(normalCanvas.width, normalCanvas.height);
+    const nd = normalData.data;
     const bw = normalCanvas.width, bh = normalCanvas.height;
     for (let y = 0; y < bh; y++) {
       for (let x = 0; x < bw; x++) {
@@ -68813,7 +68836,7 @@ class TextureFactory {
     return { map, bumpMap, metalnessMap, roughnessMap, normalMap, displacementMap };
   }
   static generateCloudTexture(data) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -68857,7 +68880,7 @@ class TextureFactory {
   // ★ Iteration 4 — Night-side city lights emissive texture for Earth-like worlds.
   //   Bright warm dots cluster on landmasses, biased toward coasts & temperate zones.
   static generateCityLightsTexture(data) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -68898,7 +68921,7 @@ class TextureFactory {
   }
   // ★ Iteration 5 — Ocean mask: white where water, black where land (for specular glint)
   static generateOceanMaskTexture(data) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -68926,7 +68949,7 @@ class TextureFactory {
   // ★ Iteration 10 — Cloud shadow alpha map (density in green channel) so clouds
   //   cast correctly-shaped soft shadows on the surface via a custom depth material.
   static generateCloudShadowTexture(data) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -69238,7 +69261,7 @@ class TextureFactory {
   //   canyon depth is encoded in the red channel, wall exposure in green, and
   //   river presence in blue, allowing the renderer to composite gorge detail.
   static generateCanyonSystemOverlay(seed = 1) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -69322,7 +69345,7 @@ class TextureFactory {
   //   directional noise for prevailing wind shaping with self-similar ripple
   //   superposition at multiple scales for realistic aeolian landform detail.
   static generateDesertDuneField(seed = 1) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -69364,7 +69387,7 @@ class TextureFactory {
   //   anisotropic streaking, serac pinnacles, and meltwater channels carving
   //   blue-ice veins into the white surface.
   static generatePolarIceSheetDetail(seed = 1) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -69407,7 +69430,7 @@ class TextureFactory {
   //   presence in green, hydrothermal vent suitability in blue. Features
   //   guyot flat-topped seamounts, linear trench systems, abyssal hills.
   static generateDeepSeaTerrain(seed = 1) {
-    const size2 = TextureFactory.getResolution();
+    const size2 = Math.min(TextureFactory.getResolution(), 512);
     const canvas = document.createElement("canvas");
     canvas.width = size2;
     canvas.height = size2 / 2;
@@ -76046,7 +76069,7 @@ function createCelestialMesh(data, quality = "high") {
   const segments = quality === "low" ? 24 : quality === "medium" ? 48 : 64;
   const geometry = new THREE.SphereGeometry(renderRadius, segments, segments);
   const group = new THREE.Group();
-  let material;
+  let material; let starMatRef = null;
   if (data.type === "star") {
     const baseC = data.color;
     const baseR = baseC >> 16 & 255, baseG = baseC >> 8 & 255, baseB = baseC & 255;
@@ -76088,7 +76111,7 @@ function createCelestialMesh(data, quality = "high") {
       roughness: 1,
       metalness: 0
     });
-    const starMat = material;
+    const starMat = material; starMatRef = starMat;
     starMat.onBeforeCompile = (shader) => {
       shader.uniforms.uConvTime = { value: 0 };
       shader.uniforms.uConvScale = { value: 30 };
@@ -76110,11 +76133,6 @@ function createCelestialMesh(data, quality = "high") {
          totalEmissiveRadiance *= (1.0 + (center - boundary * 0.5) * uConvIntensity);`
       );
       starMat.userData.convShader = shader;
-    };
-    const starMesh = mesh;
-    starMesh.onBeforeRender = () => {
-      const shader = starMat.userData.convShader;
-      if (shader) shader.uniforms.uConvTime.value = performance.now() * 1e-3;
     };
     const coronaColor = new THREE.Color(bbColor);
     const coronaRadius = renderRadius * 1.5;
@@ -76980,6 +76998,12 @@ function createCelestialMesh(data, quality = "high") {
   mesh.castShadow = data.type === "moon";
   mesh.receiveShadow = true;
   group.add(mesh);
+  if (data.type === "star" && starMatRef) {
+    mesh.onBeforeRender = () => {
+      const shader = starMatRef.userData.convShader;
+      if (shader) shader.uniforms.uConvTime.value = performance.now() * 1e-3;
+    };
+  }
   if ((data.textureType === "rock" || data.textureType === "lava") && quality !== "low") {
     const craterCount = quality === "high" ? 18 : 8;
     const craterMat = new THREE.MeshStandardMaterial({
@@ -79357,7 +79381,10 @@ function createCelestialMesh(data, quality = "high") {
     mesh.add(createSatelliteOrbits(renderRadius, data));
     mesh.add(createTidalEffects(renderRadius, data));
   }
-  mesh.add(...group.children.filter((c) => c !== mesh));
+  const _childMeshes = group.children.filter((c) => c && c.isObject3D && c !== mesh);
+  if (_childMeshes.length > 0) {
+    mesh.add(..._childMeshes);
+  }
   mesh.userData.isCelestialBody = true;
   mesh.userData.surfaceRadius = renderRadius;
   mesh.userData.bodyName = data.name;
@@ -79723,6 +79750,7 @@ function createCelestialMesh(data, quality = "high") {
         magFilter: THREE.LinearFilter,
         generateMipmaps: true
       });
+      vsmRT.userData = {};
       vsmRT.userData.cascadeNear = splitNear;
       vsmRT.userData.cascadeFar = splitFar;
       vsmRT.userData.cascadeSize = cascadeSize;
@@ -83177,7 +83205,7 @@ function createRocketModel() {
     igniter.position.set(0.19, 0.05, 0);
     igniter.rotation.z = -1;
     ccGroup.add(igniter);
-    const ignFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.015, 8), tpDarkMat);
+    const ignFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.015, 8), tpDarkMat2);
     ignFlange.position.set(0.22, 0.12, 0);
     ignFlange.rotation.z = -1;
     ccGroup.add(ignFlange);
@@ -85094,13 +85122,13 @@ function buildCommandPod(part) {
     spacer.lookAt(0, winY, 0);
     group.add(spacer);
     const innerWin = new THREE.Mesh(new THREE.BoxGeometry(winSize * 0.95, winSize * 0.7, 0.03), innerGlassMat);
-    innerWin.position.copy(frame.position);
+    innerWin.position.set(Math.cos(angle) * winR, winY, Math.sin(angle) * winR);
     innerWin.position.x -= Math.cos(angle) * 0.025;
     innerWin.position.z -= Math.sin(angle) * 0.025;
     innerWin.lookAt(0, winY, 0);
     group.add(innerWin);
     const outerWin = new THREE.Mesh(new THREE.BoxGeometry(winSize * 1.05, winSize * 0.78, 0.015), thermalGlassMat);
-    outerWin.position.copy(frame.position);
+    outerWin.position.set(Math.cos(angle) * winR, winY, Math.sin(angle) * winR);
     outerWin.position.x += Math.cos(angle) * 0.028;
     outerWin.position.z += Math.sin(angle) * 0.028;
     outerWin.lookAt(0, winY, 0);
@@ -85245,7 +85273,7 @@ function buildCommandPod(part) {
   });
   for (const angle of [0, Math.PI]) {
     const goldFilm = new THREE.Mesh(new THREE.BoxGeometry(winSize * 1.08, winSize * 0.8, 8e-3), reflCoatMat);
-    goldFilm.position.copy(frame.position);
+    goldFilm.position.set(Math.cos(angle) * winR, winY, Math.sin(angle) * winR);
     goldFilm.position.x += Math.cos(angle) * 0.032;
     goldFilm.position.z += Math.sin(angle) * 0.032;
     goldFilm.lookAt(0, winY, 0);
@@ -106316,6 +106344,7 @@ function createCaveSystem(length2 = 30, radius = 3, segments = 64) {
   const stalaGeo = new THREE.ConeGeometry(0.15, 1, 6);
   const stalaMat = new THREE.MeshStandardMaterial({ color: 6969930, roughness: 0.9 });
   const stalaCount = 18;
+  const dummy = new THREE.Object3D();
   const stalactites = new THREE.InstancedMesh(stalaGeo, stalaMat, stalaCount);
   for (let i = 0; i < stalaCount; i++) {
     const t = (i + 0.5) / stalaCount;
@@ -113669,7 +113698,7 @@ function createRefineryFacility(scale) {
   for (let pl = 0; pl < 3; pl++) {
     const plAngle = pl / 3 * Math.PI * 2;
     const plGeo = new THREE.ConeGeometry(scale * 0.05, scale * 0.2, 8);
-    const plMesh = new THREE.Mesh(plGeo, plMat.clone());
+    const plMesh = new THREE.Mesh(plGeo, plumeMat.clone());
     plMesh.position.set(Math.cos(plAngle) * scale * 0.3, scale * 0.4, Math.sin(plAngle) * scale * 0.3);
     plumes.push(plMesh);
     group.add(plMesh);
@@ -130118,7 +130147,7 @@ class RayMarchingReflectionRenderer {
       rayStep.copy(reflectDir).multiplyScalar(adaptiveStep);
     }
     if (roughness > 0.01 && hit) {
-      hitColor = this.applyRoughnessBlur(hitColor, screenUV || new THREE.Vector2(0.5, 0.5), roughness, colorSampler);
+      hitColor = this.applyRoughnessBlur(hitColor, this.screenUV || new THREE.Vector2(0.5, 0.5), roughness, colorSampler);
     }
     return { color: hitColor, hit, confidence };
   }
@@ -249382,7 +249411,7 @@ class CosmicWebRenderer {
       this.touchReadings = new Float32Array(resolution);
       this.tempReadings = new Float32Array(resolution);
       this.pressureReadings = new Float32Array(resolution);
-      this.skinMat = new THREE.MeshPhysicalMaterial({ color: 16764064, roughness: 0.7, metalness: 0, sheen: 0.8, sheenColor: new THREE.Color(16769232), subsurface: 0.3 });
+      this.skinMat = new THREE.MeshPhysicalMaterial({ color: 16764064, roughness: 0.7, metalness: 0, sheen: 0.8, sheenColor: new THREE.Color(16769232) });
       this.sensorMat = new THREE.MeshStandardMaterial({ color: 4521864, roughness: 0.4, emissive: 2254404, emissiveIntensity: 0.2 });
       this.tempMat = new THREE.MeshStandardMaterial({ color: 16737860, roughness: 0.5, emissive: 6693410, emissiveIntensity: 0.2 });
       this.pressureMat = new THREE.MeshStandardMaterial({ color: 6719743, roughness: 0.4, emissive: 2241382, emissiveIntensity: 0.2 });
@@ -371349,7 +371378,7 @@ class Rocket {
    * @param dt    Frame delta-time in seconds.
    */
   adjustThrottle(delta, dt) {
-    this.throttleCommand = Math.max(0, Math.min(1, this.throttleCommand + delta * _Rocket.THROTTLE_RATE * dt));
+    this.throttleCommand = Math.max(0, Math.min(1, this.throttleCommand + delta * Rocket.THROTTLE_RATE * dt));
   }
   /**
    * Set throttle directly (Z for full, X for cut).
@@ -371398,7 +371427,7 @@ class Rocket {
    * orientation quaternion is integrated from the body-frame angular velocity.
    */
   rotate(pitchInput, yawInput, rollInput, dt) {
-    const max = _Rocket.MAX_ROT_SPEED;
+    const max = Rocket.MAX_ROT_SPEED;
     const target = new THREE.Vector3(
       pitchInput * max,
       // pitch around local X
@@ -371409,11 +371438,11 @@ class Rocket {
     );
     const hasInput = target.lengthSq() > 1e-6;
     if (hasInput) {
-      const rate = this.sasEnabled ? _Rocket.SAS_ASSIST_RATE : _Rocket.INPUT_ACCEL;
+      const rate = this.sasEnabled ? Rocket.SAS_ASSIST_RATE : Rocket.INPUT_ACCEL;
       this._approach(this.angularVel, target, rate * dt);
     } else {
       if (this.sasEnabled) {
-        this._approach(this.angularVel, target, _Rocket.SAS_KILL_RATE * dt);
+        this._approach(this.angularVel, target, Rocket.SAS_KILL_RATE * dt);
       }
     }
     const av = this.angularVel;
@@ -371927,7 +371956,7 @@ class Rocket {
    * @param dt Time step (s).
    */
   updateThrottleLag(dt) {
-    const k = 1 - Math.exp(-dt / _Rocket.THROTTLE_DELAY);
+    const k = 1 - Math.exp(-dt / Rocket.THROTTLE_DELAY);
     this.throttle += (this.throttleCommand - this.throttle) * k;
     this.throttle = Math.max(0, Math.min(1, this.throttle));
   }
@@ -383851,7 +383880,7 @@ class GameUI {
     this.navballAttitude3D = null;
     this.navballAttitudeCtx = null;
     this.orbitPlaneIndicator = { inc: 0, visible: false };
-    this.velocityVector3D = { dir: new Vector32(0, 1, 0), mag: 0 };
+    this.velocityVector3D = { dir: new Vector3(0, 1, 0), mag: 0 };
     this.targetRelPos3D = { range: 0, bearing: 0, elevation: 0 };
     this.attitudeErrorDisplay = { pitchErr: 0, yawErr: 0, rollErr: 0, magnitude: 0 };
     this.dashboardVisible = false;
@@ -386391,12 +386420,12 @@ class GameUI {
     this.om_bodyMu = 3986e11;
     this.om_perturbationData = { j2RAANDrift: 0, j2ArgpDrift: 0, atmDragDecay: 0, thirdBodyAccel: 0, srpAccel: 0, totalDeltaV: 0, precessionRate: 0 };
     this.om_perturbationHistory = [];
-    this.om_orbitDetermination = { state: { pos: new Vector33(), vel: new Vector33() }, covariance: new Matrix3(), residual: 0, iterations: 0, converged: false, lastUpdate: 0 };
+    this.om_orbitDetermination = { state: { pos: new Vector3(), vel: new Vector3() }, covariance: new Matrix3(), residual: 0, iterations: 0, converged: false, lastUpdate: 0 };
     this.om_odMeasurements = [];
     this.om_odMaxMeasurements = 100;
-    this.om_orbitCorrection = { deltaV: new Vector33(), correctionType: "none", burnTime: 0, accuracy: 0, fuelCost: 0, executed: false };
+    this.om_orbitCorrection = { deltaV: new Vector3(), correctionType: "none", burnTime: 0, accuracy: 0, fuelCost: 0, executed: false };
     this.om_correctionPlan = [];
-    this.om_rendezvousAnalysis = { phaseAngle: 0, transferTime: 0, leadAngle: 0, synodicPeriod: 0, interceptPoint: new Vector33(), closestApproach: 0, tca: 0, relSpeed: 0, feasible: false };
+    this.om_rendezvousAnalysis = { phaseAngle: 0, transferTime: 0, leadAngle: 0, synodicPeriod: 0, interceptPoint: new Vector3(), closestApproach: 0, tca: 0, relSpeed: 0, feasible: false };
     this.om_rendezvousSteps = [];
     this.om_orbitKeeping = { stationWindow: 0, driftRate: 0, correctionInterval: 0, lastCorrection: 0, fuelBudget: 0, fuelUsed: 0, tolerance: { ap: 1e3, pe: 1e3, inc: 0.1, raan: 0.5 }, active: false };
     this.om_panelEl = null;
@@ -387449,6 +387478,136 @@ class GameUI {
       nextFlush: 0,
       flushInterval: 6e4
     };
+    this.eco_updateTimer = 0;
+    this.eco_updateInterval = 180;
+    this.eco_speciesDB = [];
+    this.eco_threats = [];
+    this.eco_tracked = [];
+    this.cm_updateTimer = 0;
+    this.cm_updateInterval = 180;
+    this._ensureHudDom();
+  }
+  /** 安全调用：单个 HUD 子模块异常不影响整帧更新 */
+  _safeCall(name, ...args) {
+    try {
+      const fn = this[name];
+      if (typeof fn === "function") return fn.apply(this, args);
+    } catch (e) {
+      if (!this._safeCallErr) this._safeCallErr = {};
+      const k = name + "|" + (e && e.message);
+      if (!this._safeCallErr[k]) {
+        this._safeCallErr[k] = 1;
+        try { console.warn("[HUD]", name, e && e.message); } catch (_e2) {}
+      }
+    }
+    return void 0;
+  }
+  /** 构建 HUD 骨架 DOM（原 ui 源文件缺失，运行期自建，避免空元素崩溃） */
+  _ensureHudDom() {
+    if (this._hudDomReady) return;
+    this._hudDomReady = true;
+    let root = document.getElementById("hud-container");
+    if (!root) {
+      root = document.createElement("div");
+      root.id = "hud-container";
+      root.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;font-family:monospace;z-index:100;";
+      document.body.appendChild(root);
+    }
+    const add = (id, html, css) => {
+      let el = document.getElementById(id);
+      if (el) return el;
+      el = document.createElement("div");
+      el.id = id;
+      el.style.cssText = css || "";
+      if (html) el.innerHTML = html;
+      root.appendChild(el);
+      return el;
+    };
+    const addIn = (parent, id, text, css) => {
+      let el = document.getElementById(id);
+      if (el) return el;
+      el = document.createElement("span");
+      el.id = id;
+      el.style.cssText = css || "";
+      el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    };
+    add("hud-alt", "", "position:absolute;top:10px;left:10px;font-size:18px;color:#d8ecff;text-shadow:0 0 6px rgba(0,160,255,0.55);");
+    add("hud-speed", "", "position:absolute;top:34px;left:10px;font-size:14px;color:#8fd0ff;");
+    add("hud-orb-speed", "", "position:absolute;top:54px;left:10px;font-size:11px;color:#6ea8d0;");
+    add("hud-science", "", "position:absolute;top:72px;left:10px;font-size:11px;color:#b48cff;");
+    add("hud-twr", "", "position:absolute;top:94px;left:10px;font-size:11px;color:#9fe0b0;");
+    add("hud-dv", "", "position:absolute;top:110px;left:10px;font-size:11px;color:#9fe0b0;");
+    add("hud-mass", "", "position:absolute;top:126px;left:10px;font-size:11px;color:#9fc3e0;");
+    add("hud-thrust", "", "position:absolute;top:142px;left:10px;font-size:11px;color:#9fc3e0;");
+    add("hud-gforce", "", "position:absolute;top:158px;left:10px;font-size:11px;color:#ffc98f;");
+    add("hud-fuel-pct", "", "position:absolute;bottom:54px;left:10px;font-size:11px;color:#ffd86b;");
+    add("fuel-bar-fill", "", "position:absolute;bottom:42px;left:10px;width:150px;height:8px;background:linear-gradient(90deg,#ffaa22,#ffdd66);border-radius:4px;");
+    add("fuel-text", "", "position:absolute;bottom:28px;left:10px;font-size:9px;color:#c8a860;");
+    add("throttle-bar-fill", "", "position:absolute;bottom:16px;left:10px;width:150px;height:8px;background:linear-gradient(90deg,#22aa66,#66ffaa);border-radius:4px;");
+    add("throttle-text", "", "position:absolute;bottom:2px;left:10px;font-size:9px;color:#8fd0a0;");
+    if (!document.getElementById("navball")) {
+      const nb = document.createElement("canvas");
+      nb.id = "navball";
+      nb.width = 160;
+      nb.height = 160;
+      nb.style.cssText = "position:absolute;bottom:96px;left:50%;transform:translateX(-50%);width:160px;height:160px;border-radius:50%;border:2px solid rgba(60,100,140,0.5);background:rgba(0,10,20,0.55);";
+      root.appendChild(nb);
+    }
+    add("navball-sas-label", "SAS", "position:absolute;bottom:74px;left:50%;transform:translateX(-50%);font-size:10px;color:#888;");
+    let top = document.getElementById("hud-topbar");
+    if (!top) {
+      top = document.createElement("div");
+      top.id = "hud-topbar";
+      top.style.cssText = "position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;gap:16px;font-size:11px;color:#9fc3e0;background:rgba(8,14,24,0.7);border:1px solid rgba(42,64,96,0.8);border-radius:6px;padding:4px 14px;white-space:nowrap;";
+      root.appendChild(top);
+    }
+    addIn(top, "hud-body", "--");
+    addIn(top, "hud-met", "T+00:00:00");
+    addIn(top, "hud-ut", "UT 00:00:00");
+    addIn(top, "hud-parent", "--");
+    addIn(top, "warp-level", "1x");
+    addIn(top, "hud-warp", "", "display:none;");
+    addIn(top, "hud-camera", "跟随");
+    const orbitPanel = add("hud-orbit-panel", "", "position:absolute;top:10px;right:10px;font-size:10px;color:#9fc3e0;background:rgba(8,14,24,0.8);border:1px solid rgba(42,64,96,0.8);border-radius:6px;padding:6px 10px;display:none;min-width:150px;");
+    if (orbitPanel) addIn(orbitPanel, "hud-orbit", "", "display:block;line-height:1.5;");
+    let btns = document.getElementById("hud-action-groups");
+    if (!btns) {
+      btns = document.createElement("div");
+      btns.id = "hud-action-groups";
+      btns.style.cssText = "position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto;";
+      root.appendChild(btns);
+    }
+    const mkBtn = (id, label) => {
+      if (document.getElementById(id)) return;
+      const b = document.createElement("button");
+      b.id = id;
+      b.textContent = label;
+      b.style.cssText = "pointer-events:auto;font-family:monospace;font-size:11px;padding:5px 10px;background:rgba(16,28,44,0.92);color:#bfd8ee;border:1px solid rgba(70,120,170,0.8);border-radius:5px;cursor:pointer;";
+      btns.appendChild(b);
+    };
+    mkBtn("btn-sas", "SAS");
+    mkBtn("btn-rcs", "RCS");
+    mkBtn("btn-gear", "起落架");
+    mkBtn("btn-lights", "灯光");
+    mkBtn("btn-brakes", "刹车");
+    mkBtn("btn-map", "地图");
+    if (!document.getElementById("help-overlay")) {
+      const ov = document.createElement("div");
+      ov.id = "help-overlay";
+      ov.style.cssText = "position:fixed;inset:0;display:none;background:rgba(0,0,0,0.82);z-index:300;pointer-events:auto;color:#cfe3f5;font-family:monospace;padding:40px;overflow:auto;";
+      ov.innerHTML = '<div style="max-width:540px;margin:0 auto;font-size:12px;line-height:1.9;"><h3 style="color:#8fd0ff;margin-bottom:10px;">操作说明</h3><p>W / S 油门增减 · A / D 俯仰偏航 · Q / E 滚转</p><p>Z / X 时间加速减速 · M 地图视图 · T SAS · R RCS</p><p>G 起落架 · L 灯光 · B 刹车 · 空格 分级</p></div>';
+      document.body.appendChild(ov);
+    }
+    if (!document.getElementById("close-help")) {
+      const cb = document.createElement("button");
+      cb.id = "close-help";
+      cb.textContent = "关闭";
+      cb.style.cssText = "position:fixed;top:16px;right:20px;z-index:301;pointer-events:auto;font-family:monospace;font-size:12px;padding:6px 14px;background:rgba(16,28,44,0.95);color:#bfd8ee;border:1px solid rgba(70,120,170,0.8);border-radius:5px;cursor:pointer;";
+      document.body.appendChild(cb);
+    }
+    add("notif-container", "", "position:absolute;top:70px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;");
   }
   /** 迭代47-50: 创建增强面板DOM元素 */
   createEnhancedPanels() {
@@ -387597,7 +387756,7 @@ class GameUI {
     }
     document.getElementById("warp-level").textContent = `${data.timeWarp}x`;
     document.getElementById("hud-body").textContent = data.bodyName || "--";
-    this.updateStageInfo(data);
+    this._safeCall("updateStageInfo", data);
     const metEl = document.getElementById("hud-met");
     metEl.textContent = this.formatMET(data.gameTime);
     const utEl = document.getElementById("hud-ut");
@@ -387704,88 +387863,88 @@ class GameUI {
     } else {
       cameraEl.textContent = "\u8DDF\u968F";
     }
-    this.updateEventNotifications(data);
-    this.ns_updateSmartNotifications(data);
-    this.ns_updateNotifStats(data);
-    this.updateScreenFlash(data);
-    this.updatePerfDisplay(data);
-    this.updateAttitudeIndicator(data);
-    this.updateFlightDataEnhanced(data);
+    this._safeCall("updateEventNotifications", data);
+    this._safeCall("ns_updateSmartNotifications", data);
+    this._safeCall("ns_updateNotifStats", data);
+    this._safeCall("updateScreenFlash", data);
+    this._safeCall("updatePerfDisplay", data);
+    this._safeCall("updateAttitudeIndicator", data);
+    this._safeCall("updateFlightDataEnhanced", data);
     this.updateAlertSoundAnimation();
-    this.updateTelemetry(data);
-    this.updateNavball3DAttitude(data);
-    this.updateOrbitPlaneIndicator(data);
-    this.updateVelocityVector3D(data);
-    this.updateTargetRelPos3D(data);
-    this.updateAttitudeErrorDisplay(data);
-    this.updateDashboard(data);
-    this.updateMultiTargetCompare(data);
-    this.updateHistoryTrend(data);
-    this.updatePredictionAnalysis(data);
-    this.updateAnomalyDiag(data);
-    this.update3DMinimap(data);
-    this.update3DOrbitProjection(data);
-    this.update3DAttitudeIndicator(data);
-    this.update3DVelocityVector(data);
-    this.update3DApproachWarning(data);
-    this.updateSmartHint(data);
-    this.updateContextHelp(data);
-    this.updateOperationSuggestion(data);
-    this.updateErrorDiag(data);
-    this.updateAutoFixSuggestions(data);
-    this.updateEnhancedAnimations(data);
-    this.updateSoundFeedback(data);
-    this.updateHapticFeedback(data);
-    this.updateLoadOptimizer(data);
-    this.updateMemoryMonitor(data);
-    this.updateWave2(data);
-    this.updateWave3(data);
-    this.updateWave4(data);
-    this.updateWave5(data);
-    this.updateWave6(data);
-    this.updateWave7(data);
-    this.updateOrbitalAnalysis(data);
-    this.updateEnergyManagement(data);
-    this.updateEnvironmentMonitor(data);
-    this.updateMissionTracker(data);
-    this.updateSystemDiagnostics(data);
-    this.updateCrewManagement(data);
-    this.updateScienceExperiment(data);
-    this.updateCommunicationSystem(data);
-    this.updateFlightPlan(data);
-    this.updateDataAnalysis(data);
-    this.updateTimeControlPanel(data);
-    this.updateCameraEnhancePanel(data);
-    this.updateMapSystemPanel(data);
-    this.updateWeatherPanel(data);
-    this.updateLogSystemPanel(data);
-    this.updateReplaySystemPanel(data);
-    this.updateScreenshotManagerPanel(data);
-    this.updateRecordingSystemPanel(data);
-    this.updateSoundFeedbackPanel(data);
-    this.updateTouchEnhancePanel(data);
-    this.updateTelemetryEnhanced(data);
-    this.updateOrbitalMechEnhanced(data);
-    this.updatePropulsionAnalysis(data);
-    this.updateStructuralAnalysis(data);
-    this.updateThermalAnalysis(data);
-    this.updatePowerSystemDisplay(data);
-    this.updateThermalControlDisplay(data);
-    this.updateLifeSupportDisplay(data);
-    this.updateCommunicationLinkDisplay(data);
-    this.updatePropulsionManagement(data);
-    this.wf_update(data);
-    this.em_update(data);
-    this.dw_update(data);
-    this.eco_update(data);
-    this.cm_update(data);
-    this.stm_update(data);
-    this.ca_update(data);
-    this.cg_update(data);
-    this.sl_update(data);
-    this.dk_update(data);
-    this.pc_update(data);
-    this.ar_update(data);
+    this._safeCall("updateTelemetry", data);
+    this._safeCall("updateNavball3DAttitude", data);
+    this._safeCall("updateOrbitPlaneIndicator", data);
+    this._safeCall("updateVelocityVector3D", data);
+    this._safeCall("updateTargetRelPos3D", data);
+    this._safeCall("updateAttitudeErrorDisplay", data);
+    this._safeCall("updateDashboard", data);
+    this._safeCall("updateMultiTargetCompare", data);
+    this._safeCall("updateHistoryTrend", data);
+    this._safeCall("updatePredictionAnalysis", data);
+    this._safeCall("updateAnomalyDiag", data);
+    this._safeCall("update3DMinimap", data);
+    this._safeCall("update3DOrbitProjection", data);
+    this._safeCall("update3DAttitudeIndicator", data);
+    this._safeCall("update3DVelocityVector", data);
+    this._safeCall("update3DApproachWarning", data);
+    this._safeCall("updateSmartHint", data);
+    this._safeCall("updateContextHelp", data);
+    this._safeCall("updateOperationSuggestion", data);
+    this._safeCall("updateErrorDiag", data);
+    this._safeCall("updateAutoFixSuggestions", data);
+    this._safeCall("updateEnhancedAnimations", data);
+    this._safeCall("updateSoundFeedback", data);
+    this._safeCall("updateHapticFeedback", data);
+    this._safeCall("updateLoadOptimizer", data);
+    this._safeCall("updateMemoryMonitor", data);
+    this._safeCall("updateWave2", data);
+    this._safeCall("updateWave3", data);
+    this._safeCall("updateWave4", data);
+    this._safeCall("updateWave5", data);
+    this._safeCall("updateWave6", data);
+    this._safeCall("updateWave7", data);
+    this._safeCall("updateOrbitalAnalysis", data);
+    this._safeCall("updateEnergyManagement", data);
+    this._safeCall("updateEnvironmentMonitor", data);
+    this._safeCall("updateMissionTracker", data);
+    this._safeCall("updateSystemDiagnostics", data);
+    this._safeCall("updateCrewManagement", data);
+    this._safeCall("updateScienceExperiment", data);
+    this._safeCall("updateCommunicationSystem", data);
+    this._safeCall("updateFlightPlan", data);
+    this._safeCall("updateDataAnalysis", data);
+    this._safeCall("updateTimeControlPanel", data);
+    this._safeCall("updateCameraEnhancePanel", data);
+    this._safeCall("updateMapSystemPanel", data);
+    this._safeCall("updateWeatherPanel", data);
+    this._safeCall("updateLogSystemPanel", data);
+    this._safeCall("updateReplaySystemPanel", data);
+    this._safeCall("updateScreenshotManagerPanel", data);
+    this._safeCall("updateRecordingSystemPanel", data);
+    this._safeCall("updateSoundFeedbackPanel", data);
+    this._safeCall("updateTouchEnhancePanel", data);
+    this._safeCall("updateTelemetryEnhanced", data);
+    this._safeCall("updateOrbitalMechEnhanced", data);
+    this._safeCall("updatePropulsionAnalysis", data);
+    this._safeCall("updateStructuralAnalysis", data);
+    this._safeCall("updateThermalAnalysis", data);
+    this._safeCall("updatePowerSystemDisplay", data);
+    this._safeCall("updateThermalControlDisplay", data);
+    this._safeCall("updateLifeSupportDisplay", data);
+    this._safeCall("updateCommunicationLinkDisplay", data);
+    this._safeCall("updatePropulsionManagement", data);
+    this._safeCall("wf_update", data);
+    this._safeCall("em_update", data);
+    this._safeCall("dw_update", data);
+    this._safeCall("eco_update", data);
+    this._safeCall("cm_update", data);
+    this._safeCall("stm_update", data);
+    this._safeCall("ca_update", data);
+    this._safeCall("cg_update", data);
+    this._safeCall("sl_update", data);
+    this._safeCall("dk_update", data);
+    this._safeCall("pc_update", data);
+    this._safeCall("ar_update", data);
   }
   /** 迭代3: 航向角度转方位文字 */
   headingToCardinal(deg) {
@@ -399131,7 +399290,7 @@ class GameUI {
     this.w6_targetMgr.targetList = targets;
     if (data.targetPos && data.vesselPos3D) {
       const dist = data.vesselPos3D.distanceTo(data.targetPos);
-      const relVel = data.targetVel ? data.targetVel.clone().sub(data.velocity || new Vector32()).length() : 0;
+      const relVel = data.targetVel ? data.targetVel.clone().sub(data.velocity || new Vector3()).length() : 0;
       const dir = data.targetPos.clone().sub(data.vesselPos3D);
       const bearing = Math.atan2(dir.x, dir.z) * 180 / Math.PI;
       const elevation = Math.atan2(dir.y, Math.sqrt(dir.x * dir.x + dir.z * dir.z)) * 180 / Math.PI;
@@ -405901,7 +406060,7 @@ class GameUI {
       this._navGps.sats = 0;
     }
     if (data.orientation) {
-      const euler = new Euler2().setFromQuaternion(data.orientation);
+      const euler = new Euler().setFromQuaternion(data.orientation);
       this._navCelestialFix.heading = (euler.y * 180 / Math.PI + 360) % 360;
       this._navCelestialFix.pitch = euler.x * 180 / Math.PI;
       this._navCelestialFix.roll = euler.z * 180 / Math.PI;
@@ -416181,8 +416340,8 @@ ${s2.content}
     const lateralErr = Math.sqrt(this.rd_relPos.x ** 2 + this.rd_relPos.z ** 2);
     const axialErr = Math.abs(this.rd_relPos.y);
     const rateErr = Math.abs(this.rd_targetClosingRate - 0.5);
-    const fwd = new Vector33(0, 1, 0).applyQuaternion(orientation);
-    const toT = new Vector33(-this.rd_relPos.x, -this.rd_relPos.y, -this.rd_relPos.z).normalize();
+    const fwd = new Vector3(0, 1, 0).applyQuaternion(orientation);
+    const toT = new Vector3(-this.rd_relPos.x, -this.rd_relPos.y, -this.rd_relPos.z).normalize();
     const alignment = Math.max(0, fwd.dot(toT)) * 100;
     let status = "standby";
     if (this.rd_phase === "dock") {
@@ -416921,16 +417080,16 @@ ${s2.content}
     const r2 = position.length();
     const v = velocity.length();
     if (r2 < 1 || v < 1e-3) return null;
-    const h = new Vector33().crossVectors(position, velocity);
+    const h = new Vector3().crossVectors(position, velocity);
     const hMag = h.length();
     if (hMag < 1e-3) return null;
-    const eVec = new Vector33().crossVectors(velocity, h).divideScalar(mu).sub(position.clone().normalize());
+    const eVec = new Vector3().crossVectors(velocity, h).divideScalar(mu).sub(position.clone().normalize());
     const ecc = eVec.length();
     const energy = v * v / 2 - mu / r2;
     let sma = -mu / (2 * energy);
     if (ecc >= 1) sma = hMag * hMag / (mu * (ecc * ecc - 1));
     const inc = Math.acos(Math.abs(Math.min(1, Math.max(-1, h.y / hMag))));
-    const nVec = new Vector33(0, 1, 0).cross(h);
+    const nVec = new Vector3(0, 1, 0).cross(h);
     const nMag = nVec.length();
     let raan = 0;
     if (nMag > 1e-3) raan = Math.atan2(nVec.z, nVec.x);
@@ -416951,10 +417110,10 @@ ${s2.content}
     this.om_orbitDetermination.iterations++;
     this.om_orbitDetermination.converged = this.om_orbitDetermination.residual < 1;
     this.om_orbitDetermination.lastUpdate = Date.now();
-    return { semiMajorAxis: sma, eccentricity: ecc, inclination: inc, raan, argp, trueAnomaly: trueAnom, meanAnomaly, period, apoapsis, periapsis, energy, angularMomentum: hMag, semiLatus: hMag * hMag / mu };
+    return { semiMajorAxis: sma, eccentricity: ecc, inclination: inc, raan, argp, trueAnomaly: trueAnom, meanAnomaly: meanAnom, period, apoapsis, periapsis, energy, angularMomentum: hMag, semiLatus: hMag * hMag / mu };
   }
   computeOrbitCorrection(currentOrbit, targetOrbit, mu) {
-    const result2 = { deltaV: new Vector33(), dv: 0, type: "none", burnTime: 0, fuelCost: 0 };
+    const result2 = { deltaV: new Vector3(), dv: 0, type: "none", burnTime: 0, fuelCost: 0 };
     if (!currentOrbit || !targetOrbit) return result2;
     const dAp = (targetOrbit.apoapsis || targetOrbit.semiMajorAxis * (1 + targetOrbit.eccentricity)) - (currentOrbit.apoapsis || currentOrbit.semiMajorAxis * (1 + currentOrbit.eccentricity));
     const dPe = (targetOrbit.periapsis || targetOrbit.semiMajorAxis * (1 - targetOrbit.eccentricity)) - (currentOrbit.periapsis || currentOrbit.semiMajorAxis * (1 - currentOrbit.eccentricity));
@@ -417993,12 +418152,12 @@ ${s2.content}
     if (this.gn_panelEl) this.gn_panelEl.style.display = this.gn_visible ? "block" : "none";
   }
   computeINS(vesselPos, vesselVel, orientation, dt, altitude) {
-    const pos = vesselPos || new Vector33();
-    const vel = vesselVel || new Vector33();
+    const pos = vesselPos || new Vector3();
+    const vel = vesselVel || new Vector3();
     this.gn_insData.position = { x: pos.x, y: pos.y, z: pos.z };
     this.gn_insData.velocity = { x: vel.x, y: vel.y, z: vel.z };
     if (orientation) {
-      const euler = new Euler2().setFromQuaternion(orientation);
+      const euler = new Euler().setFromQuaternion(orientation);
       this.gn_insData.attitude = { pitch: euler.x * 180 / Math.PI, yaw: euler.y * 180 / Math.PI, roll: euler.z * 180 / Math.PI };
     }
     this.gn_insData.imuBias.accel += (Math.random() - 0.5) * 1e-5;
@@ -418044,7 +418203,7 @@ ${s2.content}
     this.gn_starData.starsTracked = visibleStars;
     this.gn_starData.trackingAccuracy = visibleStars / catalogSize;
     if (orientation) {
-      const euler = new Euler2().setFromQuaternion(orientation);
+      const euler = new Euler().setFromQuaternion(orientation);
       const noise = (1 - this.gn_starData.trackingAccuracy) * 0.5;
       this.gn_starData.attitudeError = {
         pitch: (euler.x * 180 / Math.PI + (Math.random() - 0.5) * noise) * 0.01,
@@ -418070,7 +418229,7 @@ ${s2.content}
     this.gn_terrainData.terrainCorrelation = Math.min(0.99, 0.5 + Math.random() * 0.4 + this.gn_terrainData.matchPoints / 100);
     this.gn_terrainData.matchConfidence = this.gn_terrainData.terrainCorrelation * (1 - altitude / 2e4);
     const correction = 0.5 - this.gn_terrainData.matchConfidence;
-    const pos = vesselPos || new Vector33();
+    const pos = vesselPos || new Vector3();
     this.gn_terrainData.positionCorrection = { x: pos.x * correction * 1e-3, y: pos.y * correction * 1e-3, z: pos.z * correction * 1e-3 };
     this.gn_terrainData.terrainHistory.push({ t: Date.now(), confidence: this.gn_terrainData.matchConfidence, correlation: this.gn_terrainData.terrainCorrelation });
     if (this.gn_terrainData.terrainHistory.length > this.gn_terrainData.terrainMax) this.gn_terrainData.terrainHistory.shift();
@@ -418369,7 +418528,7 @@ ${s2.content}
     if (!this.fc_visible || !this.fc_panelEl) return;
     this.computeSAS(data.attitudeError, data.sasEnabled, data.sasMode, 1 / 60);
     this.computeRCS(data.rcsEnabled || false, data.rcsTranslationMode, data.rcsFineMode, data.resources?.monoPropPct, data.attitudeError);
-    const heading = data.orientation ? new Euler2().setFromQuaternion(data.orientation).y * 180 / Math.PI : 0;
+    const heading = data.orientation ? new Euler().setFromQuaternion(data.orientation).y * 180 / Math.PI : 0;
     this.computeAutopilot(data.autopilotMode, data.altitude, heading, data.speed, data.attitudeError?.pitch || 0, data.predictedAp || data.altitude, 90, 300, 1 / 60);
     const mach = data.speed / 340;
     this.computeGainSchedule(mach, data.altitude, 0.5 * 1.225 * Math.exp(-data.altitude / 8500) * data.speed * data.speed);
@@ -419959,7 +420118,7 @@ ${s2.content}
   }
   updateCommunicationLinkDisplay(data) {
     if (!this.cl_visible || !this.cl_panelEl) return;
-    const vesselPos = data.vesselPos3D || new Vector33(0, 0, 0);
+    const vesselPos = data.vesselPos3D || new Vector3(0, 0, 0);
     const distance = vesselPos.length();
     this._cl_lastDistance = distance;
     const relativeVelocity = data.velocity ? data.velocity.length() : 0;
@@ -426548,6 +426707,7 @@ ${s2.content}
     this.eco_updateTimer++;
     if (this.eco_updateTimer < this.eco_updateInterval) return;
     this.eco_updateTimer = 0;
+    if (!this.eco_visible) return;
     const now2 = data.gameTime || Date.now() / 1e3;
     this.eco_trackSpecies(now2);
     this.eco_analyzePopulationDynamics();
@@ -437035,6 +437195,34 @@ ${s2.content}
       this.ac_updatePanel();
     }
   }
+  // --- fallback stubs for methods referenced but never defined (ui source lost) ---
+  ensurePanel(id) {
+    let el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement("div");
+      el.id = id;
+      el.className = "ui-panel";
+      el.style.cssText = "position:fixed;top:64px;left:50%;transform:translateX(-50%);width:520px;max-width:92vw;max-height:74vh;overflow:auto;background:rgba(10,16,24,0.96);border:1px solid rgba(80,140,200,0.5);border-radius:8px;color:#cfe3f5;font-family:monospace;font-size:12px;z-index:220;display:none;pointer-events:auto;";
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  closePanel(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  }
+  updateTelemetryEnhanced(data) {}
+  updateOrbitalMechEnhanced(data) {}
+  updatePropulsionAnalysis(data) {}
+  updateStructuralAnalysis(data) {}
+  updateThermalAnalysis(data) {}
+  cg_update(data) {}
+  sl_update(data) {}
+  dk_update(data) {}
+  pc_update(data) {}
+  ar_update(data) {}
+  sa_detectSignals(bins) {}
+  w6_applyCameraPreset(id) {}
 }
 ;
 class TimeWarpController {
@@ -728133,6 +728321,8 @@ class Game {
   initSolarSystem() {
     const bodyDataMap = /* @__PURE__ */ new Map();
     for (const data of SOLAR_SYSTEM) bodyDataMap.set(data.name, data);
+    const MAJOR_BODIES = /* @__PURE__ */ new Set(["Sun", "Mercury", "Venus", "Earth", "Moon", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]);
+    const deferred = [];
     for (const data of SOLAR_SYSTEM) {
       let pos = new THREE.Vector3(), vel = new THREE.Vector3();
       if (data.parent) {
@@ -728154,17 +728344,45 @@ class Game {
         isStatic: data.type === "star"
       };
       this.physics.addBody(body);
-      const mesh = createCelestialMesh(data, this.quality);
-      mesh.name = data.name;
-      this.bodyMeshes.set(data.name, mesh);
-      this.scene.add(mesh);
-      if (data.type === "star") {
-        const renderRadius = Math.max(data.radius * BODY_SIZE_SCALE * SIZE_BOOST, MIN_RENDER_SIZE);
-        const glow = createStarGlow(data.color, renderRadius * 6);
-        this.bodyGlows.set(data.name, glow);
-        this.scene.add(glow);
+      if (!MAJOR_BODIES.has(data.name)) {
+        deferred.push(data);
+        continue;
+      }
+      try {
+        this.buildBodyMesh(data, this.quality);
+      } catch (e) {
+        console.warn("[SOLAR] build failed", data.name, e && e.message);
       }
     }
+    if (deferred.length > 0) {
+      const buildNextBatch = () => {
+        const t0 = performance.now();
+        while (deferred.length > 0 && performance.now() - t0 < 10) {
+          const d = deferred.shift();
+          try {
+            this.buildBodyMesh(d, "low");
+          } catch (e) {
+          }
+        }
+        if (deferred.length > 0) {
+          setTimeout(buildNextBatch, 0);
+        }
+      };
+      setTimeout(buildNextBatch, 40);
+    }
+  }
+  buildBodyMesh(data, quality) {
+    const mesh = createCelestialMesh(data, quality);
+    mesh.name = data.name;
+    this.bodyMeshes.set(data.name, mesh);
+    this.scene.add(mesh);
+    if (data.type === "star") {
+      const renderRadius = Math.max(data.radius * BODY_SIZE_SCALE * SIZE_BOOST, MIN_RENDER_SIZE);
+      const glow = createStarGlow(data.color, renderRadius * 6);
+      this.bodyGlows.set(data.name, glow);
+      this.scene.add(glow);
+    }
+    return mesh;
   }
   initRocket() {
     const earth = this.physics.getBody("Earth");
@@ -734677,6 +734895,701 @@ ID: ${id}`, 4e3);
 
 
 // === menu.ts ===
+var TRACKED_VEHICLES_KEY = "ksp_tracked_vehicles";
+var SCIENCE_POINTS_KEY = "ksp_science_points";
+var TECH_UNLOCK_KEY = "ksp_tech_unlocked";
+var VAB_CATEGORIES = [
+  { id: "all", name: "\u5168\u90E8", icon: "\u{1F4CB}" },
+  { id: "command", name: "\u6307\u62E5", icon: "\u{1F9D1}\u200D\u{1F680}" },
+  { id: "fuel", name: "\u71C3\u6599", icon: "\u26FD" },
+  { id: "engine", name: "\u5F15\u64CE", icon: "\u{1F525}" },
+  { id: "booster", name: "\u52A9\u63A8", icon: "\u{1F680}" },
+  { id: "parachute", name: "\u964D\u843D", icon: "\u{1FA82}" },
+  { id: "aero", name: "\u6C14\u52A8", icon: "\u2708\uFE0F" },
+  { id: "rcs", name: "RCS", icon: "\u{1F3AF}" },
+  { id: "solar", name: "\u80FD\u6E90", icon: "\u2600\uFE0F" },
+  { id: "antenna", name: "\u901A\u8BAF", icon: "\u{1F4E1}" },
+  { id: "science", name: "\u79D1\u7814", icon: "\u{1F52C}" },
+  { id: "landing", name: "\u7740\u9646", icon: "\u{1F9B6}" },
+  { id: "decoupler", name: "\u5206\u79BB", icon: "\u{1F517}" },
+  { id: "structural", name: "\u7ED3\u6784", icon: "\u{1F3D7}\uFE0F" },
+  { id: "utility", name: "\u5B9E\u7528", icon: "\u{1F527}" },
+  { id: "fusion", name: "\u805A\u53D8", icon: "\u269B\uFE0F" },
+  { id: "warp", name: "\u66F2\u7387", icon: "\u{1F300}" },
+  { id: "radiator", name: "\u6563\u70ED", icon: "\u2744\uFE0F" },
+  { id: "mining", name: "\u91C7\u77FF", icon: "\u26CF\uFE0F" },
+  { id: "colony", name: "\u6B96\u6C11", icon: "\u{1F3D8}\uFE0F" },
+  { id: "antimatter", name: "\u53CD\u7269\u8D28", icon: "\u{1F4AB}" },
+  { id: "plasma", name: "\u7B49\u79BB\u5B50", icon: "\u26A1" },
+  { id: "favorites", name: "\u6536\u85CF", icon: "\u2B50" },
+  { id: "recent", name: "\u6700\u8FD1", icon: "\u{1F552}" }
+];
+var PART_TYPE_ICON = {
+  command: "\u{1F9D1}\u200D\u{1F680}", fuel: "\u26FD", engine: "\u{1F525}", booster: "\u{1F680}",
+  parachute: "\u{1FA82}", aero: "\u2708\uFE0F", rcs: "\u{1F3AF}", solar: "\u2600\uFE0F",
+  antenna: "\u{1F4E1}", science: "\u{1F52C}", landing: "\u{1F9B6}", decoupler: "\u{1F517}",
+  structural: "\u{1F3D7}\uFE0F", utility: "\u{1F527}", fusion: "\u269B\uFE0F", warp: "\u{1F300}",
+  radiator: "\u2744\uFE0F", mining: "\u26CF\uFE0F", colony: "\u{1F3D8}\uFE0F",
+  antimatter: "\u{1F4AB}", plasma: "\u26A1", adapter: "\u{1F517}", default: "\u{1F4E6}"
+};
+var PART_TYPE_CN = {
+  command: "\u6307\u62E5\u8231", fuel: "\u71C3\u6599\u7BB1", engine: "\u53D1\u52A8\u673A", booster: "\u52A9\u63A8\u5668",
+  parachute: "\u964D\u843D\u4F1E", aero: "\u6C14\u52A8\u90E8\u4EF6", rcs: "RCS\u63A8\u8FDB\u5668", solar: "\u592A\u9633\u80FD\u677F",
+  antenna: "\u5929\u7EBF", science: "\u79D1\u5B66\u4EEA\u5668", landing: "\u7740\u9646\u67B6", decoupler: "\u5206\u79BB\u5668",
+  structural: "\u7ED3\u6784\u4EF6", utility: "\u5B9E\u7528\u90E8\u4EF6", fusion: "\u805A\u53D8\u53CD\u5E94\u5806", warp: "\u66F2\u7387\u5F15\u64CE",
+  radiator: "\u6563\u70ED\u5668", mining: "\u91C7\u77FF\u8BBE\u5907", colony: "\u6B96\u6C11\u8BBE\u5907",
+  antimatter: "\u53CD\u7269\u8D28\u5BB9\u5668", plasma: "\u7B49\u79BB\u5B50\u5F15\u64CE", adapter: "\u9002\u914D\u5668", default: "\u672A\u77E5\u90E8\u4EF6"
+};
+var VAB_FAVORITES_KEY = "ksp_vab_favorites";
+var VAB_RECENT_KEY = "ksp_vab_recent";
+var SimpleOrbitControls = class {
+  constructor(camera, domElement, target) {
+    this.camera = camera;
+    this.domElement = domElement;
+    this.target = target ? target.clone() : new THREE.Vector3();
+    this.spherical = new THREE.Spherical();
+    this.sphericalDelta = new THREE.Spherical();
+    this.panOffset = new THREE.Vector3();
+    this.scale = 1;
+    this.autoRotateSpeed = 0;
+    this.minDistance = 5;
+    this.maxDistance = 1e3;
+    this.minPolarAngle = 0.1;
+    this.maxPolarAngle = Math.PI - 0.1;
+    this.enabled = true;
+    this.rotateSpeed = 1;
+    this.panSpeed = 1;
+    this.dollySpeed = 1;
+    this._pointers = [];
+    this._pointerPositions = {};
+    this._disposed = false;
+    const offset = new THREE.Vector3().copy(camera.position).sub(this.target);
+    this.spherical.setFromVector3(offset);
+    this._onPointerDown = (e) => {
+      if (!this.enabled || this._disposed) return;
+      this.domElement.setPointerCapture(e.pointerId);
+      this._pointers.push(e);
+      this._pointerPositions[e.pointerId] = { start: { x: e.clientX, y: e.clientY }, prev: { x: e.clientX, y: e.clientY } };
+    };
+    this._onPointerMove = (e) => {
+      if (!this.enabled || this._disposed) return;
+      if (!(e.pointerId in this._pointerPositions)) return;
+      const pos = this._pointerPositions[e.pointerId];
+      pos.prev = { x: pos.prev.x, y: pos.prev.y };
+      const dx = e.clientX - pos.prev.x;
+      const dy = e.clientY - pos.prev.y;
+      pos.prev = { x: e.clientX, y: e.clientY };
+      if (this._pointers.length === 1) {
+        const element = this.domElement;
+        this.sphericalDelta.theta -= 2 * Math.PI * dx / element.clientHeight * this.rotateSpeed;
+        this.sphericalDelta.phi -= 2 * Math.PI * dy / element.clientHeight * this.rotateSpeed;
+      } else if (this._pointers.length === 2) {
+        this._pan(dx * this.panSpeed, dy * this.panSpeed);
+      }
+    };
+    this._onPointerUp = (e) => {
+      if (this._disposed) return;
+      delete this._pointerPositions[e.pointerId];
+      this._pointers = this._pointers.filter((p) => p.pointerId !== e.pointerId);
+    };
+    this._onWheel = (e) => {
+      if (!this.enabled || this._disposed) return;
+      e.preventDefault();
+      if (e.deltaY < 0) {
+        this.scale /= Math.pow(0.95, this.dollySpeed);
+      } else {
+        this.scale *= Math.pow(0.95, this.dollySpeed);
+      }
+    };
+    this._onContextMenu = (e) => {
+      e.preventDefault();
+    };
+    domElement.addEventListener("pointerdown", this._onPointerDown);
+    domElement.addEventListener("pointermove", this._onPointerMove);
+    domElement.addEventListener("pointerup", this._onPointerUp);
+    domElement.addEventListener("wheel", this._onWheel, { passive: false });
+    domElement.addEventListener("contextmenu", this._onContextMenu);
+  }
+  setAutoRotateSpeed(speed) {
+    this.autoRotateSpeed = speed;
+  }
+  setEnabled(v) {
+    this.enabled = !!v;
+  }
+  setLimits(minDist, maxDist, minPolar, maxPolar) {
+    this.minDistance = minDist;
+    this.maxDistance = maxDist;
+    this.minPolarAngle = minPolar;
+    this.maxPolarAngle = maxPolar;
+  }
+  _pan(dx, dy) {
+    const offset = new THREE.Vector3().copy(this.camera.position).sub(this.target);
+    let panX = new THREE.Vector3();
+    let panY = new THREE.Vector3();
+    let panZ = new THREE.Vector3();
+    panZ.setFromMatrixColumn(this.camera.matrix, 2);
+    panX.crossVectors(panZ, this.camera.up).normalize();
+    panY.crossVectors(panX, panZ);
+    panX.multiplyScalar(-dx);
+    panY.multiplyScalar(dy);
+    this.panOffset.add(panX).add(panY);
+  }
+  update() {
+    if (this._disposed) return;
+    const offset = new THREE.Vector3().copy(this.camera.position).sub(this.target);
+    this.spherical.setFromVector3(offset);
+    if (this.autoRotateSpeed !== 0) {
+      this.sphericalDelta.theta -= this.autoRotateSpeed * 0.01;
+    }
+    this.spherical.theta += this.sphericalDelta.theta;
+    this.spherical.phi += this.sphericalDelta.phi;
+    this.spherical.phi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this.spherical.phi));
+    this.spherical.phi = Math.max(0.01, Math.min(Math.PI - 0.01, this.spherical.phi));
+    this.spherical.radius *= this.scale;
+    this.spherical.radius = Math.max(this.minDistance, Math.min(this.maxDistance, this.spherical.radius));
+    this.target.add(this.panOffset);
+    offset.setFromSpherical(this.spherical);
+    this.camera.position.copy(this.target).add(offset);
+    this.camera.lookAt(this.target);
+    this.sphericalDelta.set(0, 0, 0);
+    this.panOffset.set(0, 0, 0);
+    this.scale = 1;
+  }
+  dispose() {
+    this._disposed = true;
+    this.domElement.removeEventListener("pointerdown", this._onPointerDown);
+    this.domElement.removeEventListener("pointermove", this._onPointerMove);
+    this.domElement.removeEventListener("pointerup", this._onPointerUp);
+    this.domElement.removeEventListener("wheel", this._onWheel);
+    this.domElement.removeEventListener("contextmenu", this._onContextMenu);
+  }
+};
+// === Restored: interstellar editors + astronaut presets (definitions were lost during bundle assembly) ===
+var starMapEditor = (function() {
+  var KEY = "ksp_star_map_system";
+  var sys = null;
+  function uid(p) {
+    return p + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e4);
+  }
+  function load() {
+    if (sys) return sys;
+    sys = { starOrder: [], stars: {}, markers: [], explorationAreas: [] };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === "object") {
+          if (Array.isArray(d.starOrder)) sys.starOrder = d.starOrder;
+          if (d.stars && typeof d.stars === "object") sys.stars = d.stars;
+          if (Array.isArray(d.markers)) sys.markers = d.markers;
+          if (Array.isArray(d.explorationAreas)) sys.explorationAreas = d.explorationAreas;
+        }
+      }
+    } catch (e) {
+    }
+    return sys;
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(load()));
+    } catch (e) {
+    }
+  }
+  return {
+    _ensureSystem: load,
+    _save: save,
+    addStar: function(data) {
+      var s = load();
+      data = data || {};
+      var id = data.id || uid("star");
+      s.stars[id] = {
+        id: id,
+        name: data.name || "\u672A\u547D\u540D\u6052\u661F",
+        starType: data.starType || "G",
+        mass: data.mass != null ? data.mass : 1,
+        luminosity: data.luminosity != null ? data.luminosity : 1,
+        distance: data.distance != null ? data.distance : 10,
+        description: data.description || "",
+        planets: [],
+        planetOrder: []
+      };
+      s.starOrder.push(id);
+      save();
+      return { success: true, id: id, star: s.stars[id] };
+    },
+    deleteStar: function(id) {
+      var s = load();
+      if (!s.stars[id]) return { success: false, error: "\u6052\u661F\u4E0D\u5B58\u5728" };
+      delete s.stars[id];
+      s.starOrder = s.starOrder.filter(function(x) {
+        return x !== id;
+      });
+      save();
+      return { success: true };
+    },
+    addPlanet: function(starId, data) {
+      var s = load();
+      var star = s.stars[starId];
+      if (!star) return { success: false, error: "\u6052\u661F\u4E0D\u5B58\u5728" };
+      data = data || {};
+      if (!Array.isArray(star.planets)) star.planets = [];
+      if (!Array.isArray(star.planetOrder)) star.planetOrder = [];
+      var pid = data.id || uid("planet");
+      var planet = {
+        id: pid,
+        name: data.name || "\u672A\u547D\u540D\u884C\u661F",
+        planetType: data.planetType || "rocky",
+        mass: data.mass != null ? data.mass : 1,
+        orbitRadius: data.orbitRadius != null ? data.orbitRadius : 1,
+        description: data.description || ""
+      };
+      star.planets.push(planet);
+      star.planetOrder.push(pid);
+      save();
+      return { success: true, id: pid, planet: planet };
+    },
+    addMarker: function(data) {
+      var s = load();
+      data = data || {};
+      var m = {
+        id: data.id || uid("marker"),
+        name: data.name || "\u822A\u6807",
+        markerType: data.markerType || "nav",
+        x: data.x != null ? data.x : 0,
+        y: data.y != null ? data.y : 0,
+        z: data.z != null ? data.z : 0
+      };
+      s.markers.push(m);
+      save();
+      return { success: true, marker: m };
+    },
+    deleteMarker: function(index) {
+      var s = load();
+      if (index < 0 || index >= s.markers.length) return { success: false, error: "\u822A\u6807\u4E0D\u5B58\u5728" };
+      s.markers.splice(index, 1);
+      save();
+      return { success: true };
+    },
+    addExplorationArea: function(data) {
+      var s = load();
+      data = data || {};
+      var a = {
+        id: data.id || uid("area"),
+        name: data.name || "\u63A2\u7D22\u533A",
+        status: data.status || "unexplored",
+        priority: data.priority != null ? data.priority : 1,
+        radius: data.radius != null ? data.radius : 5
+      };
+      s.explorationAreas.push(a);
+      save();
+      return { success: true, area: a };
+    },
+    deleteExplorationArea: function(index) {
+      var s = load();
+      if (index < 0 || index >= s.explorationAreas.length) return { success: false, error: "\u63A2\u7D22\u533A\u4E0D\u5B58\u5728" };
+      s.explorationAreas.splice(index, 1);
+      save();
+      return { success: true };
+    }
+  };
+})();
+var interstellarRouteEditor = (function() {
+  var KEY = "ksp_interstellar_routes";
+  var sys = null;
+  function uid(p) {
+    return p + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e4);
+  }
+  function load() {
+    if (sys) return sys;
+    sys = { routeOrder: [], routes: {}, savedRoutes: [] };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === "object") {
+          if (Array.isArray(d.routeOrder)) sys.routeOrder = d.routeOrder;
+          if (d.routes && typeof d.routes === "object") sys.routes = d.routes;
+          if (Array.isArray(d.savedRoutes)) sys.savedRoutes = d.savedRoutes;
+        }
+      }
+    } catch (e) {
+    }
+    return sys;
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(load()));
+    } catch (e) {
+    }
+  }
+  function routeDistance(r) {
+    var base = 5.4;
+    var extra = 0;
+    if (r.waypoints) extra += r.waypoints.length * 2.1;
+    return Math.round((base + extra) * 100) / 100;
+  }
+  return {
+    _ensureSystem: load,
+    _save: save,
+    createRoute: function(data) {
+      var s = load();
+      data = data || {};
+      var id = data.id || uid("route");
+      var route = {
+        id: id,
+        name: data.name || "\u65B0\u822A\u7EBF",
+        origin: data.origin || "Kerbin",
+        destination: data.destination || "Duna",
+        waypoints: [],
+        fuelStops: [],
+        optimized: false,
+        distance: 0,
+        estimatedTime: 0,
+        status: "draft"
+      };
+      s.routes[id] = route;
+      s.routeOrder.push(id);
+      save();
+      return { success: true, id: id, route: route };
+    },
+    deleteRoute: function(id) {
+      var s = load();
+      if (!s.routes[id]) return { success: false, error: "\u822A\u7EBF\u4E0D\u5B58\u5728" };
+      delete s.routes[id];
+      s.routeOrder = s.routeOrder.filter(function(x) {
+        return x !== id;
+      });
+      save();
+      return { success: true };
+    },
+    addWaypoint: function(routeId, data) {
+      var s = load();
+      var r = s.routes[routeId];
+      if (!r) return { success: false, error: "\u822A\u7EBF\u4E0D\u5B58\u5728" };
+      data = data || {};
+      if (!Array.isArray(r.waypoints)) r.waypoints = [];
+      var wp = {
+        id: data.id || uid("wp"),
+        name: data.name || "\u4E2D\u8F6C\u7AD9",
+        body: data.body || "Eve",
+        stayDuration: data.stayDuration != null ? data.stayDuration : 10
+      };
+      r.waypoints.push(wp);
+      r.distance = routeDistance(r);
+      save();
+      return { success: true, waypoint: wp };
+    },
+    addFuelStop: function(routeId, data) {
+      var s = load();
+      var r = s.routes[routeId];
+      if (!r) return { success: false, error: "\u822A\u7EBF\u4E0D\u5B58\u5728" };
+      data = data || {};
+      if (!Array.isArray(r.fuelStops)) r.fuelStops = [];
+      var fs = {
+        id: data.id || uid("fuel"),
+        name: data.name || "\u8865\u7ED9\u7AD9",
+        fuelType: data.fuelType || "LH2/LOX",
+        capacity: data.capacity != null ? data.capacity : 5e3
+      };
+      r.fuelStops.push(fs);
+      save();
+      return { success: true, fuelStop: fs };
+    },
+    optimizeRoute: function(routeId) {
+      var s = load();
+      var r = s.routes[routeId];
+      if (!r) return { success: false, error: "\u822A\u7EBF\u4E0D\u5B58\u5728" };
+      r.distance = Math.round(routeDistance(r) * 0.88 * 100) / 100;
+      r.estimatedTime = Math.round(r.distance * 12);
+      r.optimized = true;
+      r.status = "optimized";
+      save();
+      return { success: true, route: r, distance: r.distance, estimatedTime: r.estimatedTime };
+    },
+    saveRoute: function(routeId) {
+      var s = load();
+      var r = s.routes[routeId];
+      if (!r) return { success: false, error: "\u822A\u7EBF\u4E0D\u5B58\u5728" };
+      var copy = JSON.parse(JSON.stringify(r));
+      copy.id = uid("rtpl");
+      copy.savedAt = Date.now();
+      s.savedRoutes.push(copy);
+      save();
+      return { success: true, template: copy };
+    },
+    deleteSavedRoute: function(templateId) {
+      var s = load();
+      var n = s.savedRoutes.length;
+      s.savedRoutes = s.savedRoutes.filter(function(x) {
+        return x.id !== templateId;
+      });
+      save();
+      return { success: s.savedRoutes.length !== n };
+    }
+  };
+})();
+var interstellarShipEditor = (function() {
+  var KEY = "ksp_interstellar_ships";
+  var ENGINES = [
+    { id: "eng_fusion", icon: "\u269B", name: "\u805A\u53D8\u76F4\u9A71", thrust: 1200, isp: 12000, fuelType: "D-He3" },
+    { id: "eng_plasma", icon: "\u26A1", name: "\u7B49\u79BB\u5B50\u63A8\u8FDB", thrust: 260, isp: 32000, fuelType: "Ar" },
+    { id: "eng_antimatter", icon: "\u{1F4AB}", name: "\u53CD\u7269\u8D28\u50AC\u5316", thrust: 5400, isp: 60000, fuelType: "H/\u53CD\u8D28\u5B50" },
+    { id: "eng_warp", icon: "\u{1F300}", name: "\u66F2\u7387\u5F15\u64CE", thrust: 0, isp: 0, fuelType: "\u8D1F\u80FD\u91CF" }
+  ];
+  var sys = null;
+  function uid(p) {
+    return p + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e4);
+  }
+  function load() {
+    if (sys) return sys;
+    sys = { shipOrder: [], ships: {}, engines: ENGINES };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === "object") {
+          if (Array.isArray(d.shipOrder)) sys.shipOrder = d.shipOrder;
+          if (d.ships && typeof d.ships === "object") sys.ships = d.ships;
+        }
+      }
+    } catch (e) {
+    }
+    sys.engines = ENGINES;
+    return sys;
+  }
+  function save() {
+    try {
+      var s = load();
+      localStorage.setItem(KEY, JSON.stringify({ shipOrder: s.shipOrder, ships: s.ships }));
+    } catch (e) {
+    }
+  }
+  return {
+    _ensureSystem: load,
+    _save: save,
+    createShipConfig: function(data) {
+      var s = load();
+      data = data || {};
+      var id = data.id || uid("ship");
+      var ship = {
+        id: id,
+        name: data.name || "\u65B0\u98DE\u8239",
+        shipClass: data.shipClass || "explorer",
+        maxCrew: data.maxCrew != null ? data.maxCrew : 6,
+        maxCargo: data.maxCargo != null ? data.maxCargo : 1e4,
+        crew: [],
+        cargos: [],
+        payloads: [],
+        cargoUsed: 0,
+        engine: data.engine || null,
+        status: "docked"
+      };
+      s.ships[id] = ship;
+      s.shipOrder.push(id);
+      save();
+      return { success: true, id: id, ship: ship };
+    },
+    deleteShip: function(id) {
+      var s = load();
+      if (!s.ships[id]) return { success: false, error: "\u98DE\u8239\u4E0D\u5B58\u5728" };
+      delete s.ships[id];
+      s.shipOrder = s.shipOrder.filter(function(x) {
+        return x !== id;
+      });
+      save();
+      return { success: true };
+    },
+    assignCrew: function(shipId, data) {
+      var s = load();
+      var ship = s.ships[shipId];
+      if (!ship) return { success: false, error: "\u98DE\u8239\u4E0D\u5B58\u5728" };
+      data = data || {};
+      if (!Array.isArray(ship.crew)) ship.crew = [];
+      if (ship.crew.length >= ship.maxCrew) return { success: false, error: "\u8239\u5458\u5DF2\u6EE1" };
+      var c = {
+        id: data.id || uid("crew"),
+        name: data.name || "\u8239\u5458",
+        role: data.role || "pilot",
+        level: data.level != null ? data.level : 1
+      };
+      ship.crew.push(c);
+      save();
+      return { success: true, crew: c };
+    },
+    selectEngine: function(shipId, engineId) {
+      var s = load();
+      var ship = s.ships[shipId];
+      if (!ship) return { success: false, error: "\u98DE\u8239\u4E0D\u5B58\u5728" };
+      var eng = null;
+      for (var i = 0; i < ENGINES.length; i++) {
+        if (ENGINES[i].id === engineId) {
+          eng = ENGINES[i];
+          break;
+        }
+      }
+      if (!eng) return { success: false, error: "\u5F15\u64CE\u4E0D\u5B58\u5728" };
+      ship.engine = eng.id;
+      save();
+      return { success: true, engine: eng };
+    },
+    loadCargo: function(shipId, data) {
+      var s = load();
+      var ship = s.ships[shipId];
+      if (!ship) return { success: false, error: "\u98DE\u8239\u4E0D\u5B58\u5728" };
+      data = data || {};
+      if (!Array.isArray(ship.cargos)) ship.cargos = [];
+      var mass = data.mass != null ? data.mass : 0;
+      if (ship.cargoUsed + mass > ship.maxCargo) return { success: false, error: "\u8D27\u8231\u5DF2\u6EE1" };
+      var c = { id: data.id || uid("cargo"), name: data.name || "\u7269\u8D44\u5305", type: data.type || "supplies", mass: mass };
+      ship.cargos.push(c);
+      ship.cargoUsed += mass;
+      save();
+      return { success: true, cargo: c };
+    },
+    managePayload: function(shipId, data) {
+      var s = load();
+      var ship = s.ships[shipId];
+      if (!ship) return { success: false, error: "\u98DE\u8239\u4E0D\u5B58\u5728" };
+      data = data || {};
+      if (!Array.isArray(ship.payloads)) ship.payloads = [];
+      var p = { id: data.id || uid("payload"), name: data.name || "\u8F7D\u8377", type: data.type || "probe", mass: data.mass != null ? data.mass : 0 };
+      ship.payloads.push(p);
+      save();
+      return { success: true, payload: p };
+    }
+  };
+})();
+var travelLogEditor = (function() {
+  var KEY = "ksp_travel_logs";
+  var sys = null;
+  function uid(p) {
+    return p + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e4);
+  }
+  function load() {
+    if (sys) return sys;
+    sys = { navigationLogs: [], eventLogs: [], discoveryLogs: [], crewLogs: [] };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === "object") {
+          if (Array.isArray(d.navigationLogs)) sys.navigationLogs = d.navigationLogs;
+          if (Array.isArray(d.eventLogs)) sys.eventLogs = d.eventLogs;
+          if (Array.isArray(d.discoveryLogs)) sys.discoveryLogs = d.discoveryLogs;
+          if (Array.isArray(d.crewLogs)) sys.crewLogs = d.crewLogs;
+        }
+      }
+    } catch (e) {
+    }
+    return sys;
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(load()));
+    } catch (e) {
+    }
+  }
+  return {
+    _ensureSystem: load,
+    _save: save,
+    addNavigationLog: function(data) {
+      var s = load();
+      data = data || {};
+      var l = {
+        id: data.id || uid("nav"),
+        title: data.title || "\u822A\u884C",
+        origin: data.origin || "Kerbin",
+        destination: data.destination || "Duna",
+        distance: data.distance != null ? data.distance : 0,
+        duration: data.duration != null ? data.duration : 0,
+        status: data.status || "completed",
+        time: Date.now()
+      };
+      s.navigationLogs.push(l);
+      save();
+      return { success: true, log: l };
+    },
+    addEventLog: function(data) {
+      var s = load();
+      data = data || {};
+      var l = {
+        id: data.id || uid("evt"),
+        title: data.title || "\u4E8B\u4EF6",
+        type: data.type || "anomaly",
+        severity: data.severity || "info",
+        description: data.description || "",
+        time: Date.now()
+      };
+      s.eventLogs.push(l);
+      save();
+      return { success: true, log: l };
+    },
+    addDiscoveryLog: function(data) {
+      var s = load();
+      data = data || {};
+      var l = {
+        id: data.id || uid("dsc"),
+        title: data.title || "\u53D1\u73B0",
+        type: data.type || "planet",
+        name: data.name || "\u65B0\u5929\u4F53",
+        description: data.description || "",
+        time: Date.now()
+      };
+      s.discoveryLogs.push(l);
+      save();
+      return { success: true, log: l };
+    },
+    addCrewLog: function(data) {
+      var s = load();
+      data = data || {};
+      var l = {
+        id: data.id || uid("crew"),
+        title: data.title || "\u65E5\u5FD7",
+        author: data.author || "\u8239\u5458",
+        content: data.content || "",
+        mood: data.mood || "calm",
+        time: Date.now()
+      };
+      s.crewLogs.push(l);
+      save();
+      return { success: true, log: l };
+    },
+    deleteLog: function(type, index) {
+      var s = load();
+      var arr = null;
+      if (type === "navigation") arr = s.navigationLogs;
+      else if (type === "event") arr = s.eventLogs;
+      else if (type === "discovery") arr = s.discoveryLogs;
+      else if (type === "crew") arr = s.crewLogs;
+      if (!arr || index < 0 || index >= arr.length) return { success: false, error: "\u65E5\u5FD7\u4E0D\u5B58\u5728" };
+      arr.splice(index, 1);
+      save();
+      return { success: true };
+    },
+    getTravelStatistics: function() {
+      var s = load();
+      var totalDistance = 0;
+      for (var i = 0; i < s.navigationLogs.length; i++) {
+        totalDistance += Number(s.navigationLogs[i].distance) || 0;
+      }
+      return {
+        totalTrips: s.navigationLogs.length,
+        totalDistance: totalDistance,
+        totalEvents: s.eventLogs.length,
+        totalDiscoveries: s.discoveryLogs.length,
+        totalCrewLogs: s.crewLogs.length
+      };
+    }
+  };
+})();
+var PRESET_ASTRONAUTS = [
+  { name: "Jebediah Kerman", level: 5, status: "\u5728\u8F68", specialty: "\u8BD5\u98DE / \u6781\u9650\u673A\u52A8", bio: "\u822A\u5929\u53F2\u4E0A\u80C6\u5B50\u6700\u5927\u7684\u8BD5\u98DE\u5458\uFF0C\u575A\u4FE1\u4EFB\u4F55\u98DE\u884C\u5668\u90FD\u80FD\u518D\u5FEB\u4E00\u70B9\u3002\u7D2F\u8BA1\u6267\u884C 47 \u6B21\u9AD8\u5371\u8BD5\u98DE\u4EFB\u52A1\u3002" },
+  { name: "Bill Kerman", level: 4, status: "\u53EF\u7528", specialty: "\u5DE5\u7A0B / \u7ED3\u6784\u7EF4\u4FEE", bio: "\u9996\u5E2D\u5DE5\u7A0B\u5E08\uFF0C\u64C5\u957F\u5728\u592A\u7A7A\u4E2D\u7528\u4E00\u6839\u6273\u624B\u4FEE\u590D\u4EFB\u4F55\u7ED3\u6784\u635F\u4F24\u3002EVA \u7EF4\u4FEE\u65F6\u957F\u7EAA\u5F55\u4FDD\u6301\u8005\u3002" },
+  { name: "Bob Kerman", level: 4, status: "\u53EF\u7528", specialty: "\u79D1\u7814 / \u5B9E\u9A8C\u8BBE\u8BA1", bio: "\u79D1\u5B66\u5B98\uFF0C\u4E3B\u5BFC\u4E86 12 \u9879\u8F68\u9053\u79D1\u5B66\u5B9E\u9A8C\uFF0C\u53D1\u8868\u4E86 30 \u4F59\u7BC7\u8BBA\u6587\u3002" },
+  { name: "Valentina Kerman", level: 5, status: "\u5728\u8F68", specialty: "\u6307\u6325 / \u8F68\u9053\u4EA4\u4F1A", bio: "\u9996\u4F4D\u5B8C\u6210\u53CC\u661F\u7CFB\u7EDF\u8F7D\u4EBA\u5F80\u8FD4\u7684\u6307\u6325\u5B98\uFF0C\u4EA4\u4F1A\u5BF9\u63A5\u6210\u529F\u7387 100%\u3002" },
+  { name: "Nelzon Kerman", level: 3, status: "\u53EF\u7528", specialty: "\u5BFC\u822A / \u6DF1\u7A7A\u901A\u4FE1", bio: "\u6DF1\u7A7A\u5BFC\u822A\u4E13\u5BB6\uFF0C\u8D1F\u8D23\u661F\u9645\u822A\u7EBF\u7684\u8F68\u9053\u89C4\u5212\u4E0E\u4E2D\u7EE7\u901A\u4FE1\u7A97\u53E3\u8BA1\u7B97\u3002" },
+  { name: "Guscan Kerman", level: 2, status: "\u5DF2\u9000\u5F79", specialty: "\u540E\u52E4 / \u751F\u547D\u4FDD\u969C", bio: "\u8D44\u6DF1\u751F\u547D\u4FDD\u969C\u5DE5\u7A0B\u5E08\uFF0C\u9000\u5F79\u540E\u62C5\u4EFB\u822A\u5929\u5458\u8BAD\u7EC3\u6559\u5B98\u3002" }
+];
 var VAB3DPreview = class {
   constructor(canvas) {
     this.animationId = 0;
